@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { BIKES, TARGET_ORDER, TARGETS, type TargetKind } from '../../engine'
 import { useRisk } from '../../engine/useRisk'
 import type { Settings } from '../../settings/settings'
+import { formatCrashRisk } from './format'
 import { PartyGauge } from './PartyGauge'
 import './RideScreen.css'
 
@@ -50,6 +51,9 @@ export function RideScreen({
           <span className={`dot ${speedStatus.ok ? 'dot--ok' : ''}`} aria-hidden="true" />
           <span>{speedStatus.text}</span>
         </div>
+        <span className="ride__crash">
+          사고 위험 <strong>{formatCrashRisk(risk.crashRiskRatio)}</strong> (25km/h 대비)
+        </span>
       </div>
 
       <PartyGauge
@@ -85,7 +89,9 @@ export function RideScreen({
         <div className="ride__footer">
           <div className="ride__note panel">
             <span>이 속도로 정면 충돌하면 (상대 {risk.targetSpeedKmh}km/h 가정)</span>
-            <small>참고용 추정 · 의료 판단 아님 · 100% = 사망</small>
+            <small>
+              참고용 추정 · 의료 판단 아님 · 사망률은 충돌했을 때 기준 · 부상도는 사망률과 다름
+            </small>
           </div>
           <button
             type="button"
