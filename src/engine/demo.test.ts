@@ -14,3 +14,22 @@ describe('발표 데모: 보행자', () => {
     expect([me.level, other.level]).toEqual(['경상', '경상'])
   })
 })
+
+describe('발표 데모: 승용차', () => {
+  it.each([
+    [10, true, 13, 'low', 0.6],
+    [25, true, 22, 'mid', 2.1],
+    [45, true, 40, 'high', 10.8],
+    [60, true, 59, 'high', 30.9],
+    [60, false, 77, 'severe', 59.7],
+  ])('%ikm/h, 헬멧 %s → 부상도 %i%% (%s)', (speedKmh, helmet, severity, tone, fatality) => {
+    const { me } = evaluateRisk({ ...base, speedKmh, helmet })
+    expect([me.severityPct, me.tone, me.fatalityPct]).toEqual([severity, tone, fatality])
+  })
+
+  it('멈춰 있어도 상대가 30km/h로 오면 부상도가 0이 아니다', () => {
+    const r = evaluateRisk({ ...base, speedKmh: 0 })
+    expect(r.closingSpeedKmh).toBe(30)
+    expect(r.me.severityPct).toBe(9)
+  })
+})
