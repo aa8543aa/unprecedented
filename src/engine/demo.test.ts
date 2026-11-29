@@ -33,3 +33,10 @@ describe('발표 데모: 승용차', () => {
     expect(r.me.severityPct).toBe(9)
   })
 })
+
+describe('발표 설명: 25km/h 전후', () => {
+  it('승용차 정면충돌 사망률이 20, 25, 30km/h에서 이어서 오른다', () => {
+    const at = (speedKmh: number) => evaluateRisk({ ...base, speedKmh }).me.fatalityPct
+    expect([20, 25, 30].map(at)).toEqual([1.4, 2.1, 3.2])
+  })
+})
