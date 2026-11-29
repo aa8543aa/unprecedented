@@ -3,6 +3,7 @@ import { localEngine } from './index'
 import { RISK_CURVES, type RoadUser } from './data'
 import {
   carEquivalentKmh,
+  crashRiskRatio,
   deltaV,
   describe,
   evaluateRisk,
@@ -79,6 +80,18 @@ group('describe', () => {
     expect(r.severityPct).toBe(30)
     expect(r.seriousPct).toBe(24)
     expect(r.fatalityPct).toBe(6)
+  })
+})
+
+group('crashRiskRatio', () => {
+  it('25km/h가 기준(1배)이고 속력의 제곱에 비례한다', () => {
+    expect(crashRiskRatio(25)).toBe(1)
+    expect(crashRiskRatio(50)).toBe(4)
+    expect(crashRiskRatio(35)).toBeCloseTo(1.96)
+  })
+  it('멈추면 0, 음수 속력도 0', () => {
+    expect(crashRiskRatio(0)).toBe(0)
+    expect(crashRiskRatio(-5)).toBe(0)
   })
 })
 

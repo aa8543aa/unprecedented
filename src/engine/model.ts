@@ -1,5 +1,7 @@
 import {
   BIKES,
+  CRASH_BASE_KMH,
+  CRASH_EXPONENT,
   HELMET_SPEED_FACTOR,
   LEVELS,
   LOW_SPEED_KMH,
@@ -70,6 +72,11 @@ export function describe(risk: InjuryRisk, deltaVKmh: number): PartyResult {
   }
 }
 
+/** 25km/h로 달릴 때와 비교한 사고 위험 배수. 실제 사고 확률이 아니다. */
+export function crashRiskRatio(speedKmh: number): number {
+  return Math.pow(Math.max(0, speedKmh) / CRASH_BASE_KMH, CRASH_EXPONENT)
+}
+
 /** 입력 → 나와 상대의 결과 (순수 함수) */
 export function evaluateRisk(input: RiskInput): RiskResult {
   const target = TARGETS[input.target]
@@ -86,5 +93,6 @@ export function evaluateRisk(input: RiskInput): RiskResult {
     other: describe(injuryRisk(target.user, otherKmh), deltaV(closing, target.kg, myKg)),
     targetSpeedKmh: target.speedKmh,
     closingSpeedKmh: closing,
+    crashRiskRatio: crashRiskRatio(speed),
   }
 }

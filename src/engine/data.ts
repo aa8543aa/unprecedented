@@ -54,6 +54,16 @@ export const RISK_CURVES: Record<RoadUser, RiskCurve> = {
   },
 }
 
+/**
+ * 사고 위험 배수의 기준 속력 (km/h)과 지수.
+ * Nilsson 2004 멱함수 모델: 부상 사고 건수는 속력 비의 2제곱에 비례
+ * (https://lup.lub.lu.se/search/files/4394446/1693353.pdf).
+ * 자동차 도로의 평균 속력에 대한 모델이라 자전거 한 대에 쓰는 것은 앱 가정이다.
+ * 한계: docs/decisions/2026-11-29-045-fatality-and-crash-risk.md
+ */
+export const CRASH_BASE_KMH = 25
+export const CRASH_EXPONENT = 2
+
 /** 곡선의 기준이 되는 충돌 상대(승용차)의 질량 (kg) */
 export const REFERENCE_CAR_KG = 1500
 
