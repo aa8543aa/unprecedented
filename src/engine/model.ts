@@ -1,4 +1,14 @@
-import { BIKES, LEVELS, RIDER_V0, TARGETS } from './data'
+import {
+  BIKES,
+  HELMET_SPEED_FACTOR,
+  LEVELS,
+  LOW_SPEED_KMH,
+  REFERENCE_CAR_KG,
+  RISK_CURVES,
+  TARGETS,
+  type LogitCoef,
+  type RoadUser,
+} from './data'
 import type { PartyResult, RiskInput, RiskResult } from './types'
 
 /** 두 물체가 정면 충돌할 때 각자가 받는 속도 변화 (질량 가중) */
@@ -6,23 +16,57 @@ export function deltaV(closingKmh: number, selfKg: number, otherKg: number): num
   return (closingKmh * otherKg) / (selfKg + otherKg)
 }
 
-/** Δv → 부상도 % (0~100). Δv^4에 비례해 커지다가 100에 수렴한다. */
-export function severityPct(deltaVKmh: number, v0: number): number {
-  if (deltaVKmh <= 0) return 0
-  const x = Math.pow(deltaVKmh / v0, 4)
-  return Math.round(100 * (1 - Math.exp(-x)))
+/**
+ * 같은 Δv를 주는 "승용차와의 접근 속력"으로 환산한다.
+ * 상대가 기준 승용차와 같은 질량이면 접근 속력 그대로다.
+ */
+export function carEquivalentKmh(closingKmh: number, selfKg: number, otherKg: number): number {
+  return deltaV(closingKmh, selfKg, otherKg) / deltaV(1, selfKg, REFERENCE_CAR_KG)
 }
 
-/** 부상도 % → 단계, 전치 표시 */
-export function describe(pct: number, deltaVKmh: number): PartyResult {
-  const clamped = Math.min(100, Math.max(0, pct))
-  const row = LEVELS.find((l) => clamped <= l.maxPct) ?? LEVELS[LEVELS.length - 1]
+/** 로지스틱 회귀 확률 (0~1) */
+export function logistic(c: LogitCoef, speedKmh: number, age: number): number {
+  return 1 / (1 + Math.exp(-(c.b0 + c.bSpeed * speedKmh + c.bAge * age)))
+}
+
+/** 부상 확률 (0~1). 사망 ≤ 중상 이상 ≤ 중등도 이상 */
+export interface InjuryRisk {
+  moderate: number
+  serious: number
+  fatal: number
+}
+
+/** 승용차 환산 속력 → 부상 확률 */
+export function injuryRisk(user: RoadUser, equivalentKmh: number): InjuryRisk {
+  const v = Math.max(0, equivalentKmh)
+  const curve = RISK_CURVES[user]
+  const ramp = Math.min(1, v / LOW_SPEED_KMH)
+  const moderate = ramp * logistic(curve.moderate, v, curve.age)
+  // 따로 구한 곡선이라 아주 빠른 속력에서는 순서가 뒤집힐 수 있어 막아 둔다
+  const serious = Math.min(moderate, ramp * logistic(curve.serious, v, curve.age))
+  const fatal = Math.min(serious, ramp * logistic(curve.fatal, v, curve.age))
+  return { moderate, serious, fatal }
+}
+
+/** 부상 확률 → 부상도 % (세 확률의 평균) */
+export function severityPct(risk: InjuryRisk): number {
+  return Math.round((100 * (risk.moderate + risk.serious + risk.fatal)) / 3)
+}
+
+const round1 = (n: number) => Math.round(n * 10) / 10
+
+/** 부상 확률 → 부상도, 단계, 전치 표시 */
+export function describe(risk: InjuryRisk, deltaVKmh: number): PartyResult {
+  const pct = severityPct(risk)
+  const row = LEVELS.find((l) => pct <= l.maxPct) ?? LEVELS[LEVELS.length - 1]
   return {
-    severityPct: clamped,
+    severityPct: pct,
+    seriousPct: round1(risk.serious * 100),
+    fatalityPct: round1(risk.fatal * 100),
     level: row.level,
     recovery: row.recovery,
     tone: row.tone,
-    deltaVKmh: Math.round(deltaVKmh * 10) / 10,
+    deltaVKmh: round1(deltaVKmh),
   }
 }
 
@@ -33,13 +77,13 @@ export function evaluateRisk(input: RiskInput): RiskResult {
   const speed = Math.max(0, input.speedKmh)
   const closing = speed + target.speedKmh
 
-  const dvMe = deltaV(closing, myKg, target.kg)
-  const dvOther = deltaV(closing, target.kg, myKg)
-  const myV0 = input.helmet ? RIDER_V0.helmet : RIDER_V0.noHelmet
+  const myKmh =
+    carEquivalentKmh(closing, myKg, target.kg) * (input.helmet ? HELMET_SPEED_FACTOR : 1)
+  const otherKmh = carEquivalentKmh(closing, target.kg, myKg)
 
   return {
-    me: describe(severityPct(dvMe, myV0), dvMe),
-    other: describe(severityPct(dvOther, target.v0), dvOther),
+    me: describe(injuryRisk('cyclist', myKmh), deltaV(closing, myKg, target.kg)),
+    other: describe(injuryRisk(target.user, otherKmh), deltaV(closing, target.kg, myKg)),
     targetSpeedKmh: target.speedKmh,
     closingSpeedKmh: closing,
   }

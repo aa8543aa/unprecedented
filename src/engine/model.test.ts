@@ -1,6 +1,15 @@
 import { describe as group, expect, it } from 'vitest'
 import { localEngine } from './index'
-import { deltaV, describe, evaluateRisk, severityPct } from './model'
+import { RISK_CURVES, type RoadUser } from './data'
+import {
+  carEquivalentKmh,
+  deltaV,
+  describe,
+  evaluateRisk,
+  injuryRisk,
+  logistic,
+  severityPct,
+} from './model'
 import type { RiskInput } from './types'
 
 const base: RiskInput = { speedKmh: 25, riderKg: 70, bike: 'road', helmet: true, target: 'car' }
@@ -14,21 +23,62 @@ group('deltaV', () => {
   })
 })
 
-group('severityPct', () => {
-  it('Δv가 0이면 0%', () => {
-    expect(severityPct(0, 60)).toBe(0)
+group('Lubbe 2022 곡선', () => {
+  // 논문 4.4절: 나이 중앙값에서 중상 이상 확률이 10%가 되는 접근 속력
+  const published: [RoadUser, number][] = [
+    ['pedestrian', 29],
+    ['cyclist', 44],
+    ['motorcyclist', 48],
+    ['driver', 112],
+  ]
+  it.each(published)('%s: 논문의 중상 10%% 속력 %i km/h와 맞는다', (user, kmh) => {
+    const { serious: c, age } = RISK_CURVES[user]
+    const speedAt10 = (Math.log(0.1 / 0.9) - c.b0 - c.bAge * age) / c.bSpeed
+    // 계수가 소수점 셋째 자리로 반올림되어 있어 1.5km/h까지 허용한다
+    expect(Math.abs(speedAt10 - kmh)).toBeLessThan(1.5)
+    expect(logistic(c, speedAt10, age)).toBeCloseTo(0.1)
   })
-  it('Δv가 클수록 커지고 100을 넘지 않는다', () => {
-    expect(severityPct(30, 60)).toBeLessThan(severityPct(60, 60))
-    expect(severityPct(500, 60)).toBe(100)
+
+  it.each(Object.keys(RISK_CURVES) as RoadUser[])('%s: 확률의 순서와 범위를 지킨다', (user) => {
+    let prev = -1
+    for (let v = 0; v <= 250; v += 5) {
+      const r = injuryRisk(user, v)
+      expect(r.fatal).toBeGreaterThanOrEqual(0)
+      expect(r.fatal).toBeLessThanOrEqual(r.serious)
+      expect(r.serious).toBeLessThanOrEqual(r.moderate)
+      expect(r.moderate).toBeLessThanOrEqual(1)
+      expect(severityPct(r)).toBeGreaterThanOrEqual(prev)
+      prev = severityPct(r)
+    }
+  })
+
+  it('속력이 0이면 확률도 0', () => {
+    expect(injuryRisk('pedestrian', 0)).toEqual({ moderate: 0, serious: 0, fatal: 0 })
+  })
+})
+
+group('carEquivalentKmh', () => {
+  it('상대가 기준 승용차면 접근 속력 그대로다', () => {
+    expect(carEquivalentKmh(55, 79, 1500)).toBeCloseTo(55)
+  })
+  it('상대가 가벼우면 환산 속력이 낮아진다', () => {
+    expect(carEquivalentKmh(30, 79, 70)).toBeLessThan(30)
   })
 })
 
 group('describe', () => {
   it('부상도에 맞는 단계와 전치를 고른다', () => {
-    expect(describe(0, 0).level).toBe('부상 거의 없음')
-    expect(describe(40, 0).recovery).toBe('전치 8~12주')
-    expect(describe(100, 0).level).toBe('생명 위험')
+    const at = (p: number) => describe({ moderate: p, serious: p, fatal: p }, 0)
+    expect(at(0).level).toBe('부상 거의 없음')
+    expect(at(0.4).recovery).toBe('전치 8~12주')
+    expect(at(1).level).toBe('생명 위험')
+    expect(at(1).severityPct).toBe(100)
+  })
+  it('부상도와 사망률은 다른 값이다', () => {
+    const r = describe({ moderate: 0.6, serious: 0.24, fatal: 0.06 }, 0)
+    expect(r.severityPct).toBe(30)
+    expect(r.seriousPct).toBe(24)
+    expect(r.fatalityPct).toBe(6)
   })
 })
 

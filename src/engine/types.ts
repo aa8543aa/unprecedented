@@ -20,8 +20,12 @@ export type Tone = 'low' | 'mid' | 'high' | 'severe'
 
 /** 한쪽(나 또는 상대)의 결과 */
 export interface PartyResult {
-  /** 부상도 0~100 (100 = 사망) */
+  /** 부상도 0~100. 중등도 이상·중상 이상·사망 확률의 평균 (100 = 사망이 확실) */
   severityPct: number
+  /** 중상 이상(MAIS3+F) 확률 % */
+  seriousPct: number
+  /** 사망 확률 % (충돌했을 때) */
+  fatalityPct: number
   /** 부상 단계 글자 (예: 중상) */
   level: string
   /** 전치 표시 (예: 전치 8~12주) */
