@@ -1,6 +1,13 @@
-import { useState } from 'react'
-import { BIKE_ORDER, BIKES } from '../engine'
-import { MAX_KG, MIN_KG, sanitize, type CameraFacing, type Settings } from '../settings/settings'
+import { useRef, useState } from 'react'
+import { BIKE_ORDER, BIKES, MAX_AGE, MIN_AGE } from '../engine'
+import {
+  MAX_KG,
+  MIN_KG,
+  parseAge,
+  sanitize,
+  type CameraFacing,
+  type Settings,
+} from '../settings/settings'
 import './SetupScreen.css'
 
 interface Props {
@@ -17,7 +24,19 @@ export function SetupScreen({ initial, onStart }: Props) {
   const [s, setS] = useState(initial)
   const [kgText, setKgText] = useState(String(initial.riderKg))
 
-  const start = () => onStart(sanitize({ ...s, riderKg: Number(kgText) }))
+  const [ageText, setAgeText] = useState(String(initial.riderAge))
+  const [ageError, setAgeError] = useState(false)
+  const ageRef = useRef<HTMLInputElement>(null)
+
+  const start = () => {
+    const riderAge = parseAge(ageText)
+    if (riderAge === null) {
+      setAgeError(true)
+      ageRef.current?.focus()
+      return
+    }
+    onStart(sanitize({ ...s, riderKg: Number(kgText), riderAge }))
+  }
 
   return (
     <main className="setup">
@@ -40,6 +59,38 @@ export function SetupScreen({ initial, onStart }: Props) {
           />
           <span>kg</span>
         </div>
+      </div>
+
+      <div className="setup__field">
+        <label htmlFor="age">내 나이</label>
+        <div className={`setup__input ${ageError ? 'setup__input--error' : ''}`}>
+          <input
+            ref={ageRef}
+            id="age"
+            type="number"
+            inputMode="numeric"
+            min={MIN_AGE}
+            max={MAX_AGE}
+            step={1}
+            value={ageText}
+            aria-invalid={ageError}
+            aria-describedby="age-help"
+            onChange={(e) => {
+              setAgeText(e.target.value)
+              setAgeError(false)
+            }}
+          />
+          <span>세</span>
+        </div>
+        <small
+          id="age-help"
+          className={ageError ? 'setup__error' : undefined}
+          role={ageError ? 'alert' : undefined}
+        >
+          {ageError
+            ? `${MIN_AGE}~${MAX_AGE}세만 계산할 수 있어요. ${MIN_AGE}세 미만은 근거 자료가 없어요.`
+            : `내 부상 확률에만 반영해요. ${MIN_AGE}세 미만은 자료가 없어 계산하지 않아요.`}
+        </small>
       </div>
 
       <fieldset className="setup__field">
@@ -72,6 +123,23 @@ export function SetupScreen({ initial, onStart }: Props) {
           aria-label="헬멧 착용 여부"
           className="setup__switch"
           onClick={() => setS({ ...s, helmet: !s.helmet })}
+        >
+          <span />
+        </button>
+      </div>
+
+      <div className="setup__row">
+        <div>
+          <strong>비 또는 젖은 노면</strong>
+          <small>주의만 표시하고 확률은 바꾸지 않아요</small>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={s.wet}
+          aria-label="비 또는 젖은 노면"
+          className="setup__switch"
+          onClick={() => setS({ ...s, wet: !s.wet })}
         >
           <span />
         </button>

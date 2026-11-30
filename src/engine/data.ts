@@ -55,6 +55,18 @@ export const RISK_CURVES: Record<RoadUser, RiskCurve> = {
 }
 
 /**
+ * 계산할 수 있는 나이. 논문은 14세 이하를 제외했으므로 15세 미만은 계산하지 않는다.
+ * 위쪽 한계는 입력을 확인하기 위한 앱의 기준이며, 논문 표본의 최고 나이가 아니다.
+ */
+export const MIN_AGE = 15
+export const MAX_AGE = 100
+
+/** 계산할 수 있는 나이인지 (정수, MIN_AGE~MAX_AGE) */
+export function isValidAge(age: number): boolean {
+  return Number.isInteger(age) && age >= MIN_AGE && age <= MAX_AGE
+}
+
+/**
  * 사고 위험 배수의 기준 속력 (km/h)과 지수.
  * Nilsson 2004 멱함수 모델: 부상 사고 건수는 속력 비의 2제곱에 비례
  * (https://lup.lub.lu.se/search/files/4394446/1693353.pdf).

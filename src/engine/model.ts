@@ -8,6 +8,7 @@ import {
   REFERENCE_CAR_KG,
   RISK_CURVES,
   TARGETS,
+  isValidAge,
   type LogitCoef,
   type RoadUser,
 } from './data'
@@ -38,15 +39,19 @@ export interface InjuryRisk {
   fatal: number
 }
 
-/** 승용차 환산 속력 → 부상 확률 */
-export function injuryRisk(user: RoadUser, equivalentKmh: number): InjuryRisk {
+/** 승용차 환산 속력 → 부상 확률. 나이를 모르면 논문 표본의 중앙값을 쓴다. */
+export function injuryRisk(
+  user: RoadUser,
+  equivalentKmh: number,
+  age: number = RISK_CURVES[user].age,
+): InjuryRisk {
   const v = Math.max(0, equivalentKmh)
   const curve = RISK_CURVES[user]
   const ramp = Math.min(1, v / LOW_SPEED_KMH)
-  const moderate = ramp * logistic(curve.moderate, v, curve.age)
+  const moderate = ramp * logistic(curve.moderate, v, age)
   // 따로 구한 곡선이라 아주 빠른 속력에서는 순서가 뒤집힐 수 있어 막아 둔다
-  const serious = Math.min(moderate, ramp * logistic(curve.serious, v, curve.age))
-  const fatal = Math.min(serious, ramp * logistic(curve.fatal, v, curve.age))
+  const serious = Math.min(moderate, ramp * logistic(curve.serious, v, age))
+  const fatal = Math.min(serious, ramp * logistic(curve.fatal, v, age))
   return { moderate, serious, fatal }
 }
 
@@ -77,8 +82,15 @@ export function crashRiskRatio(speedKmh: number): number {
   return Math.pow(Math.max(0, speedKmh) / CRASH_BASE_KMH, CRASH_EXPONENT)
 }
 
-/** 입력 → 나와 상대의 결과 (순수 함수) */
+/**
+ * 입력 → 나와 상대의 결과 (순수 함수).
+ * 나이는 내 결과에만 쓴다. 상대의 나이는 알 수 없어 논문 표본의 중앙값을 쓴다.
+ * 계산할 수 없는 나이면 다른 나이로 바꾸지 않고 오류를 낸다.
+ */
 export function evaluateRisk(input: RiskInput): RiskResult {
+  if (!isValidAge(input.riderAge)) {
+    throw new RangeError(`계산할 수 없는 나이: ${input.riderAge}`)
+  }
   const target = TARGETS[input.target]
   const myKg = input.riderKg + BIKES[input.bike].kg
   const speed = Math.max(0, input.speedKmh)
@@ -89,7 +101,7 @@ export function evaluateRisk(input: RiskInput): RiskResult {
   const otherKmh = carEquivalentKmh(closing, target.kg, myKg)
 
   return {
-    me: describe(injuryRisk('cyclist', myKmh), deltaV(closing, myKg, target.kg)),
+    me: describe(injuryRisk('cyclist', myKmh, input.riderAge), deltaV(closing, myKg, target.kg)),
     other: describe(injuryRisk(target.user, otherKmh), deltaV(closing, target.kg, myKg)),
     targetSpeedKmh: target.speedKmh,
     closingSpeedKmh: closing,

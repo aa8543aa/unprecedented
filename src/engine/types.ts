@@ -10,6 +10,8 @@ export interface RiskInput {
   speedKmh: number
   /** 내 몸무게 (kg) */
   riderKg: number
+  /** 내 나이 (세). MIN_AGE~MAX_AGE만 계산한다 */
+  riderAge: number
   bike: BikeKind
   helmet: boolean
   target: TargetKind

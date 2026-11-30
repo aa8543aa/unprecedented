@@ -13,7 +13,14 @@ import {
 } from './model'
 import type { RiskInput } from './types'
 
-const base: RiskInput = { speedKmh: 25, riderKg: 70, bike: 'road', helmet: true, target: 'car' }
+const base: RiskInput = {
+  speedKmh: 25,
+  riderKg: 70,
+  riderAge: 39,
+  bike: 'road',
+  helmet: true,
+  target: 'car',
+}
 
 group('deltaV', () => {
   it('가벼운 쪽이 속도 변화를 더 크게 받는다', () => {
@@ -116,6 +123,39 @@ group('evaluateRisk', () => {
   })
   it('음수 속력은 0으로 본다', () => {
     expect(evaluateRisk({ ...base, speedKmh: -10 }).closingSpeedKmh).toBe(30)
+  })
+})
+
+group('나이', () => {
+  it('39세(논문 표본의 중앙값)는 나이를 넣기 전과 결과가 같다', () => {
+    const kmh = carEquivalentKmh(55, 79, 1500)
+    expect(injuryRisk('cyclist', kmh, 39)).toEqual(injuryRisk('cyclist', kmh))
+  })
+  it('논문의 계수로 구한 나이별 값과 맞는다 (접근 속력 50km/h)', () => {
+    const fatalPct = (age: number) => injuryRisk('cyclist', 50, age).fatal * 100
+    expect(fatalPct(20)).toBeCloseTo(1.0, 1)
+    expect(fatalPct(39)).toBeCloseTo(2.6, 1)
+    expect(fatalPct(65)).toBeCloseTo(9.7, 1)
+  })
+  it('나이가 많으면 내 위험만 커지고 상대의 결과는 그대로다', () => {
+    const young = evaluateRisk({ ...base, riderAge: 20 })
+    const old = evaluateRisk({ ...base, riderAge: 65 })
+    expect(old.me.fatalityPct).toBeGreaterThan(young.me.fatalityPct)
+    expect(old.me.severityPct).toBeGreaterThan(young.me.severityPct)
+    expect(old.other).toEqual(young.other)
+    expect(old.crashRiskRatio).toBe(young.crashRiskRatio)
+  })
+  it.each([15, 100])('%i세에서도 확률의 순서와 범위를 지킨다', (age) => {
+    for (let v = 0; v <= 250; v += 5) {
+      const r = injuryRisk('cyclist', v, age)
+      expect(r.fatal).toBeGreaterThanOrEqual(0)
+      expect(r.fatal).toBeLessThanOrEqual(r.serious)
+      expect(r.serious).toBeLessThanOrEqual(r.moderate)
+      expect(r.moderate).toBeLessThanOrEqual(1)
+    }
+  })
+  it.each([14, 101, 39.5, NaN])('계산할 수 없는 나이(%s)는 바꾸지 않고 오류를 낸다', (riderAge) => {
+    expect(() => evaluateRisk({ ...base, riderAge })).toThrow(RangeError)
   })
 })
 
