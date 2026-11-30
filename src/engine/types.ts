@@ -20,8 +20,9 @@ export interface RiskInput {
 /** 부상 단계 (색 구분용) */
 export type Tone = 'low' | 'mid' | 'high' | 'severe'
 
-/** 한쪽(나 또는 상대)의 결과 */
-export interface PartyResult {
+/** 한쪽(나 또는 상대)을 계산한 결과 */
+export interface PartyEstimate {
+  inRange: true
   /** 부상도 0~100. 중등도 이상·중상 이상·사망 확률의 평균 (100 = 사망이 확실) */
   severityPct: number
   /** 중상 이상(MAIS3+F) 확률 % */
@@ -36,6 +37,23 @@ export interface PartyResult {
   /** 이 쪽이 받는 속도 변화 (km/h) */
   deltaVKmh: number
 }
+
+/**
+ * 환산 속력이 보간할 수 있는 범위를 넘어 계산하지 않은 결과.
+ * 화면에서 실수로 쓰지 않도록 부상도와 확률을 넣지 않는다.
+ */
+export interface PartyOutOfRange {
+  inRange: false
+  level: string
+  recovery: string
+  /** 위험이 낮아 보이지 않도록 가장 높은 단계의 색을 쓴다 */
+  tone: 'severe'
+  /** 이 쪽이 받는 속도 변화 (km/h) */
+  deltaVKmh: number
+}
+
+/** 한쪽(나 또는 상대)의 결과. inRange가 true일 때만 부상도와 확률이 있다. */
+export type PartyResult = PartyEstimate | PartyOutOfRange
 
 export interface RiskResult {
   me: PartyResult

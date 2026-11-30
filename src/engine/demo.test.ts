@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { evaluateRisk } from './index'
+import { evaluateInRange as evaluateRisk } from './testUtils'
 import type { RiskInput } from './types'
 
 // docs/presentation/presentation-plan.md의 데모 값. 값이 바뀌면 계획서도 함께 고친다.
@@ -26,7 +26,7 @@ describe('발표 데모: 승용차', () => {
   it.each([
     [10, true, 13, 'low', 0.6],
     [25, true, 22, 'mid', 2.1],
-    [45, true, 40, 'high', 10.8],
+    [45, true, 40, 'high', 10.9],
     [60, true, 59, 'high', 30.9],
     [60, false, 77, 'severe', 59.7],
   ])('%ikm/h, 헬멧 %s → 부상도 %i%% (%s)', (speedKmh, helmet, severity, tone, fatality) => {

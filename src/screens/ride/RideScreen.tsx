@@ -94,7 +94,7 @@ export function RideScreen({
             )}
             <span>{collisionNote(speedKmh, risk.targetSpeedKmh)}</span>
             <small>
-              참고용 추정 · 의료 판단 아님 · 사망률은 충돌했을 때 기준 · 부상도는 사망률과 다름
+              회귀식 보간 추정(참고용) · 의료 판단 아님 · 사망률은 충돌했을 때 기준 · 부상도와 다름
             </small>
           </div>
           <button

@@ -1,17 +1,26 @@
 import { describe as group, expect, it } from 'vitest'
 import { localEngine } from './index'
-import { RISK_CURVES, type RoadUser } from './data'
+import { KNOT_MAX_KMH, RISK_CURVES, type RoadUser } from './data'
+import { logistic } from './interpolate'
 import {
   carEquivalentKmh,
   crashRiskRatio,
   deltaV,
   describe,
-  evaluateRisk,
-  injuryRisk,
-  logistic,
+  evaluateRisk as evaluateAny,
+  injuryRisk as injuryRiskOrNull,
   severityPct,
+  type InjuryRisk,
 } from './model'
+import { estimate, evaluateInRange as evaluateRisk } from './testUtils'
 import type { RiskInput } from './types'
+
+/** 이 파일의 테스트는 자료 범위 안만 확인한다. 범위 밖은 interpolate.test.ts에서 확인한다. */
+function injuryRisk(...args: Parameters<typeof injuryRiskOrNull>): InjuryRisk {
+  const risk = injuryRiskOrNull(...args)
+  if (risk === null) throw new Error('자료 범위 밖')
+  return risk
+}
 
 const base: RiskInput = {
   speedKmh: 25,
@@ -49,7 +58,7 @@ group('Lubbe 2022 곡선', () => {
 
   it.each(Object.keys(RISK_CURVES) as RoadUser[])('%s: 확률의 순서와 범위를 지킨다', (user) => {
     let prev = -1
-    for (let v = 0; v <= 250; v += 5) {
+    for (let v = 0; v <= KNOT_MAX_KMH; v += 0.5) {
       const r = injuryRisk(user, v)
       expect(r.fatal).toBeGreaterThanOrEqual(0)
       expect(r.fatal).toBeLessThanOrEqual(r.serious)
@@ -76,14 +85,14 @@ group('carEquivalentKmh', () => {
 
 group('describe', () => {
   it('부상도에 맞는 단계와 전치를 고른다', () => {
-    const at = (p: number) => describe({ moderate: p, serious: p, fatal: p }, 0)
+    const at = (p: number) => estimate(describe({ moderate: p, serious: p, fatal: p }, 0))
     expect(at(0).level).toBe('부상 거의 없음')
     expect(at(0.4).recovery).toBe('전치 8~12주')
     expect(at(1).level).toBe('생명 위험')
     expect(at(1).severityPct).toBe(100)
   })
   it('부상도와 사망률은 다른 값이다', () => {
-    const r = describe({ moderate: 0.6, serious: 0.24, fatal: 0.06 }, 0)
+    const r = estimate(describe({ moderate: 0.6, serious: 0.24, fatal: 0.06 }, 0))
     expect(r.severityPct).toBe(30)
     expect(r.seriousPct).toBe(24)
     expect(r.fatalityPct).toBe(6)
@@ -146,7 +155,7 @@ group('나이', () => {
     expect(old.crashRiskRatio).toBe(young.crashRiskRatio)
   })
   it.each([15, 100])('%i세에서도 확률의 순서와 범위를 지킨다', (age) => {
-    for (let v = 0; v <= 250; v += 5) {
+    for (let v = 0; v <= KNOT_MAX_KMH; v += 0.5) {
       const r = injuryRisk('cyclist', v, age)
       expect(r.fatal).toBeGreaterThanOrEqual(0)
       expect(r.fatal).toBeLessThanOrEqual(r.serious)
@@ -161,6 +170,6 @@ group('나이', () => {
 
 group('localEngine', () => {
   it('evaluateRisk와 같은 결과를 돌려준다', async () => {
-    expect(await localEngine.evaluate(base)).toEqual(evaluateRisk(base))
+    expect(await localEngine.evaluate(base)).toEqual(evaluateAny(base))
   })
 })

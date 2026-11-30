@@ -13,12 +13,17 @@ interface Props {
 }
 
 export function PartyGauge({ side, title, subtitle, result, label }: Props) {
-  const fill = Math.max(2, result.severityPct)
-  const fatality = formatFatality(result.fatalityPct)
+  // 자료 범위 밖이면 숫자 없이 막대를 채워 경고한다 (부상도 100%라는 뜻은 아니다)
+  const fill = result.inRange ? Math.max(2, result.severityPct) : 100
+  const severity = result.inRange ? `${result.severityPct}%` : '—'
+  const fatality = result.inRange ? formatFatality(result.fatalityPct) : '—'
+  const summary = result.inRange
+    ? `부상도 ${severity}, 사망률 ${fatality}, ${result.level}, ${result.recovery}`
+    : `${result.level}, 부상도와 사망률을 ${result.recovery}`
   return (
     <section
       className={`gauge gauge--${side} tone--${result.tone}`}
-      aria-label={`${label} 부상도 ${result.severityPct}%, 사망률 ${fatality}, ${result.level}, ${result.recovery}`}
+      aria-label={`${label} ${summary}`}
     >
       <div className="gauge__title">{title}</div>
       <span className="gauge__sub">{subtitle}</span>
@@ -27,7 +32,7 @@ export function PartyGauge({ side, title, subtitle, result, label }: Props) {
       </div>
       <span className="gauge__pct" aria-hidden="true">
         <small>부상도</small>
-        {result.severityPct}%
+        {severity}
       </span>
       <span className="gauge__fatality" aria-hidden="true">
         사망률 {fatality}
