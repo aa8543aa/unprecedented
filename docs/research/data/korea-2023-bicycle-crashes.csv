@@ -1,0 +1,25 @@
+role,group,category,crashes,deaths,injured
+both,total,합계,12170,164,12726
+at_fault,total,합계,5146,64,5604
+at_fault,crash_type,차대사람,1352,4,1472
+at_fault,crash_type,차대차,3553,37,3914
+at_fault,crash_type,차량단독,241,23,218
+at_fault,rider_age,12세 이하,323,0,358
+at_fault,rider_age,13~20세,754,3,837
+at_fault,rider_age,21~30세,483,1,532
+at_fault,rider_age,31~40세,377,3,409
+at_fault,rider_age,41~50세,501,4,552
+at_fault,rider_age,51~60세,796,8,875
+at_fault,rider_age,61~64세,378,4,419
+at_fault,rider_age,65세 이상,1424,41,1509
+at_fault,rider_age,불명,110,0,113
+victim,total,합계,7675,101,7932
+victim,rider_age,12세 이하,588,0,608
+victim,rider_age,13~20세,802,0,841
+victim,rider_age,21~30세,723,1,767
+victim,rider_age,31~40세,615,1,669
+victim,rider_age,41~50세,810,2,857
+victim,rider_age,51~60세,1143,10,1195
+victim,rider_age,61~64세,642,15,653
+victim,rider_age,65세 이상,2348,72,2338
+victim,rider_age,불명,4,0,4

@@ -1,0 +1,30 @@
+victim,outcome,speed_definition,speed_kmh,relation,value_pct,value_type,study,check
+cyclist,fatal,closing_speed,30,=,0.4,model,Lubbe 2022 Table 6 (median age 39),original_table
+cyclist,fatal,closing_speed,50,=,2.6,model,Lubbe 2022 Table 6 (median age 39),original_table
+cyclist,fatal,closing_speed,70,=,16.1,model,Lubbe 2022 Table 6 (median age 39),original_table
+cyclist,fatal,closing_speed,100,=,79.2,model,Lubbe 2022 Table 6 (median age 39),original_table
+cyclist,fatal,car_impact_speed,30,=,0.3,model,Rosen 2013 (cited in Lubbe 2022 Table 6),secondary_table
+cyclist,fatal,car_impact_speed,50,=,2.0,model,Rosen 2013 (cited in Lubbe 2022 Table 6),secondary_table
+cyclist,fatal,car_impact_speed,70,=,12.6,model,Rosen 2013 (cited in Lubbe 2022 Table 6),secondary_table
+cyclist,fatal,car_impact_speed,100,=,73.1,model,Rosen 2013 (cited in Lubbe 2022 Table 6),secondary_table
+cyclist,fatal,not_confirmed,30,=,0.4,model,Jeppsson & Lubbe 2020 (cited in Lubbe 2022 Table 6),secondary_table
+cyclist,fatal,not_confirmed,50,=,3.6,model,Jeppsson & Lubbe 2020 (cited in Lubbe 2022 Table 6),secondary_table
+cyclist,fatal,not_confirmed,70,=,26.4,model,Jeppsson & Lubbe 2020 (cited in Lubbe 2022 Table 6),secondary_table
+cyclist,fatal,not_confirmed,100,=,91.4,model,Jeppsson & Lubbe 2020 (cited in Lubbe 2022 Table 6),secondary_table
+pedestrian,fatal,closing_speed,30,=,0.8,model,Lubbe 2022 section 5.1 (median age),original_text
+pedestrian,fatal,closing_speed,50,=,5.8,model,Lubbe 2022 section 5.1 (median age),original_text
+pedestrian,fatal,closing_speed,70,=,31.1,model,Lubbe 2022 section 5.1 (median age),original_text
+pedestrian,fatal,closing_speed,100,=,89.9,model,Lubbe 2022 section 5.1 (median age),original_text
+pedestrian,fatal,car_impact_speed,30,=,1.5,model,Rosen & Sander 2009 (cited in Lubbe 2022 section 5.1),secondary_text
+pedestrian,fatal,car_impact_speed,50,=,8.3,model,Rosen & Sander 2009 (cited in Lubbe 2022 section 5.1),secondary_text
+pedestrian,fatal,car_impact_speed,70,=,35.4,model,Rosen & Sander 2009 (cited in Lubbe 2022 section 5.1),secondary_text
+pedestrian,fatal,car_impact_speed,100,=,89.1,model,Rosen & Sander 2009 (cited in Lubbe 2022 section 5.1),secondary_text
+motorcyclist,fatal,closing_speed,30,=,0.4,model,Lubbe 2022 Table 7 and section 5.1,original_text
+motorcyclist,fatal,closing_speed,50,=,1.0,model,Lubbe 2022 Table 7 and section 5.1,original_text
+motorcyclist,fatal,closing_speed,70,=,2.4,model,Lubbe 2022 Table 7 and section 5.1,original_text
+motorcyclist,fatal,closing_speed,100,=,9.2,model,Lubbe 2022 Table 7 and section 5.1,original_text
+cyclist,serious,car_impact_speed,30,<,21,upper_bound,Matsui & Oikawa 2015 (30 km/h or less; Japan),abstract
+cyclist,fatal,car_impact_speed,30,<=,1,upper_bound,Matsui & Oikawa 2015 (30 km/h or less; Japan),abstract
+pedestrian,fatal,car_speed,32,=,5,not_confirmed,Ashton & Mackay 1979 (cited on EU page),secondary_web
+pedestrian,fatal,car_speed,48,=,45,not_confirmed,Ashton & Mackay 1979 (cited on EU page),secondary_web
+pedestrian,fatal,car_speed,64,=,85,not_confirmed,Ashton & Mackay 1979 (cited on EU page),secondary_web
