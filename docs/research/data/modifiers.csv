@@ -1,0 +1,17 @@
+variable,comparison,effect_type,effect,ci_low,ci_high,adjusted,outcome,population,source,check
+helmet,착용 vs 미착용,reduction_pct,34,,,not_stated,사망 또는 중상,메타분석 (1989-2017),https://www.toi.no/road-safety/bicycle-helmets-to-wear-or-not-to-wear-article34999-831.html,summary_web
+helmet,착용 vs 미착용,reduction_pct,48,,,not_stated,머리 부상,메타분석 (1989-2017),https://www.toi.no/road-safety/bicycle-helmets-to-wear-or-not-to-wear-article34999-831.html,summary_web
+helmet,착용 vs 미착용,reduction_pct,60,,,not_stated,심한 머리 부상,메타분석 (1989-2017),https://www.toi.no/road-safety/bicycle-helmets-to-wear-or-not-to-wear-article34999-831.html,summary_web
+protective_equipment,미착용 vs 착용 (헬멧만이 아님),OR,1.162,0.893,1.510,yes,중환자실 입원 또는 병원 내 사망,한국 응급실 2016-2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC9167018/,web_table
+helmet,보호 효과의 방향이 불분명함,OR,2.06,1.36,3.13,yes,심각한 부상 (정의 확인 못 함),한국 응급실 (인천),https://www.jksem.org/journal/view.php?number=2379,abstract
+rain,비·젖은 날씨 vs 마른 날씨,OR,1.571,1.167,2.114,no,부상 여부 (신고된 사고 중),네덜란드 마스트리흐트 2001-2015,https://pmc.ncbi.nlm.nih.gov/articles/PMC9218699/,recalculated
+wet_surface,젖은 노면 vs 마른 노면,OR,1.495,1.170,1.910,no,부상 여부 (신고된 사고 중),네덜란드 마스트리흐트 2001-2015,https://pmc.ncbi.nlm.nih.gov/articles/PMC9218699/,recalculated
+dark,어두움 vs 밝음,OR,1.026,0.794,1.325,no,부상 여부 (신고된 사고 중),네덜란드 마스트리흐트 2001-2015,https://pmc.ncbi.nlm.nih.gov/articles/PMC9218699/,recalculated
+bmi,BMI 1 증가,OR,0.984,0.915,1.059,yes,두개내출혈,병원 외상 환자 261명 2018-2024 (독일로 추정),https://pmc.ncbi.nlm.nih.gov/articles/PMC13476279/,web_table
+bmi,BMI 1 증가,OR,0.901,0.840,0.967,yes,팔다리 골절,병원 외상 환자 261명 2018-2024 (독일로 추정),https://pmc.ncbi.nlm.nih.gov/articles/PMC13476279/,web_table
+age,1세 증가,OR,1.038,1.032,1.044,yes,중환자실 입원 또는 병원 내 사망,한국 응급실 2016-2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC9167018/,web_table
+alcohol,음주 vs 비음주,OR,1.521,1.091,2.120,yes,중환자실 입원 또는 병원 내 사망,한국 응급실 2016-2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC9167018/,web_table
+opponent,자동차 vs 기타,OR,2.412,1.951,2.982,yes,중환자실 입원 또는 병원 내 사망,한국 응급실 2016-2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC9167018/,web_table
+sex,남성 vs 여성,OR,1.431,1.099,1.863,yes,중환자실 입원 또는 병원 내 사망,한국 응급실 2016-2019,https://pmc.ncbi.nlm.nih.gov/articles/PMC9167018/,web_table
+sex,여성 vs 남성,OR,1.671,1.367,2.042,no,부상 여부 (신고된 사고 중),네덜란드 마스트리흐트 2001-2015,https://pmc.ncbi.nlm.nih.gov/articles/PMC9218699/,web_table
+own_speed,20km/h 초과 vs 미만 (환자가 기억한 속도),OR,1.81,,,no,다친 사람 중 머리·얼굴 부상 여부,독일 병원 2곳 543명,https://www.udv.de/resource/blob/80774/07d04718f0edefc806214eed4400e07e/kopfverletzung-data.pdf,calculated_from_original_counts
