@@ -3,7 +3,14 @@ import { evaluateRisk } from './index'
 import type { RiskInput } from './types'
 
 // docs/presentation/presentation-plan.md의 데모 값. 값이 바뀌면 계획서도 함께 고친다.
-const base: RiskInput = { speedKmh: 25, riderKg: 70, bike: 'road', helmet: true, target: 'car' }
+const base: RiskInput = {
+  speedKmh: 25,
+  riderKg: 70,
+  riderAge: 39,
+  bike: 'road',
+  helmet: true,
+  target: 'car',
+}
 
 describe('발표 데모: 보행자', () => {
   it('25km/h에서 보행자가 나보다 두 배 이상 다친다', () => {

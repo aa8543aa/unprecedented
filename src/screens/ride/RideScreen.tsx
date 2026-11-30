@@ -30,6 +30,7 @@ export function RideScreen({
   const risk = useRisk({
     speedKmh,
     riderKg: settings.riderKg,
+    riderAge: settings.riderAge,
     bike: settings.bike,
     helmet: settings.helmet,
     target,
@@ -39,7 +40,7 @@ export function RideScreen({
     setTarget(TARGET_ORDER[(TARGET_ORDER.indexOf(target) + 1) % TARGET_ORDER.length])
 
   return (
-    <main className="ride">
+    <main className={`ride ${settings.wet ? 'ride--wet' : ''}`}>
       <div className="ride__bg">{background}</div>
 
       <div className="ride__speed panel">
@@ -60,7 +61,7 @@ export function RideScreen({
         side="left"
         label="나"
         title={<strong>나</strong>}
-        subtitle={`${BIKES[settings.bike].name} · ${settings.riderKg}kg · ${settings.helmet ? '헬멧 착용' : '헬멧 없음'}`}
+        subtitle={`${BIKES[settings.bike].name} · ${settings.riderKg}kg · ${settings.riderAge}세 · ${settings.helmet ? '헬멧 착용' : '헬멧 없음'}`}
         result={risk.me}
       />
 
@@ -88,6 +89,9 @@ export function RideScreen({
         {controls}
         <div className="ride__footer">
           <div className="ride__note panel">
+            {settings.wet && (
+              <strong className="ride__wet">젖은 노면: 제동 주의 · 확률에는 미반영</strong>
+            )}
             <span>{collisionNote(speedKmh, risk.targetSpeedKmh)}</span>
             <small>
               참고용 추정 · 의료 판단 아님 · 사망률은 충돌했을 때 기준 · 부상도는 사망률과 다름

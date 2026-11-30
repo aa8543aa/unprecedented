@@ -150,7 +150,7 @@
 .gauge__track {
   width: 28px;
   /* 화면의 76%(위치 24% 아래)에서 글자와 하단 조작부 높이를 뺀 만큼만 쓴다 */
-  height: clamp(60px, calc(76dvh - 455px), 230px);
+  height: clamp(60px, calc(76dvh - 455px - var(--wet-space, 0px)), 230px);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.14);
   display: flex;
@@ -208,7 +208,7 @@
   }
 
   .gauge__track {
-    height: clamp(60px, calc(76dvh - 425px), 230px);
+    height: clamp(60px, calc(76dvh - 425px - var(--wet-space, 0px)), 230px);
   }
 }
 
@@ -245,6 +245,16 @@
   font-size: 11px;
   font-weight: 400;
   color: #c9d2db;
+}
+
+/* 젖은 노면 주의. 하단이 높아진 만큼 막대를 줄인다 */
+.ride--wet {
+  --wet-space: 20px;
+}
+
+.ride__wet {
+  color: var(--tone-mid);
+  font-weight: 700;
 }
 
 .ride__settings {
