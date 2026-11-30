@@ -55,8 +55,29 @@ export interface PartyOutOfRange {
 /** 한쪽(나 또는 상대)의 결과. inRange가 true일 때만 부상도와 확률이 있다. */
 export type PartyResult = PartyEstimate | PartyOutOfRange
 
+/** 최솟값 또는 최댓값과 그 값이 나온 충돌 대상 */
+export interface RangePoint {
+  target: TargetKind
+  result: PartyEstimate
+}
+
+/**
+ * 충돌 대상만 바꿔 구한 내 결과의 최소와 최대.
+ * 대상마다 가정한 속력과 무게가 다르다. 실제 위험의 최소와 최대나 신뢰구간이 아니다.
+ */
+export interface MyRange {
+  /** 계산할 수 있는 대상이 없으면 null */
+  min: RangePoint | null
+  max: RangePoint | null
+  /** 자료 범위 밖이라 숫자에서 뺀 대상. 계산한 최대보다 더 위험할 수 있다 */
+  excluded: TargetKind[]
+}
+
 export interface RiskResult {
   me: PartyResult
+  /** 대상별 내 결과의 범위. 고른 대상과 관계없이 모든 대상을 비교한다 */
+  myRange: MyRange
+  /** 상대의 결과. 계산은 하지만 화면에는 보여 주지 않는다 (결정 065) */
   other: PartyResult
   /** 계산에 가정한 상대 속력 (km/h) */
   targetSpeedKmh: number

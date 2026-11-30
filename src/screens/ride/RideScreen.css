@@ -84,11 +84,18 @@
   background: var(--ok);
 }
 
-/* 좌우 부상도 */
+/* 좁은 칸에서도 단어 중간에서 줄을 바꾸지 않는다 */
+.gauge,
+.target {
+  word-break: keep-all;
+}
+
+/* 왼쪽: 내 부상도 (가장 중요한 값이라 크게 보여 준다) */
 .gauge {
   position: absolute;
   top: 24%;
-  width: 112px;
+  left: 12px;
+  width: 128px;
   padding: 14px 10px 16px;
   border-radius: 22px;
   display: flex;
@@ -100,14 +107,6 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   --tone: var(--tone-low);
-}
-
-.gauge--left {
-  left: 12px;
-}
-
-.gauge--right {
-  right: 12px;
 }
 
 .tone--mid {
@@ -123,13 +122,83 @@
 }
 
 .gauge__title {
-  min-height: 44px;
+  min-height: 28px;
   display: flex;
   align-items: center;
-  font-size: 15px;
+  font-size: 16px;
 }
 
-.gauge__target {
+/* 오른쪽: 충돌 대상과 최소~최대 버튼 */
+.target {
+  position: absolute;
+  top: 24%;
+  right: 12px;
+  width: 112px;
+  padding: 12px 8px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 13px;
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.target__label {
+  font-size: 11px;
+  color: #c9d2db;
+}
+
+.target__points {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.target__points dt {
+  font-size: 11px;
+  color: #c9d2db;
+}
+
+.target__points dd {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.target__points small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.target__excluded {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ff8a8a;
+}
+
+.target__range {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.target__range[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.target__select {
   min-height: 44px;
   padding: 0 10px;
   display: flex;
@@ -148,32 +217,43 @@
 }
 
 .gauge__track {
-  width: 28px;
+  position: relative;
+  width: 32px;
   /* 화면의 76%(위치 24% 아래)에서 글자와 하단 조작부 높이를 뺀 만큼만 쓴다 */
   height: clamp(60px, calc(76dvh - 455px - var(--wet-space, 0px)), 230px);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
   overflow: hidden;
 }
 
 .gauge__fill {
+  position: absolute;
+  left: 0;
   width: 100%;
   border-radius: 14px;
   background: var(--tone);
   transition:
     height 0.3s ease,
+    bottom 0.3s ease,
     background-color 0.3s ease;
 }
 
 .gauge__pct {
   font-family: var(--num);
-  font-size: 34px;
+  font-size: 42px;
   font-weight: 700;
   line-height: 1;
   color: var(--tone);
+}
+
+/* "22~40%"처럼 길어진 범위가 한 줄에 들어가게 한다 */
+.gauge--range .gauge__pct {
+  font-size: 25px;
+  white-space: nowrap;
+}
+
+.gauge--range .gauge__fatality {
+  white-space: normal;
 }
 
 .gauge__pct small {
