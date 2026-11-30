@@ -76,6 +76,14 @@ export function isValidAge(age: number): boolean {
 export const CRASH_BASE_KMH = 25
 export const CRASH_EXPONENT = 2
 
+/**
+ * 선형보간에 쓸 이산값의 간격과 범위 (km/h). 값은 위의 회귀식으로 만든다.
+ * 사고를 속도별로 직접 센 값이 아니며, KNOT_MAX_KMH는 논문 표본의 최고 속력이 아니다.
+ * 근거: docs/decisions/2026-11-30-062-interpolation-and-mvp.md
+ */
+export const KNOT_STEP_KMH = 2
+export const KNOT_MAX_KMH = 100
+
 /** 곡선의 기준이 되는 충돌 상대(승용차)의 질량 (kg) */
 export const REFERENCE_CAR_KG = 1500
 

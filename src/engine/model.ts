@@ -3,15 +3,16 @@ import {
   CRASH_BASE_KMH,
   CRASH_EXPONENT,
   HELMET_SPEED_FACTOR,
+  KNOT_MAX_KMH,
   LEVELS,
   LOW_SPEED_KMH,
   REFERENCE_CAR_KG,
   RISK_CURVES,
   TARGETS,
   isValidAge,
-  type LogitCoef,
   type RoadUser,
 } from './data'
+import { interpolate, riskTable } from './interpolate'
 import type { PartyResult, RiskInput, RiskResult } from './types'
 
 /** 두 물체가 정면 충돌할 때 각자가 받는 속도 변화 (질량 가중) */
@@ -27,11 +28,6 @@ export function carEquivalentKmh(closingKmh: number, selfKg: number, otherKg: nu
   return deltaV(closingKmh, selfKg, otherKg) / deltaV(1, selfKg, REFERENCE_CAR_KG)
 }
 
-/** 로지스틱 회귀 확률 (0~1) */
-export function logistic(c: LogitCoef, speedKmh: number, age: number): number {
-  return 1 / (1 + Math.exp(-(c.b0 + c.bSpeed * speedKmh + c.bAge * age)))
-}
-
 /** 부상 확률 (0~1). 사망 ≤ 중상 이상 ≤ 중등도 이상 */
 export interface InjuryRisk {
   moderate: number
@@ -39,19 +35,27 @@ export interface InjuryRisk {
   fatal: number
 }
 
-/** 승용차 환산 속력 → 부상 확률. 나이를 모르면 논문 표본의 중앙값을 쓴다. */
+/** 범위의 끝에서 부동소수점 오차 때문에 '범위 밖'이 되지 않도록 허용하는 차이 (km/h) */
+const SPEED_EPSILON = 1e-9
+
+/**
+ * 승용차 환산 속력 → 부상 확률. 회귀식으로 만든 이산값을 선형보간한다.
+ * 환산 속력이 이산값의 범위를 넘으면 값을 추정하지 않고 null을 돌려준다.
+ * 나이를 모르면 논문 표본의 중앙값을 쓴다.
+ */
 export function injuryRisk(
   user: RoadUser,
   equivalentKmh: number,
   age: number = RISK_CURVES[user].age,
-): InjuryRisk {
-  const v = Math.max(0, equivalentKmh)
-  const curve = RISK_CURVES[user]
+): InjuryRisk | null {
+  if (equivalentKmh > KNOT_MAX_KMH + SPEED_EPSILON) return null
+  const v = Math.min(KNOT_MAX_KMH, Math.max(0, equivalentKmh))
+  const table = riskTable(user, age)
   const ramp = Math.min(1, v / LOW_SPEED_KMH)
-  const moderate = ramp * logistic(curve.moderate, v, age)
+  const moderate = ramp * interpolate(table.moderate, v)
   // 따로 구한 곡선이라 아주 빠른 속력에서는 순서가 뒤집힐 수 있어 막아 둔다
-  const serious = Math.min(moderate, ramp * logistic(curve.serious, v, age))
-  const fatal = Math.min(serious, ramp * logistic(curve.fatal, v, age))
+  const serious = Math.min(moderate, ramp * interpolate(table.serious, v))
+  const fatal = Math.min(serious, ramp * interpolate(table.fatal, v))
   return { moderate, serious, fatal }
 }
 
@@ -62,11 +66,21 @@ export function severityPct(risk: InjuryRisk): number {
 
 const round1 = (n: number) => Math.round(n * 10) / 10
 
-/** 부상 확률 → 부상도, 단계, 전치 표시 */
-export function describe(risk: InjuryRisk, deltaVKmh: number): PartyResult {
+/** 부상 확률 → 부상도, 단계, 전치 표시. 확률이 없으면(자료 범위 밖) 숫자를 만들지 않는다. */
+export function describe(risk: InjuryRisk | null, deltaVKmh: number): PartyResult {
+  if (risk === null) {
+    return {
+      inRange: false,
+      level: '자료 범위 밖',
+      recovery: '계산할 수 없음',
+      tone: 'severe',
+      deltaVKmh: round1(deltaVKmh),
+    }
+  }
   const pct = severityPct(risk)
   const row = LEVELS.find((l) => pct <= l.maxPct) ?? LEVELS[LEVELS.length - 1]
   return {
+    inRange: true,
     severityPct: pct,
     seriousPct: round1(risk.serious * 100),
     fatalityPct: round1(risk.fatal * 100),
