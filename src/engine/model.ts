@@ -9,11 +9,12 @@ import {
   REFERENCE_CAR_KG,
   RISK_CURVES,
   TARGETS,
+  TARGET_ORDER,
   isValidAge,
   type RoadUser,
 } from './data'
 import { interpolate, riskTable } from './interpolate'
-import type { PartyResult, RiskInput, RiskResult } from './types'
+import type { MyRange, PartyResult, RangePoint, RiskInput, RiskResult, TargetKind } from './types'
 
 /** 두 물체가 정면 충돌할 때 각자가 받는 속도 변화 (질량 가중) */
 export function deltaV(closingKmh: number, selfKg: number, otherKg: number): number {
@@ -96,29 +97,67 @@ export function crashRiskRatio(speedKmh: number): number {
   return Math.pow(Math.max(0, speedKmh) / CRASH_BASE_KMH, CRASH_EXPONENT)
 }
 
+const myMass = (input: RiskInput) => input.riderKg + BIKES[input.bike].kg
+
+/** 대상과 정면 충돌할 때의 접근 속력 (km/h) */
+const closingSpeed = (input: RiskInput, target: TargetKind) =>
+  Math.max(0, input.speedKmh) + TARGETS[target].speedKmh
+
+/** 대상 하나와 충돌했을 때의 내 환산 속력과 결과 */
+function myResult(
+  input: RiskInput,
+  target: TargetKind,
+): { equivalentKmh: number; result: PartyResult } {
+  const closing = closingSpeed(input, target)
+  const myKg = myMass(input)
+  const targetKg = TARGETS[target].kg
+  const equivalentKmh =
+    carEquivalentKmh(closing, myKg, targetKg) * (input.helmet ? HELMET_SPEED_FACTOR : 1)
+  const risk = injuryRisk('cyclist', equivalentKmh, input.riderAge)
+  return { equivalentKmh, result: describe(risk, deltaV(closing, myKg, targetKg)) }
+}
+
+function assertAge(age: number): void {
+  if (!isValidAge(age)) throw new RangeError(`계산할 수 없는 나이: ${age}`)
+}
+
+/**
+ * 충돌 대상만 바꿔 내 결과의 최소와 최대를 구한다. input.target은 쓰지 않는다.
+ * 모두 같은 곡선을 쓰므로, 반올림한 결과 대신 환산 속력으로 비교한다.
+ */
+export function evaluateMyRange(input: RiskInput): MyRange {
+  assertAge(input.riderAge)
+  const excluded: TargetKind[] = []
+  const points: (RangePoint & { equivalentKmh: number })[] = []
+  for (const target of TARGET_ORDER) {
+    const { equivalentKmh, result } = myResult(input, target)
+    if (result.inRange) points.push({ target, result, equivalentKmh })
+    else excluded.push(target)
+  }
+  points.sort((a, b) => a.equivalentKmh - b.equivalentKmh)
+  const pick = (p: RangePoint | undefined): RangePoint | null =>
+    p ? { target: p.target, result: p.result } : null
+  return { min: pick(points[0]), max: pick(points.at(-1)), excluded }
+}
+
 /**
  * 입력 → 나와 상대의 결과 (순수 함수).
  * 나이는 내 결과에만 쓴다. 상대의 나이는 알 수 없어 논문 표본의 중앙값을 쓴다.
  * 계산할 수 없는 나이면 다른 나이로 바꾸지 않고 오류를 낸다.
  */
 export function evaluateRisk(input: RiskInput): RiskResult {
-  if (!isValidAge(input.riderAge)) {
-    throw new RangeError(`계산할 수 없는 나이: ${input.riderAge}`)
-  }
+  assertAge(input.riderAge)
   const target = TARGETS[input.target]
-  const myKg = input.riderKg + BIKES[input.bike].kg
-  const speed = Math.max(0, input.speedKmh)
-  const closing = speed + target.speedKmh
-
-  const myKmh =
-    carEquivalentKmh(closing, myKg, target.kg) * (input.helmet ? HELMET_SPEED_FACTOR : 1)
+  const myKg = myMass(input)
+  const closing = closingSpeed(input, input.target)
   const otherKmh = carEquivalentKmh(closing, target.kg, myKg)
 
   return {
-    me: describe(injuryRisk('cyclist', myKmh, input.riderAge), deltaV(closing, myKg, target.kg)),
+    me: myResult(input, input.target).result,
+    myRange: evaluateMyRange(input),
     other: describe(injuryRisk(target.user, otherKmh), deltaV(closing, target.kg, myKg)),
     targetSpeedKmh: target.speedKmh,
     closingSpeedKmh: closing,
-    crashRiskRatio: crashRiskRatio(speed),
+    crashRiskRatio: crashRiskRatio(input.speedKmh),
   }
 }

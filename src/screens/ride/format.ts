@@ -3,6 +3,11 @@ export function formatFatality(pct: number): string {
   return pct < 0.1 ? '0.1% 미만' : `${pct.toFixed(1)}%`
 }
 
+/** 최소와 최대의 글자가 같으면 하나만 쓴다 */
+export function joinRange(min: string, max: string): string {
+  return min === max ? min : `${min}~${max}`
+}
+
 /** 사고 위험 배수 표시 (25km/h = 1배) */
 export function formatCrashRisk(ratio: number): string {
   // 멈춰 있어도 위험이 전혀 없는 것은 아니므로 0.0배로 쓰지 않는다
@@ -14,4 +19,12 @@ export function collisionNote(speedKmh: number, targetKmh: number): string {
   return Math.round(speedKmh) === 0
     ? `정지 중: 상대가 ${targetKmh}km/h로 와서 정면 충돌하면`
     : `이 속도로 정면 충돌하면 (상대 ${targetKmh}km/h 가정)`
+}
+
+/** 최소~최대의 충돌 전제 문구 */
+export function rangeNote(speedKmh: number, targetSpeeds: readonly number[]): string {
+  const speeds = `${Math.min(...targetSpeeds)}~${Math.max(...targetSpeeds)}km/h`
+  return Math.round(speedKmh) === 0
+    ? `정지 중: 대상이 각각 와서 정면 충돌하면 (${speeds})`
+    : `대상마다 정면 충돌하면 (상대 ${speeds} 가정)`
 }

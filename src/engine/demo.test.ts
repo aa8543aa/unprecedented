@@ -12,7 +12,7 @@ const base: RiskInput = {
   target: 'car',
 }
 
-describe('발표 데모: 보행자', () => {
+describe('상대의 계산 (화면과 발표에는 쓰지 않지만 나중에 되돌릴 수 있게 확인)', () => {
   it('25km/h에서 보행자가 나보다 두 배 이상 다친다', () => {
     const { me, other } = evaluateRisk({ ...base, target: 'pedestrian' })
     expect([me.severityPct, other.severityPct]).toEqual([5, 12])

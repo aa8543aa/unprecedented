@@ -2,9 +2,13 @@ import { useState, type ReactNode } from 'react'
 import { BIKES, TARGET_ORDER, TARGETS, type TargetKind } from '../../engine'
 import { useRisk } from '../../engine/useRisk'
 import type { Settings } from '../../settings/settings'
-import { collisionNote, formatCrashRisk } from './format'
-import { PartyGauge } from './PartyGauge'
+import { collisionNote, formatCrashRisk, rangeNote } from './format'
+import { MyGauge } from './MyGauge'
+import { TargetPanel } from './TargetPanel'
 import './RideScreen.css'
+
+/** 최소~최대에서 비교하는 대상의 가정 속력 (km/h) */
+const TARGET_SPEEDS = TARGET_ORDER.map((k) => TARGETS[k].speedKmh)
 
 interface Props {
   settings: Settings
@@ -27,6 +31,7 @@ export function RideScreen({
   onOpenSettings,
 }: Props) {
   const [target, setTarget] = useState<TargetKind>('car')
+  const [showRange, setShowRange] = useState(false)
   const risk = useRisk({
     speedKmh,
     riderKg: settings.riderKg,
@@ -35,7 +40,6 @@ export function RideScreen({
     helmet: settings.helmet,
     target,
   })
-  const t = TARGETS[target]
   const nextTarget = () =>
     setTarget(TARGET_ORDER[(TARGET_ORDER.indexOf(target) + 1) % TARGET_ORDER.length])
 
@@ -57,32 +61,18 @@ export function RideScreen({
         </span>
       </div>
 
-      <PartyGauge
-        side="left"
-        label="나"
-        title={<strong>나</strong>}
+      <MyGauge
         subtitle={`${BIKES[settings.bike].name} · ${settings.riderKg}kg · ${settings.riderAge}세 · ${settings.helmet ? '헬멧 착용' : '헬멧 없음'}`}
         result={risk.me}
+        range={showRange ? risk.myRange : null}
       />
 
-      <PartyGauge
-        side="right"
-        label={t.name}
-        title={
-          <button
-            type="button"
-            className="gauge__target"
-            onClick={nextTarget}
-            aria-label={`충돌 대상: ${t.name}. 눌러서 바꾸기`}
-          >
-            <span>{t.name}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </button>
-        }
-        subtitle={`${t.kg >= 1000 ? `${t.kg / 1000}t` : `${t.kg}kg`} · ${t.speedKmh}km/h`}
-        result={risk.other}
+      <TargetPanel
+        target={target}
+        onNextTarget={nextTarget}
+        range={risk.myRange}
+        showRange={showRange}
+        onToggleRange={() => setShowRange(!showRange)}
       />
 
       <div className="ride__bottom">
@@ -92,7 +82,11 @@ export function RideScreen({
             {settings.wet && (
               <strong className="ride__wet">젖은 노면: 제동 주의 · 확률에는 미반영</strong>
             )}
-            <span>{collisionNote(speedKmh, risk.targetSpeedKmh)}</span>
+            <span>
+              {showRange
+                ? rangeNote(speedKmh, TARGET_SPEEDS)
+                : collisionNote(speedKmh, risk.targetSpeedKmh)}
+            </span>
             <small>
               회귀식 보간 추정(참고용) · 의료 판단 아님 · 사망률은 충돌했을 때 기준 · 부상도와 다름
             </small>
