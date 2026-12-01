@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 806" width="960" height="806" role="img" aria-label="MACCS 보고서의 자전거 속력, 머리 부상, 부위별 부상">
+<style>
+.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.grid{stroke:#e1e0d9}.b{fill:#2a78d6}.o{fill:#eb6834}.bs{stroke:#2a78d6;stroke-width:2}.ho{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2}.none{fill:none;stroke:#e1e0d9}.ring{fill:none;stroke:#2a78d6;stroke-width:2}
+text{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px}.title{font-size:19px;font-weight:700}.h{font-size:16px;font-weight:700}.sub{font-size:14px;font-weight:700}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grid{stroke:#2c2c2a}.b{fill:#3987e5}.o{fill:#d95926}.bs{stroke:#3987e5}.ho{fill:#1a1a19;stroke:#3987e5}.none{stroke:#383835}.ring{stroke:#3987e5}}
+</style>
+<rect width="960" height="806" class="bg"/>
+<text x="24" y="36" class="t1 title" text-anchor="start">MACCS 보고서의 원본 구간 (호주, 2012년)</text>
+<text x="24" y="60" class="t2" text-anchor="start">응급실에 온 환자의 값이며, 조사 방법 때문에 사망 사고는 빠졌다. 새 구간을 만들거나 보간하지 않았다.</text>
+<text x="24" y="98" class="t1 h" text-anchor="start">1. 사고 당시의 자전거 속력: 5km/h 간격 (145명, 그림 13에서 복원)</text>
+<rect x="40" y="260" width="52" height="30" rx="2" class="b"><title>0~4km/h: 5명</title></rect>
+<text x="66" y="253" class="t1" text-anchor="middle">5</text>
+<text x="66" y="310" class="t2" text-anchor="middle">0~4</text>
+<rect x="109" y="206" width="52" height="84" rx="2" class="b"><title>5~9km/h: 14명</title></rect>
+<text x="135" y="199" class="t1" text-anchor="middle">14</text>
+<text x="135" y="310" class="t2" text-anchor="middle">5~9</text>
+<rect x="178" y="176" width="52" height="114" rx="2" class="b"><title>10~14km/h: 19명</title></rect>
+<text x="204" y="169" class="t1" text-anchor="middle">19</text>
+<text x="204" y="310" class="t2" text-anchor="middle">10~14</text>
+<rect x="247" y="140" width="52" height="150" rx="2" class="b"><title>15~19km/h: 25명</title></rect>
+<text x="273" y="133" class="t1" text-anchor="middle">25</text>
+<text x="273" y="310" class="t2" text-anchor="middle">15~19</text>
+<rect x="316" y="128" width="52" height="162" rx="2" class="b"><title>20~24km/h: 27명</title></rect>
+<text x="342" y="121" class="t1" text-anchor="middle">27</text>
+<text x="342" y="310" class="t2" text-anchor="middle">20~24</text>
+<rect x="385" y="194" width="52" height="96" rx="2" class="b"><title>25~29km/h: 16명</title></rect>
+<text x="411" y="187" class="t1" text-anchor="middle">16</text>
+<text x="411" y="310" class="t2" text-anchor="middle">25~29</text>
+<rect x="454" y="188" width="52" height="102" rx="2" class="b"><title>30~34km/h: 17명</title></rect>
+<text x="480" y="181" class="t1" text-anchor="middle">17</text>
+<text x="480" y="310" class="t2" text-anchor="middle">30~34</text>
+<rect x="523" y="236" width="52" height="54" rx="2" class="b"><title>35~39km/h: 9명</title></rect>
+<text x="549" y="229" class="t1" text-anchor="middle">9</text>
+<text x="549" y="310" class="t2" text-anchor="middle">35~39</text>
+<rect x="592" y="248" width="52" height="42" rx="2" class="b"><title>40~44km/h: 7명</title></rect>
+<text x="618" y="241" class="t1" text-anchor="middle">7</text>
+<text x="618" y="310" class="t2" text-anchor="middle">40~44</text>
+<rect x="661" y="272" width="52" height="18" rx="2" class="b"><title>45~49km/h: 3명</title></rect>
+<text x="687" y="265" class="t1" text-anchor="middle">3</text>
+<text x="687" y="310" class="t2" text-anchor="middle">45~49</text>
+<rect x="730" y="284" width="52" height="6" rx="2" class="b"><title>50~54km/h: 1명</title></rect>
+<text x="756" y="277" class="t1" text-anchor="middle">1</text>
+<text x="756" y="310" class="t2" text-anchor="middle">50~54</text>
+<rect x="799" y="284" width="52" height="6" rx="2" class="b"><title>55~59km/h: 1명</title></rect>
+<text x="825" y="277" class="t1" text-anchor="middle">1</text>
+<text x="825" y="310" class="t2" text-anchor="middle">55~59</text>
+<rect x="868" y="284" width="52" height="6" rx="2" class="b"><title>60~64km/h: 1명</title></rect>
+<text x="894" y="277" class="t1" text-anchor="middle">1</text>
+<text x="894" y="310" class="t2" text-anchor="middle">60~64</text>
+<line x1="30" x2="930" y1="290" y2="290" class="grid"/>
+<text x="930" y="330" class="t2" text-anchor="end">자전거 속력 (km/h)</text>
+<text x="24" y="372" class="t1 h" text-anchor="start">2. 속력별로 머리를 다친 비율: 세 구간 (134명 중 15명, 표 23에서 복원)</text>
+<line x1="300" x2="300" y1="386" y2="464" class="grid"/>
+<text x="300" y="481" class="t2" text-anchor="middle">0%</text>
+<line x1="410" x2="410" y1="386" y2="464" class="grid"/>
+<text x="410" y="481" class="t2" text-anchor="middle">10%</text>
+<line x1="520" x2="520" y1="386" y2="464" class="grid"/>
+<text x="520" y="481" class="t2" text-anchor="middle">20%</text>
+<line x1="630" x2="630" y1="386" y2="464" class="grid"/>
+<text x="630" y="481" class="t2" text-anchor="middle">30%</text>
+<line x1="740" x2="740" y1="386" y2="464" class="grid"/>
+<text x="740" y="481" class="t2" text-anchor="middle">40%</text>
+<text x="288" y="403" class="t1" text-anchor="end">20km/h 미만</text>
+<line x1="318.8" x2="450.7" y1="399" y2="399" class="bs"/>
+<circle cx="355" cy="399" r="5" class="ho"><title>20km/h 미만: 60명 중 3명, 95% 신뢰구간 1.71~13.7%</title></circle>
+<text x="936" y="403" class="t1" text-anchor="end">5.0% (3/60명)</text>
+<text x="288" y="429" class="t1" text-anchor="end">20~29km/h</text>
+<line x1="360.1" x2="587.2" y1="425" y2="425" class="bs"/>
+<circle cx="437.5" cy="425" r="5" class="ho"><title>20~29km/h: 40명 중 5명, 95% 신뢰구간 5.46~26.11%</title></circle>
+<text x="936" y="429" class="t1" text-anchor="end">12.5% (5/40명)</text>
+<text x="288" y="455" class="t1" text-anchor="end">30km/h 이상</text>
+<line x1="413.9" x2="704.8" y1="451" y2="451" class="bs"/>
+<circle cx="526.5" cy="451" r="5" class="ho"><title>30km/h 이상: 34명 중 7명, 95% 신뢰구간 10.35~36.8%</title></circle>
+<text x="936" y="455" class="t1" text-anchor="end">20.6% (7/34명)</text>
+<text x="24" y="524" class="t1 h" text-anchor="start">3. 다친 부위: 속력 구분 없음 (158명, 표 20)</text>
+<rect x="24" y="538" width="11" height="11" rx="2" class="b"/><rect x="130" y="538" width="11" height="11" rx="2" class="o"/>
+<text x="42" y="548" class="t2" text-anchor="start">모든 부상</text>
+<text x="148" y="548" class="t2" text-anchor="start">그중 심한 부상 (AIS 3 이상)</text>
+<text x="100" y="579" class="t1" text-anchor="end">팔</text>
+<rect x="112" y="564" width="554.4000000000001" height="20" rx="2" class="b"/>
+<text x="676.4" y="579" class="t1" text-anchor="start">79.7% (126명) · 심한 부상 0명</text>
+<text x="100" y="607" class="t1" text-anchor="end">다리</text>
+<rect x="112" y="592" width="290.40000000000003" height="20" rx="2" class="b"/>
+<rect x="112" y="592" width="4.4" height="20" rx="2" class="o"/>
+<text x="412.4" y="607" class="t1" text-anchor="start">41.8% (66명) · 심한 부상 1명</text>
+<text x="100" y="635" class="t1" text-anchor="end">얼굴</text>
+<rect x="112" y="620" width="132" height="20" rx="2" class="b"/>
+<text x="254" y="635" class="t1" text-anchor="start">18.9% (30명) · 심한 부상 0명</text>
+<text x="100" y="663" class="t1" text-anchor="end">배·골반</text>
+<rect x="112" y="648" width="92.4" height="20" rx="2" class="b"/>
+<text x="214.4" y="663" class="t1" text-anchor="start">13.3% (21명) · 심한 부상 0명</text>
+<text x="100" y="691" class="t1" text-anchor="end">머리</text>
+<rect x="112" y="676" width="66" height="20" rx="2" class="b"/>
+<rect x="112" y="676" width="13.200000000000001" height="20" rx="2" class="o"/>
+<text x="188" y="691" class="t1" text-anchor="start">9.5% (15명) · 심한 부상 3명</text>
+<text x="100" y="719" class="t1" text-anchor="end">가슴</text>
+<rect x="112" y="704" width="66" height="20" rx="2" class="b"/>
+<rect x="112" y="704" width="4.4" height="20" rx="2" class="o"/>
+<text x="188" y="719" class="t1" text-anchor="start">9.5% (15명) · 심한 부상 1명</text>
+<text x="100" y="747" class="t1" text-anchor="end">목</text>
+<rect x="112" y="732" width="22" height="20" rx="2" class="b"/>
+<text x="144" y="747" class="t1" text-anchor="start">3.2% (5명) · 심한 부상 0명</text>
+<text x="100" y="775" class="t1" text-anchor="end">척추</text>
+<rect x="112" y="760" width="8.8" height="20" rx="2" class="b"/>
+<rect x="112" y="760" width="4.4" height="20" rx="2" class="o"/>
+<text x="130.8" y="775" class="t1" text-anchor="start">1.3% (2명) · 심한 부상 1명</text>
+</svg>

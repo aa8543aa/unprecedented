@@ -1,0 +1,39 @@
+table,group,events,patients,value_type,note
+speed_distribution,0-4 km/h,5,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,5-9 km/h,14,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,10-14 km/h,19,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,15-19 km/h,25,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,20-24 km/h,27,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,25-29 km/h,16,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,30-34 km/h,17,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,35-39 km/h,9,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,40-44 km/h,7,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,45-49 km/h,3,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,50-54 km/h,1,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,55-59 km/h,1,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+speed_distribution,60-64 km/h,1,145,그림에서 복원,그림 13의 막대 높이로 구한 인원
+head_injury_by_speed,20km/h 미만,3,60,표에서 복원,표 23의 계수와 표준오차에 맞는 유일한 인원
+head_injury_by_speed,20~29km/h,5,40,표에서 복원,표 23의 계수와 표준오차에 맞는 유일한 인원
+head_injury_by_speed,30km/h 이상,7,34,표에서 복원,표 23의 계수와 표준오차에 맞는 유일한 인원
+body_region_all_ais,팔,126,158,원문 인원,표 20
+body_region_ais3plus,팔,0,158,원문 인원,표 20
+body_region_all_ais,다리,66,158,원문 인원,표 20
+body_region_ais3plus,다리,1,158,원문 인원,표 20
+body_region_all_ais,얼굴,30,158,원문 인원,표 20
+body_region_ais3plus,얼굴,0,158,원문 인원,표 20
+body_region_all_ais,배·골반,21,158,원문 인원,표 20
+body_region_ais3plus,배·골반,0,158,원문 인원,표 20
+body_region_all_ais,머리,15,158,원문 인원,표 20
+body_region_ais3plus,머리,3,158,원문 인원,표 20
+body_region_all_ais,가슴,15,158,원문 인원,표 20
+body_region_ais3plus,가슴,1,158,원문 인원,표 20
+body_region_all_ais,목,5,158,원문 인원,표 20
+body_region_ais3plus,목,0,158,원문 인원,표 20
+body_region_all_ais,척추,2,158,원문 인원,표 20
+body_region_ais3plus,척추,1,158,원문 인원,표 20
+mais,MAIS 1,72,158,원문 인원,표 19
+mais,MAIS 2,69,158,원문 인원,표 19
+mais,MAIS 3,2,158,원문 인원,표 19
+mais,MAIS 4,3,158,원문 인원,표 19
+mais,MAIS 5,1,158,원문 인원,표 19
+mais,분류할 수 없음,11,158,원문 인원,표 19

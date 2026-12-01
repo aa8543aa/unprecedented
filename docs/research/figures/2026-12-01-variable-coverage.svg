@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 642" width="960" height="642" role="img" aria-label="자료별 변수와 결과의 유무">
+<style>
+.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.grid{stroke:#e1e0d9}.b{fill:#2a78d6}.o{fill:#eb6834}.bs{stroke:#2a78d6;stroke-width:2}.ho{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2}.none{fill:none;stroke:#e1e0d9}.ring{fill:none;stroke:#2a78d6;stroke-width:2}
+text{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px}.title{font-size:19px;font-weight:700}.h{font-size:16px;font-weight:700}.sub{font-size:14px;font-weight:700}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grid{stroke:#2c2c2a}.b{fill:#3987e5}.o{fill:#d95926}.bs{stroke:#3987e5}.ho{fill:#1a1a19;stroke:#3987e5}.none{stroke:#383835}.ring{stroke:#3987e5}}
+</style>
+<rect width="960" height="642" class="bg"/>
+<text x="24" y="36" class="t1 title" text-anchor="start">자료별 변수와 결과</text>
+<circle cx="34" cy="62" r="8" class="b"/>
+<text x="50" y="67" class="t2" text-anchor="start">있음 (변수는 결과를 나눈 값)</text>
+<circle cx="264" cy="62" r="7" class="ring"/>
+<text x="280" y="67" class="t2" text-anchor="start">조사했지만 결과를 나누지 않았거나 일부만 있음</text>
+<text x="470" y="104" class="t1 h" text-anchor="middle">변수</text>
+<text x="816" y="104" class="t1 h" text-anchor="middle">결과</text>
+<text x="320" y="130" class="t1" text-anchor="middle">속력</text>
+<text x="420" y="130" class="t1" text-anchor="middle">나이</text>
+<text x="520" y="130" class="t1" text-anchor="middle">사고 유형</text>
+<text x="620" y="130" class="t1" text-anchor="middle">헬멧</text>
+<text x="730" y="130" class="t1" text-anchor="middle">부위</text>
+<text x="816" y="130" class="t1" text-anchor="middle">부상 정도</text>
+<text x="902" y="130" class="t1" text-anchor="middle">사망</text>
+<line x1="24" x2="936" y1="146" y2="146" class="grid"/>
+<text x="24" y="163" class="t1" text-anchor="start">MACCS (호주)</text>
+<text x="24" y="180" class="t2" text-anchor="start">158명</text>
+<circle cx="320" cy="166" r="8" class="b"/>
+<circle cx="420" cy="166" r="7" class="ring"/>
+<circle cx="520" cy="166" r="7" class="ring"/>
+<circle cx="620" cy="166" r="7" class="ring"/>
+<circle cx="730" cy="166" r="8" class="b"/>
+<circle cx="816" cy="166" r="8" class="b"/>
+<text x="902" y="171" class="t2" text-anchor="middle">없음</text>
+<line x1="24" x2="936" y1="186" y2="186" class="grid"/>
+<text x="24" y="203" class="t1" text-anchor="start">UDV (독일)</text>
+<text x="24" y="220" class="t2" text-anchor="start">543명</text>
+<circle cx="320" cy="206" r="8" class="b"/>
+<circle cx="420" cy="206" r="8" class="b"/>
+<circle cx="520" cy="206" r="8" class="b"/>
+<circle cx="620" cy="206" r="8" class="b"/>
+<circle cx="730" cy="206" r="7" class="ring"/>
+<circle cx="816" cy="206" r="8" class="b"/>
+<text x="902" y="211" class="t2" text-anchor="middle">없음</text>
+<line x1="24" x2="936" y1="226" y2="226" class="grid"/>
+<text x="24" y="243" class="t1" text-anchor="start">CATS (독일)</text>
+<text x="24" y="260" class="t2" text-anchor="start">252건</text>
+<circle cx="320" cy="246" r="7" class="ring"/>
+<circle cx="420" cy="246" r="7" class="ring"/>
+<circle cx="520" cy="246" r="7" class="ring"/>
+<text x="620" y="251" class="t2" text-anchor="middle">모름</text>
+<text x="730" y="251" class="t2" text-anchor="middle">없음</text>
+<circle cx="816" cy="246" r="7" class="ring"/>
+<circle cx="902" cy="246" r="7" class="ring"/>
+<line x1="24" x2="936" y1="266" y2="266" class="grid"/>
+<text x="24" y="283" class="t1" text-anchor="start">투르가우 (스위스)</text>
+<text x="24" y="300" class="t2" text-anchor="start">일반 자전거 55명</text>
+<circle cx="320" cy="286" r="7" class="ring"/>
+<circle cx="420" cy="286" r="7" class="ring"/>
+<circle cx="520" cy="286" r="7" class="ring"/>
+<circle cx="620" cy="286" r="7" class="ring"/>
+<circle cx="730" cy="286" r="8" class="b"/>
+<circle cx="816" cy="286" r="7" class="ring"/>
+<text x="902" y="291" class="t2" text-anchor="middle">없음</text>
+<line x1="24" x2="936" y1="306" y2="306" class="grid"/>
+<text x="24" y="323" class="t1" text-anchor="start">NTDB (미국)</text>
+<text x="24" y="340" class="t2" text-anchor="start">185,960명</text>
+<text x="320" y="331" class="t2" text-anchor="middle">없음</text>
+<circle cx="420" cy="326" r="7" class="ring"/>
+<circle cx="520" cy="326" r="8" class="b"/>
+<circle cx="620" cy="326" r="7" class="ring"/>
+<text x="730" y="331" class="t2" text-anchor="middle">없음</text>
+<circle cx="816" cy="326" r="7" class="ring"/>
+<circle cx="902" cy="326" r="8" class="b"/>
+<line x1="24" x2="936" y1="346" y2="346" class="grid"/>
+<text x="24" y="363" class="t1" text-anchor="start">취리히 (스위스)</text>
+<text x="24" y="380" class="t2" text-anchor="start">일반 자전거 1,141명</text>
+<text x="320" y="371" class="t2" text-anchor="middle">없음</text>
+<circle cx="420" cy="366" r="7" class="ring"/>
+<circle cx="520" cy="366" r="7" class="ring"/>
+<circle cx="620" cy="366" r="7" class="ring"/>
+<circle cx="730" cy="366" r="8" class="b"/>
+<circle cx="816" cy="366" r="7" class="ring"/>
+<circle cx="902" cy="366" r="8" class="b"/>
+<line x1="24" x2="936" y1="386" y2="386" class="grid"/>
+<text x="24" y="403" class="t1" text-anchor="start">DGU (독일 등)</text>
+<text x="24" y="420" class="t2" text-anchor="start">일반 자전거 8,010명</text>
+<text x="320" y="411" class="t2" text-anchor="middle">없음</text>
+<circle cx="420" cy="406" r="7" class="ring"/>
+<text x="520" y="411" class="t2" text-anchor="middle">없음</text>
+<text x="620" y="411" class="t2" text-anchor="middle">없음</text>
+<circle cx="730" cy="406" r="8" class="b"/>
+<circle cx="816" cy="406" r="8" class="b"/>
+<circle cx="902" cy="406" r="8" class="b"/>
+<line x1="24" x2="936" y1="426" y2="426" class="grid"/>
+<text x="24" y="443" class="t1" text-anchor="start">프라이부르크 (독일)</text>
+<text x="24" y="460" class="t2" text-anchor="start">일반 자전거 224명</text>
+<text x="320" y="451" class="t2" text-anchor="middle">없음</text>
+<circle cx="420" cy="446" r="7" class="ring"/>
+<text x="520" y="451" class="t2" text-anchor="middle">모름</text>
+<text x="620" y="451" class="t2" text-anchor="middle">모름</text>
+<circle cx="730" cy="446" r="8" class="b"/>
+<circle cx="816" cy="446" r="8" class="b"/>
+<text x="902" y="451" class="t2" text-anchor="middle">모름</text>
+<line x1="24" x2="936" y1="466" y2="466" class="grid"/>
+<text x="24" y="483" class="t1" text-anchor="start">밀라노 (이탈리아)</text>
+<text x="24" y="500" class="t2" text-anchor="start">446명</text>
+<text x="320" y="491" class="t2" text-anchor="middle">없음</text>
+<circle cx="420" cy="486" r="8" class="b"/>
+<circle cx="520" cy="486" r="7" class="ring"/>
+<circle cx="620" cy="486" r="7" class="ring"/>
+<circle cx="730" cy="486" r="8" class="b"/>
+<circle cx="816" cy="486" r="8" class="b"/>
+<circle cx="902" cy="486" r="8" class="b"/>
+<line x1="24" x2="936" y1="506" y2="506" class="grid"/>
+<text x="24" y="523" class="t1" text-anchor="start">JTDB (일본)</text>
+<text x="24" y="540" class="t2" text-anchor="start">8,281명</text>
+<text x="320" y="531" class="t2" text-anchor="middle">없음</text>
+<circle cx="420" cy="526" r="8" class="b"/>
+<text x="520" y="531" class="t2" text-anchor="middle">없음</text>
+<text x="620" y="531" class="t2" text-anchor="middle">없음</text>
+<circle cx="730" cy="526" r="8" class="b"/>
+<circle cx="816" cy="526" r="8" class="b"/>
+<circle cx="902" cy="526" r="8" class="b"/>
+<line x1="24" x2="936" y1="546" y2="546" class="grid"/>
+<text x="24" y="563" class="t1" text-anchor="start">한국 2023</text>
+<text x="24" y="580" class="t2" text-anchor="start">경찰에 신고된 사고</text>
+<text x="320" y="571" class="t2" text-anchor="middle">없음</text>
+<circle cx="420" cy="566" r="8" class="b"/>
+<circle cx="520" cy="566" r="8" class="b"/>
+<text x="620" y="571" class="t2" text-anchor="middle">없음</text>
+<text x="730" y="571" class="t2" text-anchor="middle">없음</text>
+<circle cx="816" cy="566" r="7" class="ring"/>
+<circle cx="902" cy="566" r="8" class="b"/>
+<line x1="24" x2="936" y1="586" y2="586" class="grid"/>
+<text x="24" y="603" class="t1" text-anchor="start">론 (프랑스)</text>
+<text x="24" y="620" class="t2" text-anchor="start">1,541명</text>
+<text x="320" y="611" class="t2" text-anchor="middle">없음</text>
+<text x="420" y="611" class="t2" text-anchor="middle">모름</text>
+<circle cx="520" cy="606" r="8" class="b"/>
+<text x="620" y="611" class="t2" text-anchor="middle">없음</text>
+<circle cx="730" cy="606" r="8" class="b"/>
+<circle cx="816" cy="606" r="8" class="b"/>
+<text x="902" y="611" class="t2" text-anchor="middle">모름</text>
+</svg>
