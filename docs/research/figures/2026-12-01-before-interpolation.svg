@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 710" width="960" height="710" role="img" aria-label="선형보간 전 데이터의 속력 간격">
+<style>
+.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.grid{stroke:#e1e0d9}.c0{fill:#2a78d6}.c1{fill:#eb6834}.c2{fill:#1baf7a}.arrow{fill:none;stroke:#2a78d6;stroke-width:2}
+text{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px}.title{font-size:19px;font-weight:700}.h{font-size:15px;font-weight:700}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grid{stroke:#2c2c2a}.c0{fill:#3987e5}.c1{fill:#d95926}.c2{fill:#199e70}.arrow{stroke:#3987e5}}
+</style>
+<rect width="960" height="710" class="bg"/>
+<text x="24" y="36" class="t1 title" text-anchor="start">선형보간 전 데이터의 속력 간격</text>
+<text x="24" y="60" class="t2" text-anchor="start">점과 구간을 선으로 잇지 않았다. 차량 충돌의 점은 사고를 센 값이 아니라 회귀식으로 계산한 값이다.</text>
+<text x="24" y="98" class="t1 h" text-anchor="start">차량 충돌: 2km/h 간격의 점 51개 (39세 자전거 이용자)</text>
+<circle cx="90" cy="120" r="4" class="c0"><title>중등도 이상</title></circle>
+<text x="102" y="124" class="t2" text-anchor="start">중등도 이상</text>
+<rect x="206.5" y="116.5" width="7" height="7" class="c1"><title>중상 이상</title></rect>
+<text x="222" y="124" class="t2" text-anchor="start">중상 이상</text>
+<path d="M330,115 l5,9 h-10 Z" class="c2"><title>사망</title></path>
+<text x="342" y="124" class="t2" text-anchor="start">사망</text>
+<line x1="80" y1="140" x2="80" y2="400" class="grid"/>
+<text x="80" y="418" class="t2" text-anchor="middle">0</text>
+<line x1="164" y1="140" x2="164" y2="400" class="grid"/>
+<text x="164" y="418" class="t2" text-anchor="middle">10</text>
+<line x1="248" y1="140" x2="248" y2="400" class="grid"/>
+<text x="248" y="418" class="t2" text-anchor="middle">20</text>
+<line x1="332" y1="140" x2="332" y2="400" class="grid"/>
+<text x="332" y="418" class="t2" text-anchor="middle">30</text>
+<line x1="416" y1="140" x2="416" y2="400" class="grid"/>
+<text x="416" y="418" class="t2" text-anchor="middle">40</text>
+<line x1="500" y1="140" x2="500" y2="400" class="grid"/>
+<text x="500" y="418" class="t2" text-anchor="middle">50</text>
+<line x1="584" y1="140" x2="584" y2="400" class="grid"/>
+<text x="584" y="418" class="t2" text-anchor="middle">60</text>
+<line x1="668" y1="140" x2="668" y2="400" class="grid"/>
+<text x="668" y="418" class="t2" text-anchor="middle">70</text>
+<line x1="752" y1="140" x2="752" y2="400" class="grid"/>
+<text x="752" y="418" class="t2" text-anchor="middle">80</text>
+<line x1="836" y1="140" x2="836" y2="400" class="grid"/>
+<text x="836" y="418" class="t2" text-anchor="middle">90</text>
+<line x1="920" y1="140" x2="920" y2="400" class="grid"/>
+<text x="920" y="418" class="t2" text-anchor="middle">100</text>
+<text x="920" y="438" class="t2" text-anchor="end">접근 속력 (km/h)</text>
+<line x1="80" y1="400" x2="920" y2="400" class="grid"/>
+<text x="72" y="404" class="t2" text-anchor="end">0%</text>
+<line x1="80" y1="335" x2="920" y2="335" class="grid"/>
+<text x="72" y="339" class="t2" text-anchor="end">25%</text>
+<line x1="80" y1="270" x2="920" y2="270" class="grid"/>
+<text x="72" y="274" class="t2" text-anchor="end">50%</text>
+<line x1="80" y1="205" x2="920" y2="205" class="grid"/>
+<text x="72" y="209" class="t2" text-anchor="end">75%</text>
+<line x1="80" y1="140" x2="920" y2="140" class="grid"/>
+<text x="72" y="144" class="t2" text-anchor="end">100%</text>
+<circle cx="80" cy="380.1" r="4" class="c0"><title>0km/h, 중등도 이상 7.7%</title></circle>
+<circle cx="96.8" cy="378.1" r="4" class="c0"><title>2km/h, 중등도 이상 8.4%</title></circle>
+<circle cx="113.6" cy="375.9" r="4" class="c0"><title>4km/h, 중등도 이상 9.3%</title></circle>
+<circle cx="130.4" cy="373.5" r="4" class="c0"><title>6km/h, 중등도 이상 10.2%</title></circle>
+<circle cx="147.2" cy="371" r="4" class="c0"><title>8km/h, 중등도 이상 11.2%</title></circle>
+<circle cx="164" cy="368.2" r="4" class="c0"><title>10km/h, 중등도 이상 12.2%</title></circle>
+<circle cx="180.8" cy="365.2" r="4" class="c0"><title>12km/h, 중등도 이상 13.4%</title></circle>
+<circle cx="197.6" cy="361.9" r="4" class="c0"><title>14km/h, 중등도 이상 14.7%</title></circle>
+<circle cx="214.4" cy="358.4" r="4" class="c0"><title>16km/h, 중등도 이상 16.0%</title></circle>
+<circle cx="231.2" cy="354.6" r="4" class="c0"><title>18km/h, 중등도 이상 17.5%</title></circle>
+<circle cx="248" cy="350.6" r="4" class="c0"><title>20km/h, 중등도 이상 19.0%</title></circle>
+<circle cx="264.8" cy="346.3" r="4" class="c0"><title>22km/h, 중등도 이상 20.7%</title></circle>
+<circle cx="281.6" cy="341.7" r="4" class="c0"><title>24km/h, 중등도 이상 22.4%</title></circle>
+<circle cx="298.4" cy="336.9" r="4" class="c0"><title>26km/h, 중등도 이상 24.3%</title></circle>
+<circle cx="315.2" cy="331.8" r="4" class="c0"><title>28km/h, 중등도 이상 26.2%</title></circle>
+<circle cx="332" cy="326.4" r="4" class="c0"><title>30km/h, 중등도 이상 28.3%</title></circle>
+<circle cx="348.8" cy="320.8" r="4" class="c0"><title>32km/h, 중등도 이상 30.4%</title></circle>
+<circle cx="365.6" cy="315" r="4" class="c0"><title>34km/h, 중등도 이상 32.7%</title></circle>
+<circle cx="382.4" cy="308.9" r="4" class="c0"><title>36km/h, 중등도 이상 35.0%</title></circle>
+<circle cx="399.2" cy="302.7" r="4" class="c0"><title>38km/h, 중등도 이상 37.4%</title></circle>
+<circle cx="416" cy="296.3" r="4" class="c0"><title>40km/h, 중등도 이상 39.9%</title></circle>
+<circle cx="432.8" cy="289.7" r="4" class="c0"><title>42km/h, 중등도 이상 42.4%</title></circle>
+<circle cx="449.6" cy="283.1" r="4" class="c0"><title>44km/h, 중등도 이상 45.0%</title></circle>
+<circle cx="466.4" cy="276.4" r="4" class="c0"><title>46km/h, 중등도 이상 47.6%</title></circle>
+<circle cx="483.2" cy="269.6" r="4" class="c0"><title>48km/h, 중등도 이상 50.1%</title></circle>
+<circle cx="500" cy="262.9" r="4" class="c0"><title>50km/h, 중등도 이상 52.7%</title></circle>
+<circle cx="516.8" cy="256.1" r="4" class="c0"><title>52km/h, 중등도 이상 55.3%</title></circle>
+<circle cx="533.6" cy="249.5" r="4" class="c0"><title>54km/h, 중등도 이상 57.9%</title></circle>
+<circle cx="550.4" cy="243" r="4" class="c0"><title>56km/h, 중등도 이상 60.4%</title></circle>
+<circle cx="567.2" cy="236.6" r="4" class="c0"><title>58km/h, 중등도 이상 62.9%</title></circle>
+<circle cx="584" cy="230.4" r="4" class="c0"><title>60km/h, 중등도 이상 65.2%</title></circle>
+<circle cx="600.8" cy="224.3" r="4" class="c0"><title>62km/h, 중등도 이상 67.6%</title></circle>
+<circle cx="617.6" cy="218.5" r="4" class="c0"><title>64km/h, 중등도 이상 69.8%</title></circle>
+<circle cx="634.4" cy="212.9" r="4" class="c0"><title>66km/h, 중등도 이상 72.0%</title></circle>
+<circle cx="651.2" cy="207.6" r="4" class="c0"><title>68km/h, 중등도 이상 74.0%</title></circle>
+<circle cx="668" cy="202.5" r="4" class="c0"><title>70km/h, 중등도 이상 76.0%</title></circle>
+<circle cx="684.8" cy="197.7" r="4" class="c0"><title>72km/h, 중등도 이상 77.8%</title></circle>
+<circle cx="701.6" cy="193.2" r="4" class="c0"><title>74km/h, 중등도 이상 79.5%</title></circle>
+<circle cx="718.4" cy="188.9" r="4" class="c0"><title>76km/h, 중등도 이상 81.2%</title></circle>
+<circle cx="735.2" cy="184.9" r="4" class="c0"><title>78km/h, 중등도 이상 82.7%</title></circle>
+<circle cx="752" cy="181.2" r="4" class="c0"><title>80km/h, 중등도 이상 84.2%</title></circle>
+<circle cx="768.8" cy="177.7" r="4" class="c0"><title>82km/h, 중등도 이상 85.5%</title></circle>
+<circle cx="785.6" cy="174.5" r="4" class="c0"><title>84km/h, 중등도 이상 86.7%</title></circle>
+<circle cx="802.4" cy="171.5" r="4" class="c0"><title>86km/h, 중등도 이상 87.9%</title></circle>
+<circle cx="819.2" cy="168.7" r="4" class="c0"><title>88km/h, 중등도 이상 89.0%</title></circle>
+<circle cx="836" cy="166.2" r="4" class="c0"><title>90km/h, 중등도 이상 89.9%</title></circle>
+<circle cx="852.8" cy="163.8" r="4" class="c0"><title>92km/h, 중등도 이상 90.8%</title></circle>
+<circle cx="869.6" cy="161.7" r="4" class="c0"><title>94km/h, 중등도 이상 91.7%</title></circle>
+<circle cx="886.4" cy="159.7" r="4" class="c0"><title>96km/h, 중등도 이상 92.4%</title></circle>
+<circle cx="903.2" cy="157.9" r="4" class="c0"><title>98km/h, 중등도 이상 93.1%</title></circle>
+<circle cx="920" cy="156.2" r="4" class="c0"><title>100km/h, 중등도 이상 93.8%</title></circle>
+<rect x="76.5" y="395.6" width="7" height="7" class="c1"><title>0km/h, 중상 이상 0.4%</title></rect>
+<rect x="93.3" y="395.4" width="7" height="7" class="c1"><title>2km/h, 중상 이상 0.4%</title></rect>
+<rect x="110.1" y="395.2" width="7" height="7" class="c1"><title>4km/h, 중상 이상 0.5%</title></rect>
+<rect x="126.9" y="395" width="7" height="7" class="c1"><title>6km/h, 중상 이상 0.6%</title></rect>
+<rect x="143.7" y="394.8" width="7" height="7" class="c1"><title>8km/h, 중상 이상 0.7%</title></rect>
+<rect x="160.5" y="394.5" width="7" height="7" class="c1"><title>10km/h, 중상 이상 0.8%</title></rect>
+<rect x="177.3" y="394.1" width="7" height="7" class="c1"><title>12km/h, 중상 이상 0.9%</title></rect>
+<rect x="194.1" y="393.7" width="7" height="7" class="c1"><title>14km/h, 중상 이상 1.1%</title></rect>
+<rect x="210.9" y="393.3" width="7" height="7" class="c1"><title>16km/h, 중상 이상 1.2%</title></rect>
+<rect x="227.7" y="392.7" width="7" height="7" class="c1"><title>18km/h, 중상 이상 1.5%</title></rect>
+<rect x="244.5" y="392.1" width="7" height="7" class="c1"><title>20km/h, 중상 이상 1.7%</title></rect>
+<rect x="261.3" y="391.3" width="7" height="7" class="c1"><title>22km/h, 중상 이상 2.0%</title></rect>
+<rect x="278.1" y="390.5" width="7" height="7" class="c1"><title>24km/h, 중상 이상 2.3%</title></rect>
+<rect x="294.9" y="389.4" width="7" height="7" class="c1"><title>26km/h, 중상 이상 2.7%</title></rect>
+<rect x="311.7" y="388.3" width="7" height="7" class="c1"><title>28km/h, 중상 이상 3.2%</title></rect>
+<rect x="328.5" y="386.9" width="7" height="7" class="c1"><title>30km/h, 중상 이상 3.7%</title></rect>
+<rect x="345.3" y="385.4" width="7" height="7" class="c1"><title>32km/h, 중상 이상 4.3%</title></rect>
+<rect x="362.1" y="383.5" width="7" height="7" class="c1"><title>34km/h, 중상 이상 5.0%</title></rect>
+<rect x="378.9" y="381.5" width="7" height="7" class="c1"><title>36km/h, 중상 이상 5.8%</title></rect>
+<rect x="395.7" y="379.1" width="7" height="7" class="c1"><title>38km/h, 중상 이상 6.7%</title></rect>
+<rect x="412.5" y="376.3" width="7" height="7" class="c1"><title>40km/h, 중상 이상 7.8%</title></rect>
+<rect x="429.3" y="373.2" width="7" height="7" class="c1"><title>42km/h, 중상 이상 9.0%</title></rect>
+<rect x="446.1" y="369.6" width="7" height="7" class="c1"><title>44km/h, 중상 이상 10.4%</title></rect>
+<rect x="462.9" y="365.5" width="7" height="7" class="c1"><title>46km/h, 중상 이상 11.9%</title></rect>
+<rect x="479.7" y="360.9" width="7" height="7" class="c1"><title>48km/h, 중상 이상 13.7%</title></rect>
+<rect x="496.5" y="355.8" width="7" height="7" class="c1"><title>50km/h, 중상 이상 15.7%</title></rect>
+<rect x="513.3" y="350.1" width="7" height="7" class="c1"><title>52km/h, 중상 이상 17.9%</title></rect>
+<rect x="530.1" y="343.7" width="7" height="7" class="c1"><title>54km/h, 중상 이상 20.3%</title></rect>
+<rect x="546.9" y="336.8" width="7" height="7" class="c1"><title>56km/h, 중상 이상 23.0%</title></rect>
+<rect x="563.7" y="329.2" width="7" height="7" class="c1"><title>58km/h, 중상 이상 25.9%</title></rect>
+<rect x="580.5" y="321" width="7" height="7" class="c1"><title>60km/h, 중상 이상 29.0%</title></rect>
+<rect x="597.3" y="312.3" width="7" height="7" class="c1"><title>62km/h, 중상 이상 32.4%</title></rect>
+<rect x="614.1" y="303.1" width="7" height="7" class="c1"><title>64km/h, 중상 이상 35.9%</title></rect>
+<rect x="630.9" y="293.4" width="7" height="7" class="c1"><title>66km/h, 중상 이상 39.7%</title></rect>
+<rect x="647.7" y="283.4" width="7" height="7" class="c1"><title>68km/h, 중상 이상 43.5%</title></rect>
+<rect x="664.5" y="273.3" width="7" height="7" class="c1"><title>70km/h, 중상 이상 47.4%</title></rect>
+<rect x="681.3" y="263" width="7" height="7" class="c1"><title>72km/h, 중상 이상 51.3%</title></rect>
+<rect x="698.1" y="252.8" width="7" height="7" class="c1"><title>74km/h, 중상 이상 55.3%</title></rect>
+<rect x="714.9" y="242.7" width="7" height="7" class="c1"><title>76km/h, 중상 이상 59.1%</title></rect>
+<rect x="731.7" y="233" width="7" height="7" class="c1"><title>78km/h, 중상 이상 62.9%</title></rect>
+<rect x="748.5" y="223.6" width="7" height="7" class="c1"><title>80km/h, 중상 이상 66.5%</title></rect>
+<rect x="765.3" y="214.7" width="7" height="7" class="c1"><title>82km/h, 중상 이상 69.9%</title></rect>
+<rect x="782.1" y="206.3" width="7" height="7" class="c1"><title>84km/h, 중상 이상 73.1%</title></rect>
+<rect x="798.9" y="198.6" width="7" height="7" class="c1"><title>86km/h, 중상 이상 76.1%</title></rect>
+<rect x="815.7" y="191.4" width="7" height="7" class="c1"><title>88km/h, 중상 이상 78.9%</title></rect>
+<rect x="832.5" y="184.9" width="7" height="7" class="c1"><title>90km/h, 중상 이상 81.4%</title></rect>
+<rect x="849.3" y="179" width="7" height="7" class="c1"><title>92km/h, 중상 이상 83.7%</title></rect>
+<rect x="866.1" y="173.6" width="7" height="7" class="c1"><title>94km/h, 중상 이상 85.7%</title></rect>
+<rect x="882.9" y="168.9" width="7" height="7" class="c1"><title>96km/h, 중상 이상 87.5%</title></rect>
+<rect x="899.7" y="164.7" width="7" height="7" class="c1"><title>98km/h, 중상 이상 89.2%</title></rect>
+<rect x="916.5" y="160.9" width="7" height="7" class="c1"><title>100km/h, 중상 이상 90.6%</title></rect>
+<path d="M80,395 l5,9 h-10 Z" class="c2"><title>0km/h, 사망 0.0%</title></path>
+<path d="M96.8,394.9 l5,9 h-10 Z" class="c2"><title>2km/h, 사망 0.0%</title></path>
+<path d="M113.6,394.9 l5,9 h-10 Z" class="c2"><title>4km/h, 사망 0.0%</title></path>
+<path d="M130.4,394.9 l5,9 h-10 Z" class="c2"><title>6km/h, 사망 0.0%</title></path>
+<path d="M147.2,394.9 l5,9 h-10 Z" class="c2"><title>8km/h, 사망 0.0%</title></path>
+<path d="M164,394.9 l5,9 h-10 Z" class="c2"><title>10km/h, 사망 0.0%</title></path>
+<path d="M180.8,394.8 l5,9 h-10 Z" class="c2"><title>12km/h, 사망 0.1%</title></path>
+<path d="M197.6,394.8 l5,9 h-10 Z" class="c2"><title>14km/h, 사망 0.1%</title></path>
+<path d="M214.4,394.8 l5,9 h-10 Z" class="c2"><title>16km/h, 사망 0.1%</title></path>
+<path d="M231.2,394.7 l5,9 h-10 Z" class="c2"><title>18km/h, 사망 0.1%</title></path>
+<path d="M248,394.6 l5,9 h-10 Z" class="c2"><title>20km/h, 사망 0.1%</title></path>
+<path d="M264.8,394.6 l5,9 h-10 Z" class="c2"><title>22km/h, 사망 0.2%</title></path>
+<path d="M281.6,394.5 l5,9 h-10 Z" class="c2"><title>24km/h, 사망 0.2%</title></path>
+<path d="M298.4,394.4 l5,9 h-10 Z" class="c2"><title>26km/h, 사망 0.2%</title></path>
+<path d="M315.2,394.2 l5,9 h-10 Z" class="c2"><title>28km/h, 사망 0.3%</title></path>
+<path d="M332,394 l5,9 h-10 Z" class="c2"><title>30km/h, 사망 0.4%</title></path>
+<path d="M348.8,393.8 l5,9 h-10 Z" class="c2"><title>32km/h, 사망 0.4%</title></path>
+<path d="M365.6,393.6 l5,9 h-10 Z" class="c2"><title>34km/h, 사망 0.5%</title></path>
+<path d="M382.4,393.3 l5,9 h-10 Z" class="c2"><title>36km/h, 사망 0.7%</title></path>
+<path d="M399.2,392.9 l5,9 h-10 Z" class="c2"><title>38km/h, 사망 0.8%</title></path>
+<path d="M416,392.4 l5,9 h-10 Z" class="c2"><title>40km/h, 사망 1.0%</title></path>
+<path d="M432.8,391.9 l5,9 h-10 Z" class="c2"><title>42km/h, 사망 1.2%</title></path>
+<path d="M449.6,391.2 l5,9 h-10 Z" class="c2"><title>44km/h, 사망 1.5%</title></path>
+<path d="M466.4,390.4 l5,9 h-10 Z" class="c2"><title>46km/h, 사망 1.8%</title></path>
+<path d="M483.2,389.3 l5,9 h-10 Z" class="c2"><title>48km/h, 사망 2.2%</title></path>
+<path d="M500,388.1 l5,9 h-10 Z" class="c2"><title>50km/h, 사망 2.6%</title></path>
+<path d="M516.8,386.7 l5,9 h-10 Z" class="c2"><title>52km/h, 사망 3.2%</title></path>
+<path d="M533.6,384.9 l5,9 h-10 Z" class="c2"><title>54km/h, 사망 3.9%</title></path>
+<path d="M550.4,382.8 l5,9 h-10 Z" class="c2"><title>56km/h, 사망 4.7%</title></path>
+<path d="M567.2,380.2 l5,9 h-10 Z" class="c2"><title>58km/h, 사망 5.7%</title></path>
+<path d="M584,377.1 l5,9 h-10 Z" class="c2"><title>60km/h, 사망 6.9%</title></path>
+<path d="M600.8,373.5 l5,9 h-10 Z" class="c2"><title>62km/h, 사망 8.3%</title></path>
+<path d="M617.6,369.2 l5,9 h-10 Z" class="c2"><title>64km/h, 사망 9.9%</title></path>
+<path d="M634.4,364.2 l5,9 h-10 Z" class="c2"><title>66km/h, 사망 11.8%</title></path>
+<path d="M651.2,358.3 l5,9 h-10 Z" class="c2"><title>68km/h, 사망 14.1%</title></path>
+<path d="M668,351.6 l5,9 h-10 Z" class="c2"><title>70km/h, 사망 16.7%</title></path>
+<path d="M684.8,343.9 l5,9 h-10 Z" class="c2"><title>72km/h, 사망 19.7%</title></path>
+<path d="M701.6,335.1 l5,9 h-10 Z" class="c2"><title>74km/h, 사망 23.0%</title></path>
+<path d="M718.4,325.4 l5,9 h-10 Z" class="c2"><title>76km/h, 사망 26.8%</title></path>
+<path d="M735.2,314.8 l5,9 h-10 Z" class="c2"><title>78km/h, 사망 30.9%</title></path>
+<path d="M752,303.3 l5,9 h-10 Z" class="c2"><title>80km/h, 사망 35.3%</title></path>
+<path d="M768.8,291.1 l5,9 h-10 Z" class="c2"><title>82km/h, 사망 40.0%</title></path>
+<path d="M785.6,278.4 l5,9 h-10 Z" class="c2"><title>84km/h, 사망 44.8%</title></path>
+<path d="M802.4,265.5 l5,9 h-10 Z" class="c2"><title>86km/h, 사망 49.8%</title></path>
+<path d="M819.2,252.5 l5,9 h-10 Z" class="c2"><title>88km/h, 사망 54.8%</title></path>
+<path d="M836,239.8 l5,9 h-10 Z" class="c2"><title>90km/h, 사망 59.7%</title></path>
+<path d="M852.8,227.5 l5,9 h-10 Z" class="c2"><title>92km/h, 사망 64.4%</title></path>
+<path d="M869.6,216 l5,9 h-10 Z" class="c2"><title>94km/h, 사망 68.8%</title></path>
+<path d="M886.4,205.3 l5,9 h-10 Z" class="c2"><title>96km/h, 사망 73.0%</title></path>
+<path d="M903.2,195.5 l5,9 h-10 Z" class="c2"><title>98km/h, 사망 76.7%</title></path>
+<path d="M920,186.7 l5,9 h-10 Z" class="c2"><title>100km/h, 사망 80.1%</title></path>
+<text x="24" y="480" class="t1 h" text-anchor="start">넘어진 사고: UDV의 세 구간 (병원에 온 부상자 중 머리·얼굴을 다친 비율, 차와 충돌한 사고 포함)</text>
+<line x1="80" y1="500" x2="80" y2="650" class="grid"/>
+<text x="80" y="668" class="t2" text-anchor="middle">0</text>
+<line x1="164" y1="500" x2="164" y2="650" class="grid"/>
+<text x="164" y="668" class="t2" text-anchor="middle">10</text>
+<line x1="248" y1="500" x2="248" y2="650" class="grid"/>
+<text x="248" y="668" class="t2" text-anchor="middle">20</text>
+<line x1="332" y1="500" x2="332" y2="650" class="grid"/>
+<text x="332" y="668" class="t2" text-anchor="middle">30</text>
+<line x1="416" y1="500" x2="416" y2="650" class="grid"/>
+<text x="416" y="668" class="t2" text-anchor="middle">40</text>
+<line x1="500" y1="500" x2="500" y2="650" class="grid"/>
+<text x="500" y="668" class="t2" text-anchor="middle">50</text>
+<line x1="584" y1="500" x2="584" y2="650" class="grid"/>
+<text x="584" y="668" class="t2" text-anchor="middle">60</text>
+<line x1="668" y1="500" x2="668" y2="650" class="grid"/>
+<text x="668" y="668" class="t2" text-anchor="middle">70</text>
+<line x1="752" y1="500" x2="752" y2="650" class="grid"/>
+<text x="752" y="668" class="t2" text-anchor="middle">80</text>
+<line x1="836" y1="500" x2="836" y2="650" class="grid"/>
+<text x="836" y="668" class="t2" text-anchor="middle">90</text>
+<line x1="920" y1="500" x2="920" y2="650" class="grid"/>
+<text x="920" y="668" class="t2" text-anchor="middle">100</text>
+<text x="920" y="688" class="t2" text-anchor="end">자전거의 속력 (km/h)</text>
+<line x1="80" y1="650" x2="920" y2="650" class="grid"/>
+<text x="72" y="654" class="t2" text-anchor="end">0%</text>
+<line x1="80" y1="578" x2="920" y2="578" class="grid"/>
+<text x="72" y="582" class="t2" text-anchor="end">30%</text>
+<line x1="80" y1="506" x2="920" y2="506" class="grid"/>
+<text x="72" y="510" class="t2" text-anchor="end">60%</text>
+<circle cx="80" cy="588.3" r="4" class="c0"><title>정지 또는 출발 중, 25.7%</title></circle>
+<text x="90" y="606.3" class="t1" text-anchor="start">정지·출발 중 25.7% (35명)</text>
+<rect x="92.6" y="558.4" width="151.2" height="8" rx="4" class="c0"><title>20 미만 36.5% (230명)</title></rect>
+<text x="168.2" y="551.4" class="t1" text-anchor="middle">20 미만 36.5% (230명)</text>
+<rect x="252.2" y="523.6" width="247.8" height="8" rx="4" class="c0"><title>20 초과 51.0% (149명)</title></rect>
+<text x="376.1" y="516.6" class="t1" text-anchor="middle">20 초과 51.0% (149명)</text>
+<path d="M506,521.6 l7,6 l-7,6" class="arrow"/>
+<text x="522" y="531.6" class="t2" text-anchor="start">위쪽 한계 없음 (50km/h에서 끝난다는 뜻이 아님)</text>
+</svg>

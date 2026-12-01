@@ -53,6 +53,14 @@
 
 그래프에 쓴 값은 [lubbe-2022-figure1-digitized.csv](data/lubbe-2022-figure1-digitized.csv)에 있다. **논문의 원자료가 아니라 그림에서 읽은 근삿값이므로 앱의 계산에 쓰지 않는다.** 그림의 출처는 [Lubbe, Wu & Jeppsson 2022](https://doi.org/10.55329/vfma7555)이며 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)으로 공개됐다. 자전거의 분포만 골라 가로로 다시 그렸다.
 
+### 선형보간 전의 점
+
+![선형보간 전 데이터의 속력 간격](figures/2026-12-01-before-interpolation.svg)
+
+선을 잇지 않고 그렸다. 위쪽은 앱과 같은 값을 담은 [CSV](data/lubbe-2022-model-knots-2kmh.csv)의 39세 자전거 이용자 값이다. 결과마다 2km/h 간격의 점이 51개 있다. **이 점들도 사고를 센 값이 아니라 회귀식으로 계산한 값이다.** 질량, 헬멧, 10km/h 미만의 보정은 적용하지 않았다.
+
+아래쪽은 UDV의 세 구간이며, 병원에 온 부상자 중 머리·얼굴을 다친 사람의 비율이다. 정지 또는 출발 중인 사람은 0km/h에 표시했다. 구간을 대표하는 속력이 없으므로 **점으로 바꾸거나 선으로 잇지 않는다.** 두 그래프는 속력과 확률의 뜻이 달라 서로 비교하지 않는다.
+
 ## 3. 간격에 따라 달라지는 보간 오차
 
 ![속력 간격에 따른 선형보간 오차](figures/2026-12-01-interpolation-error.svg)
