@@ -1,5 +1,19 @@
 import { expect, it } from 'vitest'
-import { collisionNote, formatCrashRisk, formatFatality, joinRange, rangeNote } from './format'
+import {
+  collisionNote,
+  formatCrashRisk,
+  formatFatality,
+  formatSeverity,
+  joinRange,
+  rangeNote,
+} from './format'
+
+it('부상도를 소수 첫째 자리까지 쓰고, 범위에서 같은 값은 한 번만 쓴다', () => {
+  expect(formatSeverity(21.7)).toBe('21.7%')
+  expect(formatSeverity(77)).toBe('77.0%')
+  expect(formatSeverity(5, 23.6)).toBe('5.0~23.6%')
+  expect(formatSeverity(5, 5)).toBe('5.0%')
+})
 
 it('아주 작은 사망률은 0.1% 미만으로 쓴다', () => {
   expect(formatFatality(0)).toBe('0.1% 미만')

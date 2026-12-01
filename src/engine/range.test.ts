@@ -85,7 +85,7 @@ describe('발표 데모: 최소~최대 (25km/h)', () => {
     }
     expect([show(min), show(max)]).toEqual([
       ['pedestrian', 5, 0.1, '전치 2~3주'],
-      ['truck', 24, 2.6, '전치 4~6주'],
+      ['truck', 23.6, 2.6, '전치 4~6주'],
     ])
   })
 })

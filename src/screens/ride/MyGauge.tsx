@@ -1,5 +1,5 @@
 import type { MyRange, PartyResult, Tone } from '../../engine'
-import { formatFatality, joinRange } from './format'
+import { formatFatality, formatSeverity, joinRange } from './format'
 
 interface Props {
   subtitle: string
@@ -38,7 +38,7 @@ function resultView(result: PartyResult): View {
       summary: `${result.level}, 부상도와 사망률을 ${result.recovery}`,
     }
   }
-  const severity = `${result.severityPct}%`
+  const severity = formatSeverity(result.severityPct)
   const fatality = formatFatality(result.fatalityPct)
   return {
     tone: result.tone,
@@ -69,8 +69,7 @@ function rangeView({ min, max, excluded }: MyRange): View {
   }
   const [a, b] = [min.result, max.result]
   const partial = excluded.length > 0
-  const severity =
-    a.severityPct === b.severityPct ? `${a.severityPct}%` : `${a.severityPct}~${b.severityPct}%`
+  const severity = formatSeverity(a.severityPct, b.severityPct)
   const fatality = joinRange(formatFatality(a.fatalityPct), formatFatality(b.fatalityPct))
   const level = partial ? '일부 대상은 자료 범위 밖' : '대상별 가정에 따른 범위'
   return {

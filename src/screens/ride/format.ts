@@ -1,3 +1,8 @@
+/** 부상도 표시 (소수 첫째 자리). 범위에서는 단위를 한 번만 쓴다. */
+export function formatSeverity(min: number, max: number = min): string {
+  return `${joinRange(min.toFixed(1), max.toFixed(1))}%`
+}
+
 /** 사망률 표시. 0이 아닌데 0.0%로 보이지 않게 한다. */
 export function formatFatality(pct: number): string {
   return pct < 0.1 ? '0.1% 미만' : `${pct.toFixed(1)}%`

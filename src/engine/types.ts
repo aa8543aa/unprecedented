@@ -23,7 +23,10 @@ export type Tone = 'low' | 'mid' | 'high' | 'severe'
 /** 한쪽(나 또는 상대)을 계산한 결과 */
 export interface PartyEstimate {
   inRange: true
-  /** 부상도 0~100. 중등도 이상·중상 이상·사망 확률의 평균 (100 = 사망이 확실) */
+  /**
+   * 부상도 0~100 (소수 첫째 자리). 중등도 이상·중상 이상·사망 확률의 평균 (100 = 사망이 확실).
+   * 단계와 색은 이 값이 아니라 정수로 반올림한 부상도로 정한다.
+   */
   severityPct: number
   /** 중상 이상(MAIS3+F) 확률 % */
   seriousPct: number

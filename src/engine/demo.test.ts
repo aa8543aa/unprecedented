@@ -24,12 +24,12 @@ describe('상대의 계산 (화면과 발표에는 쓰지 않지만 나중에 �
 
 describe('발표 데모: 승용차', () => {
   it.each([
-    [10, true, 13, 'low', 0.6],
-    [25, true, 22, 'mid', 2.1],
-    [45, true, 40, 'high', 10.9],
-    [60, true, 59, 'high', 30.9],
+    [10, true, 13.1, 'low', 0.6],
+    [25, true, 21.7, 'mid', 2.1],
+    [45, true, 39.9, 'high', 10.9],
+    [60, true, 58.8, 'high', 30.9],
     [60, false, 77, 'severe', 59.7],
-  ])('%ikm/h, 헬멧 %s → 부상도 %i%% (%s)', (speedKmh, helmet, severity, tone, fatality) => {
+  ])('%ikm/h, 헬멧 %s → 부상도 %f%% (%s)', (speedKmh, helmet, severity, tone, fatality) => {
     const { me } = evaluateRisk({ ...base, speedKmh, helmet })
     expect([me.severityPct, me.tone, me.fatalityPct]).toEqual([severity, tone, fatality])
   })
@@ -37,7 +37,7 @@ describe('발표 데모: 승용차', () => {
   it('멈춰 있어도 상대가 30km/h로 오면 부상도가 0이 아니다', () => {
     const r = evaluateRisk({ ...base, speedKmh: 0 })
     expect(r.closingSpeedKmh).toBe(30)
-    expect(r.me.severityPct).toBe(9)
+    expect(r.me.severityPct).toBe(9.1)
   })
 })
 
