@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 856" width="960" height="856" role="img" aria-label="자전거 사고의 사망 비율과 다친 부위">
+<style>
+.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.grid{stroke:#e1e0d9}.b{fill:#2a78d6}.g{fill:#73726c}.bs{stroke:#2a78d6;stroke-width:2}.gs{stroke:#73726c;stroke-width:2}.none{fill:none;stroke:#e1e0d9}
+text{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px}.title{font-size:19px;font-weight:700}.h{font-size:15px;font-weight:700}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grid{stroke:#2c2c2a}.b{fill:#3987e5}.g{fill:#8b8a84}.bs{stroke:#3987e5}.gs{stroke:#8b8a84}.none{stroke:#383835}}
+</style>
+<rect width="960" height="856" class="bg"/>
+<text x="24" y="36" class="t1 title" text-anchor="start">자전거 사고의 사망 비율과 다친 부위</text>
+<text x="24" y="60" class="t2" text-anchor="start">병원이나 외상센터에 온 환자 중의 비율이며, 사고가 나거나 넘어졌을 때의 확률이 아니다. 속력은 구분하지 않았다.</text>
+<text x="24" y="98" class="t1 h" text-anchor="start">1. 미국 외상센터(NTDB, 2017~2023년): 사고 유형별 사망 비율과 95% 신뢰구간</text>
+<line x1="300" x2="300" y1="112" y2="262" class="grid"/>
+<text x="300" y="280" class="t2" text-anchor="middle">0%</text>
+<line x1="415" x2="415" y1="112" y2="262" class="grid"/>
+<text x="415" y="280" class="t2" text-anchor="middle">1%</text>
+<line x1="530" x2="530" y1="112" y2="262" class="grid"/>
+<text x="530" y="280" class="t2" text-anchor="middle">2%</text>
+<line x1="645" x2="645" y1="112" y2="262" class="grid"/>
+<text x="645" y="280" class="t2" text-anchor="middle">3%</text>
+<line x1="760" x2="760" y1="112" y2="262" class="grid"/>
+<text x="760" y="280" class="t2" text-anchor="middle">4%</text>
+<text x="288" y="131" class="t1" text-anchor="end">충돌 없이 넘어짐 등 (V18)</text>
+<line x1="369" x2="381.6" y1="127" y2="127" class="bs"/>
+<circle cx="374.8" cy="127" r="5" class="b"><title>충돌 없이 넘어짐 등 (V18): 84850명 중 555명, 95% 신뢰구간 0.6~0.71%</title></circle>
+<text x="932" y="131" class="t1" text-anchor="end">0.65% (555/84,850명)</text>
+<text x="288" y="161" class="t1" text-anchor="end">다른 자전거와 충돌 (V11)</text>
+<line x1="372.4" x2="433.4" y1="157" y2="157" class="bs"/>
+<circle cx="398.9" cy="157" r="5" class="b"><title>다른 자전거와 충돌 (V11): 4900명 중 42명, 95% 신뢰구간 0.63~1.16%</title></circle>
+<text x="932" y="161" class="t1" text-anchor="end">0.86% (42/4,900명)</text>
+<text x="288" y="191" class="t1" text-anchor="end">고정된 물체와 충돌 (V17)</text>
+<line x1="390.9" x2="425.4" y1="187" y2="187" class="bs"/>
+<circle cx="406.9" cy="187" r="5" class="b"><title>고정된 물체와 충돌 (V17): 15760명 중 146명, 95% 신뢰구간 0.79~1.09%</title></circle>
+<text x="932" y="191" class="t1" text-anchor="end">0.93% (146/15,760명)</text>
+<text x="288" y="221" class="t1" text-anchor="end">보행자·동물과 충돌 (V10)</text>
+<line x1="394.3" x2="533.5" y1="217" y2="217" class="bs"/>
+<circle cx="448.4" cy="217" r="5" class="b"><title>보행자·동물과 충돌 (V10): 1394명 중 18명, 95% 신뢰구간 0.82~2.03%</title></circle>
+<text x="932" y="221" class="t1" text-anchor="end">1.29% (18/1,394명)</text>
+<text x="288" y="251" class="t1" text-anchor="end">전체 (자동차 사고 포함)</text>
+<line x1="545" x2="559.9" y1="247" y2="247" class="gs"/>
+<circle cx="551.9" cy="247" r="5" class="g"><title>전체 (자동차 사고 포함): 185960명 중 4080명, 95% 신뢰구간 2.13~2.26%</title></circle>
+<text x="932" y="251" class="t1" text-anchor="end">2.19% (4,080/185,960명)</text>
+<text x="24" y="330" class="t1 h" text-anchor="start">2. 다른 자료의 사망 비율 (대상이 달라 직접 비교하지 않음)</text>
+<line x1="300" x2="300" y1="344" y2="554" class="grid"/>
+<text x="300" y="572" class="t2" text-anchor="middle">0%</text>
+<line x1="415" x2="415" y1="344" y2="554" class="grid"/>
+<text x="415" y="572" class="t2" text-anchor="middle">5%</text>
+<line x1="530" x2="530" y1="344" y2="554" class="grid"/>
+<text x="530" y="572" class="t2" text-anchor="middle">10%</text>
+<line x1="645" x2="645" y1="344" y2="554" class="grid"/>
+<text x="645" y="572" class="t2" text-anchor="middle">15%</text>
+<line x1="760" x2="760" y1="344" y2="554" class="grid"/>
+<text x="760" y="572" class="t2" text-anchor="middle">20%</text>
+<text x="288" y="363" class="t1" text-anchor="end">취리히: 일반 자전거</text>
+<line x1="316.8" x2="347.1" y1="359" y2="359" class="bs"/>
+<circle cx="328.3" cy="359" r="5" class="b"><title>취리히: 일반 자전거: 1141명 중 14명, 95% 신뢰구간 0.73~2.05%</title></circle>
+<text x="932" y="363" class="t1" text-anchor="end">1.23% (14/1,141명)</text>
+<text x="288" y="393" class="t1" text-anchor="end">일본: 5~18세</text>
+<line x1="337.5" x2="355.7" y1="389" y2="389" class="bs"/>
+<circle cx="345.8" cy="389" r="5" class="b"><title>일본: 5~18세: 4832명 중 96명, 95% 신뢰구간 1.63~2.42%</title></circle>
+<text x="932" y="393" class="t1" text-anchor="end">1.99% (96/4,832명)</text>
+<text x="288" y="423" class="t1" text-anchor="end">일본: 26~45세</text>
+<line x1="383" x2="414.1" y1="419" y2="419" class="bs"/>
+<circle cx="397.3" cy="419" r="5" class="b"><title>일본: 26~45세: 3449명 중 146명, 95% 신뢰구간 3.61~4.96%</title></circle>
+<text x="932" y="423" class="t1" text-anchor="end">4.23% (146/3,449명)</text>
+<text x="288" y="453" class="t1" text-anchor="end">독일 DGU: 중증 환자</text>
+<line x1="466.8" x2="493.7" y1="449" y2="449" class="bs"/>
+<circle cx="479.9" cy="449" r="5" class="b"><title>독일 DGU: 중증 환자: 8010명 중 626명, 95% 신뢰구간 7.25~8.42%</title></circle>
+<text x="932" y="453" class="t1" text-anchor="end">7.82% (626/8,010명)</text>
+<text x="288" y="483" class="t1" text-anchor="end">밀라노: 18세 미만</text>
+<line x1="305.5" x2="464.9" y1="479" y2="479" class="bs"/>
+<circle cx="330.6" cy="479" r="5" class="b"><title>밀라노: 18세 미만: 75명 중 1명, 95% 신뢰구간 0.24~7.17%</title></circle>
+<text x="932" y="483" class="t1" text-anchor="end">1.33% (1/75명)</text>
+<text x="288" y="513" class="t1" text-anchor="end">밀라노: 18~54세</text>
+<line x1="363.9" x2="498.3" y1="509" y2="509" class="bs"/>
+<circle cx="413.4" cy="509" r="5" class="b"><title>밀라노: 18~54세: 223명 중 11명, 95% 신뢰구간 2.78~8.62%</title></circle>
+<text x="932" y="513" class="t1" text-anchor="end">4.93% (11/223명)</text>
+<text x="288" y="543" class="t1" text-anchor="end">밀라노: 55세 이상</text>
+<line x1="505.2" x2="758.9" y1="539" y2="539" class="bs"/>
+<circle cx="610.7" cy="539" r="5" class="b"><title>밀라노: 55세 이상: 148명 중 20명, 95% 신뢰구간 8.92~19.95%</title></circle>
+<text x="932" y="543" class="t1" text-anchor="end">13.51% (20/148명)</text>
+<text x="24" y="624" class="t1 h" text-anchor="start">3. 다친 부위: 환자 중 해당 부위를 다친 비율 (%). 한 사람이 여러 부위를 다칠 수 있다</text>
+<text x="258" y="650" class="t2" text-anchor="middle">머리</text>
+<text x="346" y="650" class="t2" text-anchor="middle">얼굴</text>
+<text x="434" y="650" class="t2" text-anchor="middle">가슴</text>
+<text x="522" y="650" class="t2" text-anchor="middle">배</text>
+<text x="610" y="650" class="t2" text-anchor="middle">척추</text>
+<text x="698" y="650" class="t2" text-anchor="middle">골반</text>
+<text x="786" y="650" class="t2" text-anchor="middle">팔</text>
+<text x="874" y="650" class="t2" text-anchor="middle">다리</text>
+<text x="24" y="679" class="t1" text-anchor="start">취리히 1,141명</text>
+<text x="24" y="696" class="t2" text-anchor="start">모든 부상</text>
+<rect x="216" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.50"/>
+<text x="258" y="687" class="t1" text-anchor="middle">64.1</text>
+<rect x="304" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.36"/>
+<text x="346" y="687" class="t1" text-anchor="middle">42</text>
+<rect x="392" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.33"/>
+<text x="434" y="687" class="t1" text-anchor="middle">37.4</text>
+<rect x="480" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.13"/>
+<text x="522" y="687" class="t1" text-anchor="middle">7.1</text>
+<rect x="568" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.18"/>
+<text x="610" y="687" class="t1" text-anchor="middle">14.6</text>
+<rect x="656" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.13"/>
+<text x="698" y="687" class="t1" text-anchor="middle">7.4</text>
+<rect x="744" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.35"/>
+<text x="786" y="687" class="t1" text-anchor="middle">41.4</text>
+<rect x="832" y="660" width="84" height="44" rx="4" class="b" fill-opacity="0.24"/>
+<text x="874" y="687" class="t1" text-anchor="middle">24.5</text>
+<text x="24" y="729" class="t1" text-anchor="start">독일 DGU 8,010명</text>
+<text x="24" y="746" class="t2" text-anchor="start">AIS 2 이상, 중증 환자</text>
+<rect x="216" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.45"/>
+<text x="258" y="737" class="t1" text-anchor="middle">56.2</text>
+<rect x="304" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.20"/>
+<text x="346" y="737" class="t1" text-anchor="middle">17.8</text>
+<rect x="392" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.42"/>
+<text x="434" y="737" class="t1" text-anchor="middle">51.8</text>
+<rect x="480" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.16"/>
+<text x="522" y="737" class="t1" text-anchor="middle">11.6</text>
+<rect x="568" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.22"/>
+<text x="610" y="737" class="t1" text-anchor="middle">22</text>
+<rect x="656" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.16"/>
+<text x="698" y="737" class="t1" text-anchor="middle">12.7</text>
+<rect x="744" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.31"/>
+<text x="786" y="737" class="t1" text-anchor="middle">35.7</text>
+<rect x="832" y="710" width="84" height="44" rx="4" class="b" fill-opacity="0.18"/>
+<text x="874" y="737" class="t1" text-anchor="middle">15.9</text>
+<text x="24" y="779" class="t1" text-anchor="start">프랑스 론, 1996년</text>
+<text x="24" y="796" class="t2" text-anchor="start">모든 부상, 분모 확인 필요</text>
+<rect x="216" y="760" width="84" height="44" rx="4" class="b" fill-opacity="0.19"/>
+<text x="258" y="787" class="t1" text-anchor="middle">17</text>
+<rect x="304" y="760" width="84" height="44" rx="4" class="b" fill-opacity="0.26"/>
+<text x="346" y="787" class="t1" text-anchor="middle">28</text>
+<rect x="392" y="760" width="84" height="44" rx="4" class="b" fill-opacity="0.13"/>
+<text x="434" y="787" class="t1" text-anchor="middle">8</text>
+<rect x="480" y="760" width="84" height="44" rx="4" class="b" fill-opacity="0.11"/>
+<text x="522" y="787" class="t1" text-anchor="middle">5</text>
+<rect x="568" y="760" width="84" height="44" rx="4" class="none"/>
+<text x="610" y="787" class="t2" text-anchor="middle">없음</text>
+<rect x="656" y="760" width="84" height="44" rx="4" class="none"/>
+<text x="698" y="787" class="t2" text-anchor="middle">없음</text>
+<rect x="744" y="760" width="84" height="44" rx="4" class="b" fill-opacity="0.43"/>
+<text x="786" y="787" class="t1" text-anchor="middle">54</text>
+<rect x="832" y="760" width="84" height="44" rx="4" class="b" fill-opacity="0.31"/>
+<text x="874" y="787" class="t1" text-anchor="middle">35</text>
+<text x="24" y="836" class="t2" text-anchor="start">자료마다 부위의 정의, 부상 기준, 환자를 고른 기준이 다르다. 프랑스의 머리는 머리뼈와 뇌만 센 값이다. 평균을 내거나 합치지 않는다.</text>
+</svg>
