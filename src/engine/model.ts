@@ -60,9 +60,9 @@ export function injuryRisk(
   return { moderate, serious, fatal }
 }
 
-/** 부상 확률 → 부상도 % (세 확률의 평균) */
+/** 부상 확률 → 부상도 % (세 확률의 평균, 반올림하지 않음) */
 export function severityPct(risk: InjuryRisk): number {
-  return Math.round((100 * (risk.moderate + risk.serious + risk.fatal)) / 3)
+  return (100 * (risk.moderate + risk.serious + risk.fatal)) / 3
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10
@@ -79,10 +79,12 @@ export function describe(risk: InjuryRisk | null, deltaVKmh: number): PartyResul
     }
   }
   const pct = severityPct(risk)
-  const row = LEVELS.find((l) => pct <= l.maxPct) ?? LEVELS[LEVELS.length - 1]
+  // 단계와 색은 정수로 정한다. 소수로 반올림한 값을 다시 반올림하면 경계가 달라진다(14.46 → 14.5 → 15).
+  const levelPct = Math.round(pct)
+  const row = LEVELS.find((l) => levelPct <= l.maxPct) ?? LEVELS[LEVELS.length - 1]
   return {
     inRange: true,
-    severityPct: pct,
+    severityPct: round1(pct),
     seriousPct: round1(risk.serious * 100),
     fatalityPct: round1(risk.fatal * 100),
     level: row.level,

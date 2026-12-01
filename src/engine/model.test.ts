@@ -91,6 +91,16 @@ group('describe', () => {
     expect(at(1).level).toBe('생명 위험')
     expect(at(1).severityPct).toBe(100)
   })
+  it.each([
+    [14.46, 14.5, 'low', '경상'],
+    [14.54, 14.5, 'mid', '중등도 부상'],
+    [34.46, 34.5, 'mid', '중등도 부상'],
+    [34.54, 34.5, 'high', '중상'],
+  ])('부상도 %f%%는 %f%%로 표시하고, 단계는 정수로 정한다 (%s)', (pct, shown, tone, level) => {
+    const p = pct / 100
+    const r = estimate(describe({ moderate: p, serious: p, fatal: p }, 0))
+    expect([r.severityPct, r.tone, r.level]).toEqual([shown, tone, level])
+  })
   it('부상도와 사망률은 다른 값이다', () => {
     const r = estimate(describe({ moderate: 0.6, serious: 0.24, fatal: 0.06 }, 0))
     expect(r.severityPct).toBe(30)
