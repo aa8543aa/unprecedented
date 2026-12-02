@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="원본 자료의 자전거 속력">
+<style>
+.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.grid{stroke:#c3c2b7}.b{fill:#2a78d6}.o{fill:#eb6834}.bs{fill:none;stroke:#2a78d6;stroke-width:2}.wash{fill:#2a78d6;fill-opacity:.22}
+text{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px}.title{font-size:19px;font-weight:700}.h{font-size:15px;font-weight:700}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grid{stroke:#4a4a46}.b{fill:#3987e5}.o{fill:#d95926}.bs{stroke:#3987e5}.wash{fill:#3987e5;fill-opacity:.28}}
+</style>
+<rect width="960" height="540" class="bg"/>
+<text x="24" y="36" class="t1 title" text-anchor="start">원본 자료의 자전거 속력</text>
+<text x="24" y="60" class="t2" text-anchor="start">자전거 자체의 속력만 그렸다. 회귀식이나 선형보간으로 만든 값은 없다. 두 자료는 대상이 달라 합치지 않는다.</text>
+<text x="24" y="98" class="t1 h" text-anchor="start">1. CATS 보고서: 독일의 사망·중상 사고 252건 (차와 부딪힌 사고, 대체로 5km/h 간격)</text>
+<rect x="71.9" y="288.5" width="24" height="1.5" rx="2" class="b"><title>자전거 1.25km/h, 1건</title></rect>
+<text x="83.9" y="281.5" class="t1" text-anchor="middle">1</text>
+<rect x="143.6" y="272" width="24" height="18" rx="2" class="b"><title>자전거 5km/h, 12건</title></rect>
+<text x="155.6" y="265" class="t1" text-anchor="middle">12</text>
+<rect x="239.1" y="207.5" width="24" height="82.5" rx="2" class="b"><title>자전거 10km/h, 55건</title></rect>
+<text x="251.1" y="200.5" class="t1" text-anchor="middle">55</text>
+<rect x="334.7" y="141.5" width="24" height="148.5" rx="2" class="b"><title>자전거 15km/h, 99건</title></rect>
+<text x="346.7" y="134.5" class="t1" text-anchor="middle">99</text>
+<rect x="430.2" y="201.5" width="24" height="88.5" rx="2" class="b"><title>자전거 20km/h, 59건</title></rect>
+<text x="442.2" y="194.5" class="t1" text-anchor="middle">59</text>
+<rect x="525.8" y="257" width="24" height="33" rx="2" class="b"><title>자전거 25km/h, 22건</title></rect>
+<text x="537.8" y="250" class="t1" text-anchor="middle">22</text>
+<rect x="621.3" y="287" width="24" height="3" rx="2" class="b"><title>자전거 30km/h, 2건</title></rect>
+<text x="633.3" y="280" class="t1" text-anchor="middle">2</text>
+<rect x="716.9" y="287" width="24" height="3" rx="2" class="b"><title>자전거 35km/h, 2건</title></rect>
+<text x="728.9" y="280" class="t1" text-anchor="middle">2</text>
+<text x="824.4" y="283" class="t1" text-anchor="middle">0</text>
+<line x1="60" y1="290" x2="920" y2="290" class="grid"/>
+<line x1="60" y1="290" x2="60" y2="295" class="grid"/>
+<text x="60" y="310" class="t2" text-anchor="middle">0</text>
+<line x1="155.6" y1="290" x2="155.6" y2="295" class="grid"/>
+<text x="155.6" y="310" class="t2" text-anchor="middle">5</text>
+<line x1="251.1" y1="290" x2="251.1" y2="295" class="grid"/>
+<text x="251.1" y="310" class="t2" text-anchor="middle">10</text>
+<line x1="346.7" y1="290" x2="346.7" y2="295" class="grid"/>
+<text x="346.7" y="310" class="t2" text-anchor="middle">15</text>
+<line x1="442.2" y1="290" x2="442.2" y2="295" class="grid"/>
+<text x="442.2" y="310" class="t2" text-anchor="middle">20</text>
+<line x1="537.8" y1="290" x2="537.8" y2="295" class="grid"/>
+<text x="537.8" y="310" class="t2" text-anchor="middle">25</text>
+<line x1="633.3" y1="290" x2="633.3" y2="295" class="grid"/>
+<text x="633.3" y="310" class="t2" text-anchor="middle">30</text>
+<line x1="728.9" y1="290" x2="728.9" y2="295" class="grid"/>
+<text x="728.9" y="310" class="t2" text-anchor="middle">35</text>
+<line x1="824.4" y1="290" x2="824.4" y2="295" class="grid"/>
+<text x="824.4" y="310" class="t2" text-anchor="middle">40</text>
+<line x1="920" y1="290" x2="920" y2="295" class="grid"/>
+<text x="920" y="310" class="t2" text-anchor="middle">45</text>
+<text x="920" y="330" class="t2" text-anchor="end">자전거의 처음 속력 (km/h) · 표에 적힌 값</text>
+<text x="24" y="380" class="t1 h" text-anchor="start">2. UDV 2014: 병원에 온 자전거 환자 (세 구간, 차와 충돌한 사고도 포함)</text>
+<rect x="24" y="394" width="11" height="11" rx="2" class="o"><title>머리·얼굴을 다친 사람</title></rect>
+<text x="42" y="404" class="t2" text-anchor="start">머리·얼굴을 다친 사람</text>
+<rect x="200" y="394" width="11" height="11" rx="2" class="b"><title>머리·얼굴을 다치지 않은 사람</title></rect>
+<text x="218" y="404" class="t2" text-anchor="start">머리·얼굴을 다치지 않은 사람</text>
+<text x="220" y="438" class="t1" text-anchor="end">정지·출발 중</text>
+<rect x="232" y="422" width="19.8" height="22" rx="2" class="o"><title>정지·출발 중, 다친 사람 9명</title></rect>
+<rect x="253.8" y="422" width="57.2" height="22" rx="2" class="b"><title>정지·출발 중, 다치지 않은 사람 26명</title></rect>
+<text x="321" y="438" class="t1" text-anchor="start">9명 + 26명 = 35명</text>
+<text x="220" y="472" class="t1" text-anchor="end">20km/h 미만</text>
+<rect x="232" y="456" width="184.8" height="22" rx="2" class="o"><title>20km/h 미만, 다친 사람 84명</title></rect>
+<rect x="418.8" y="456" width="321.2" height="22" rx="2" class="b"><title>20km/h 미만, 다치지 않은 사람 146명</title></rect>
+<text x="750" y="472" class="t1" text-anchor="start">84명 + 146명 = 230명</text>
+<text x="220" y="506" class="t1" text-anchor="end">20km/h 초과 (위쪽 한계 없음)</text>
+<rect x="232" y="490" width="167.2" height="22" rx="2" class="o"><title>20km/h 초과 (위쪽 한계 없음), 다친 사람 76명</title></rect>
+<rect x="401.2" y="490" width="160.6" height="22" rx="2" class="b"><title>20km/h 초과 (위쪽 한계 없음), 다치지 않은 사람 73명</title></rect>
+<text x="571.8" y="506" class="t1" text-anchor="start">76명 + 73명 = 149명</text>
+</svg>
