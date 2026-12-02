@@ -2,7 +2,6 @@ import {
   BIKES,
   CRASH_BASE_KMH,
   CRASH_EXPONENT,
-  HELMET_SPEED_FACTOR,
   KNOT_MAX_KMH,
   LEVELS,
   LOW_SPEED_KMH,
@@ -94,7 +93,10 @@ export function describe(risk: InjuryRisk | null, deltaVKmh: number): PartyResul
   }
 }
 
-/** 25km/h로 달릴 때와 비교한 사고 위험 배수. 실제 사고 확률이 아니다. */
+/**
+ * 25km/h로 달릴 때와 비교한 사고 위험 배수. 실제 사고 확률이 아니다.
+ * 앱에서 쓰지 않는다 (#90, 결정 088). 근거 자료가 생기면 다시 쓸 수 있도록 저장소에 남긴다.
+ */
 export function crashRiskRatio(speedKmh: number): number {
   return Math.pow(Math.max(0, speedKmh) / CRASH_BASE_KMH, CRASH_EXPONENT)
 }
@@ -113,8 +115,8 @@ function myResult(
   const closing = closingSpeed(input, target)
   const myKg = myMass(input)
   const targetKg = TARGETS[target].kg
-  const equivalentKmh =
-    carEquivalentKmh(closing, myKg, targetKg) * (input.helmet ? HELMET_SPEED_FACTOR : 1)
+  // 헬멧 보정(HELMET_SPEED_FACTOR)은 근거 자료가 없어 적용하지 않는다 (#90)
+  const equivalentKmh = carEquivalentKmh(closing, myKg, targetKg)
   const risk = injuryRisk('cyclist', equivalentKmh, input.riderAge)
   return { equivalentKmh, result: describe(risk, deltaV(closing, myKg, targetKg)) }
 }
@@ -160,6 +162,5 @@ export function evaluateRisk(input: RiskInput): RiskResult {
     other: describe(injuryRisk(target.user, otherKmh), deltaV(closing, target.kg, myKg)),
     targetSpeedKmh: target.speedKmh,
     closingSpeedKmh: closing,
-    crashRiskRatio: crashRiskRatio(input.speedKmh),
   }
 }

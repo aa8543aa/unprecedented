@@ -8,7 +8,6 @@ const base: RiskInput = {
   riderKg: 70,
   riderAge: 39,
   bike: 'road',
-  helmet: true,
   target: 'car',
 }
 
@@ -39,16 +38,15 @@ describe('나의 최소~최대', () => {
     for (const range of ranges) expect(range).toEqual(ranges[0])
   })
 
-  it('나이, 헬멧, 속력이 범위에 반영된다', () => {
+  it('나이와 속력이 범위에 반영된다', () => {
     const maxFatality = (input: Partial<RiskInput>) =>
       evaluateMyRange({ ...base, ...input }).max!.result.fatalityPct
     expect(maxFatality({ riderAge: 65 })).toBeGreaterThan(maxFatality({}))
-    expect(maxFatality({ helmet: false })).toBeGreaterThan(maxFatality({}))
     expect(maxFatality({ speedKmh: 45 })).toBeGreaterThan(maxFatality({}))
   })
 
   it('일부만 범위를 벗어나면 숫자에서 빼고, 어떤 대상인지 알려 준다', () => {
-    const input = { ...base, speedKmh: 75, helmet: false }
+    const input = { ...base, speedKmh: 75 }
     const { min, max, excluded } = evaluateMyRange(input)
     expect(excluded.length).toBeGreaterThan(0)
     expect(excluded.length).toBeLessThan(TARGET_ORDER.length)
@@ -84,8 +82,8 @@ describe('발표 데모: 최소~최대 (25km/h)', () => {
       return [p!.target, r.severityPct, r.fatalityPct, r.recovery]
     }
     expect([show(min), show(max)]).toEqual([
-      ['pedestrian', 5, 0.1, '전치 2~3주'],
-      ['truck', 23.6, 2.6, '전치 4~6주'],
+      ['pedestrian', 5.5, 0.1, '전치 2~3주'],
+      ['truck', 31, 5.5, '전치 4~6주'],
     ])
   })
 })

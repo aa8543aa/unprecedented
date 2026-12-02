@@ -72,6 +72,7 @@ export function isValidAge(age: number): boolean {
  * (https://lup.lub.lu.se/search/files/4394446/1693353.pdf).
  * 자동차 도로의 평균 속력에 대한 모델이라 자전거 한 대에 쓰는 것은 앱 가정이다.
  * 한계: docs/decisions/2026-11-29-045-fatality-and-crash-risk.md
+ * 앱에서 쓰지 않는다 (#90, 결정 088). 근거 자료가 생기면 다시 쓸 수 있도록 저장소에 남긴다.
  */
 export const CRASH_BASE_KMH = 25
 export const CRASH_EXPONENT = 2
@@ -96,6 +97,7 @@ export const LOW_SPEED_KMH = 10
 /**
  * 헬멧을 쓰면 환산 속력에 곱하는 값 (앱 가정, 처음 버전의 기준값 52/60을 유지).
  * 논문 표본의 자전거 이용자는 헬멧 착용이 확인된 비율이 8%뿐이라 원래 곡선을 미착용으로 본다.
+ * 앱에서 쓰지 않는다 (#90, 결정 088). 근거 자료가 생기면 다시 쓸 수 있도록 저장소에 남긴다.
  */
 export const HELMET_SPEED_FACTOR = 52 / 60
 

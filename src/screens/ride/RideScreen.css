@@ -62,17 +62,6 @@
   color: #c9d2db;
 }
 
-.ride__crash {
-  margin-top: 4px;
-  font-size: 12px;
-  white-space: nowrap;
-  color: #c9d2db;
-}
-
-.ride__crash strong {
-  color: #fff;
-}
-
 .dot {
   width: 8px;
   height: 8px;
