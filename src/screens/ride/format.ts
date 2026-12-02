@@ -13,7 +13,10 @@ export function joinRange(min: string, max: string): string {
   return min === max ? min : `${min}~${max}`
 }
 
-/** 사고 위험 배수 표시 (25km/h = 1배) */
+/**
+ * 사고 위험 배수 표시 (25km/h = 1배)
+ * 앱에서 쓰지 않는다 (#90, 결정 088). 근거 자료가 생기면 다시 쓸 수 있도록 저장소에 남긴다.
+ */
 export function formatCrashRisk(ratio: number): string {
   // 멈춰 있어도 위험이 전혀 없는 것은 아니므로 0.0배로 쓰지 않는다
   return ratio < 0.1 ? '0.1배 미만' : `${ratio.toFixed(1)}배`

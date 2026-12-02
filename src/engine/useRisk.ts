@@ -9,17 +9,17 @@ import type { RiskEngine, RiskInput, RiskResult } from './types'
  */
 export function useRisk(input: RiskInput, engine: RiskEngine = localEngine): RiskResult {
   const [result, setResult] = useState<RiskResult>(() => evaluateRisk(input))
-  const { speedKmh, riderKg, riderAge, bike, helmet, target } = input
+  const { speedKmh, riderKg, riderAge, bike, target } = input
 
   useEffect(() => {
     let cancelled = false
-    engine.evaluate({ speedKmh, riderKg, riderAge, bike, helmet, target }).then((r) => {
+    engine.evaluate({ speedKmh, riderKg, riderAge, bike, target }).then((r) => {
       if (!cancelled) setResult(r)
     })
     return () => {
       cancelled = true
     }
-  }, [engine, speedKmh, riderKg, riderAge, bike, helmet, target])
+  }, [engine, speedKmh, riderKg, riderAge, bike, target])
 
   return result
 }

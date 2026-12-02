@@ -13,7 +13,6 @@ export interface RiskInput {
   /** 내 나이 (세). MIN_AGE~MAX_AGE만 계산한다 */
   riderAge: number
   bike: BikeKind
-  helmet: boolean
   target: TargetKind
 }
 
@@ -86,8 +85,6 @@ export interface RiskResult {
   targetSpeedKmh: number
   /** 정면 충돌로 가정한 접근 속력 (km/h) */
   closingSpeedKmh: number
-  /** 사고 위험 배수 (25km/h = 1). 실제 사고 확률이 아님 */
-  crashRiskRatio: number
 }
 
 /**

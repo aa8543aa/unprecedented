@@ -111,22 +111,7 @@ export function SetupScreen({ initial, onStart }: Props) {
         </div>
       </fieldset>
 
-      <div className="setup__row">
-        <div>
-          <strong>헬멧 착용</strong>
-          <small>머리 부상 위험을 낮춰 계산해요</small>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={s.helmet}
-          aria-label="헬멧 착용 여부"
-          className="setup__switch"
-          onClick={() => setS({ ...s, helmet: !s.helmet })}
-        >
-          <span />
-        </button>
-      </div>
+      {/* 헬멧 항목은 근거 자료가 없어 숨긴다 (#90). 설정 값은 저장소에 남긴다 */}
 
       <div className="setup__row">
         <div>

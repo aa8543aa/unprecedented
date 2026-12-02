@@ -27,7 +27,6 @@ const base: RiskInput = {
   riderKg: 70,
   riderAge: 39,
   bike: 'road',
-  helmet: true,
   target: 'car',
 }
 
@@ -135,11 +134,6 @@ group('evaluateRisk', () => {
     const fast = evaluateRisk({ ...base, speedKmh: 35 }).me.severityPct
     expect(fast).toBeGreaterThan(slow)
   })
-  it('헬멧을 쓰면 내 부상도가 낮아진다', () => {
-    const on = evaluateRisk({ ...base, speedKmh: 20 }).me.severityPct
-    const off = evaluateRisk({ ...base, speedKmh: 20, helmet: false }).me.severityPct
-    expect(on).toBeLessThan(off)
-  })
   it('음수 속력은 0으로 본다', () => {
     expect(evaluateRisk({ ...base, speedKmh: -10 }).closingSpeedKmh).toBe(30)
   })
@@ -162,7 +156,6 @@ group('나이', () => {
     expect(old.me.fatalityPct).toBeGreaterThan(young.me.fatalityPct)
     expect(old.me.severityPct).toBeGreaterThan(young.me.severityPct)
     expect(old.other).toEqual(young.other)
-    expect(old.crashRiskRatio).toBe(young.crashRiskRatio)
   })
   it.each([15, 100])('%i세에서도 확률의 순서와 범위를 지킨다', (age) => {
     for (let v = 0; v <= KNOT_MAX_KMH; v += 0.5) {

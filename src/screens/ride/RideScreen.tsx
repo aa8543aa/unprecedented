@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { BIKES, TARGET_ORDER, TARGETS, type TargetKind } from '../../engine'
 import { useRisk } from '../../engine/useRisk'
 import type { Settings } from '../../settings/settings'
-import { collisionNote, formatCrashRisk, rangeNote } from './format'
+import { collisionNote, rangeNote } from './format'
 import { MyGauge } from './MyGauge'
 import { TargetPanel } from './TargetPanel'
 import './RideScreen.css'
@@ -37,7 +37,6 @@ export function RideScreen({
     riderKg: settings.riderKg,
     riderAge: settings.riderAge,
     bike: settings.bike,
-    helmet: settings.helmet,
     target,
   })
   const nextTarget = () =>
@@ -56,13 +55,10 @@ export function RideScreen({
           <span className={`dot ${speedStatus.ok ? 'dot--ok' : ''}`} aria-hidden="true" />
           <span>{speedStatus.text}</span>
         </div>
-        <span className="ride__crash">
-          사고 위험 <strong>{formatCrashRisk(risk.crashRiskRatio)}</strong> (25km/h 대비)
-        </span>
       </div>
 
       <MyGauge
-        subtitle={`${BIKES[settings.bike].name} · ${settings.riderKg}kg · ${settings.riderAge}세 · ${settings.helmet ? '헬멧 착용' : '헬멧 없음'}`}
+        subtitle={`${BIKES[settings.bike].name} · ${settings.riderKg}kg · ${settings.riderAge}세`}
         result={risk.me}
         range={showRange ? risk.myRange : null}
       />

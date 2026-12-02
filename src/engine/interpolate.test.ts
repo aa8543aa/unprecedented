@@ -12,7 +12,6 @@ const base: RiskInput = {
   riderKg: 70,
   riderAge: 39,
   bike: 'road',
-  helmet: false,
   target: 'car',
 }
 
