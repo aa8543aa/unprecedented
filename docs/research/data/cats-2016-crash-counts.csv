@@ -1,0 +1,10 @@
+speed_type,speed_label_kmh,crashes
+cyclist_initial,1.25,1
+cyclist_initial,5,12
+cyclist_initial,10,55
+cyclist_initial,15,99
+cyclist_initial,20,59
+cyclist_initial,25,22
+cyclist_initial,30,2
+cyclist_initial,35,2
+cyclist_initial,40,0

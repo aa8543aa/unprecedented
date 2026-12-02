@@ -1,0 +1,37 @@
+item,speed_kmh,value,note
+box_q1,17.6,,상자그림의 선 가운데
+box_median,23.5,,상자그림의 선 가운데
+box_q3,32.7,,상자그림의 선 가운데
+visible_point,80.8,,80km/h보다 빠른 구간에서 구분되는 점. 한 점이 한 사고인지는 알 수 없음
+visible_point,84.7,,80km/h보다 빠른 구간에서 구분되는 점. 한 점이 한 사고인지는 알 수 없음
+visible_point,91.4,,80km/h보다 빠른 구간에서 구분되는 점. 한 점이 한 사고인지는 알 수 없음
+visible_point,94.8,,80km/h보다 빠른 구간에서 구분되는 점. 한 점이 한 사고인지는 알 수 없음
+visible_point,99.3,,80km/h보다 빠른 구간에서 구분되는 점. 한 점이 한 사고인지는 알 수 없음
+relative_density,0,0.048,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,2,0.075,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,4,0.116,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,6,0.211,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,8,0.306,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,10,0.510,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,12,0.633,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,14,0.810,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,16,0.932,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,18,0.986,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,20,0.993,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,22,0.973,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,24,0.891,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,26,0.823,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,28,0.741,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,30,0.673,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,32,0.633,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,34,0.565,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,36,0.503,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,38,0.395,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,40,0.320,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,42,0.279,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,44,0.238,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,46,0.197,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,48,0.170,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,50,0.156,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,52,0.129,가장 넓은 곳을 1로 둔 도형의 폭
+relative_density,54,0.102,가장 넓은 곳을 1로 둔 도형의 폭

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 810" width="960" height="810" role="img" aria-label="차량 충돌과 넘어진 사고 자료의 속력 간격">
+<style>
+.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}
+text{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px}
+.title{font-size:19px;font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:12px}
+.grid{stroke:#e1e0d9;stroke-width:1}.axis{stroke:#a9a89f;stroke-width:1}
+.b{fill:#2a78d6}.bs{stroke:#2a78d6;fill:none;stroke-width:2}.ho{stroke:#2a78d6;stroke-width:2;fill:#fcfcfb}
+.o{fill:#eb6834}.os{stroke:#eb6834;fill:none;stroke-width:2}.wash{fill:#2a78d6;fill-opacity:.22}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}.grid{stroke:#2c2c2a}.axis{stroke:#6b6a63}
+.b{fill:#3987e5}.bs{stroke:#3987e5}.ho{stroke:#3987e5;fill:#1a1a19}.o{fill:#d95926}.os{stroke:#d95926}.wash{fill:#3987e5;fill-opacity:.28}}
+</style>
+<rect width="960" height="810" class="bg"/>
+<text x="24" y="36" class="t1 title" text-anchor="start">원래 데이터의 속력 간격</text>
+<text x="24" y="60" class="t2" text-anchor="start">차량 충돌은 사고를 하나씩 분석했지만, 넘어진 사고는 속력이 몇 구간이나 몇 지점뿐이다</text>
+<circle cx="30" cy="84" r="5" class="b"><title>실제 사고</title></circle>
+<text x="42" y="88" class="t2 s" text-anchor="start">실제 사고</text>
+<circle cx="122" cy="84" r="5" class="ho"><title>실험, 모의실험, 논문의 계산값</title></circle>
+<text x="134" y="88" class="t2 s" text-anchor="start">실험·모의실험·논문의 계산값</text>
+<rect x="322" y="77" width="2" height="14" class="o"/><text x="332" y="88" class="t2 s" text-anchor="start">앱이 회귀식으로 만든 값 (원래 데이터가 아님)</text>
+<text x="24" y="126" class="t1 h" text-anchor="start">차량 충돌</text>
+<line x1="250" y1="140" x2="250" y2="400" class="grid" />
+<text x="250" y="418" class="t2 s" text-anchor="middle">0</text>
+<line x1="317" y1="140" x2="317" y2="400" class="grid" />
+<text x="317" y="418" class="t2 s" text-anchor="middle">10</text>
+<line x1="384" y1="140" x2="384" y2="400" class="grid" />
+<text x="384" y="418" class="t2 s" text-anchor="middle">20</text>
+<line x1="451" y1="140" x2="451" y2="400" class="grid" />
+<text x="451" y="418" class="t2 s" text-anchor="middle">30</text>
+<line x1="518" y1="140" x2="518" y2="400" class="grid" />
+<text x="518" y="418" class="t2 s" text-anchor="middle">40</text>
+<line x1="585" y1="140" x2="585" y2="400" class="grid" />
+<text x="585" y="418" class="t2 s" text-anchor="middle">50</text>
+<line x1="652" y1="140" x2="652" y2="400" class="grid" />
+<text x="652" y="418" class="t2 s" text-anchor="middle">60</text>
+<line x1="719" y1="140" x2="719" y2="400" class="grid" />
+<text x="719" y="418" class="t2 s" text-anchor="middle">70</text>
+<line x1="786" y1="140" x2="786" y2="400" class="grid" />
+<text x="786" y="418" class="t2 s" text-anchor="middle">80</text>
+<line x1="853" y1="140" x2="853" y2="400" class="grid" />
+<text x="853" y="418" class="t2 s" text-anchor="middle">90</text>
+<line x1="920" y1="140" x2="920" y2="400" class="grid" />
+<text x="920" y="418" class="t2 s" text-anchor="middle">100</text>
+<line x1="250" y1="400" x2="920" y2="400" class="axis" />
+<text x="920" y="438" class="t2 s" text-anchor="end">접근 속력 (km/h)</text>
+<text x="24" y="206" class="t1" text-anchor="start">Lubbe 2022 사고 자료</text>
+<text x="24" y="224" class="t2 s" text-anchor="start">가중치 적용 2,477건</text>
+<path d="M250,242 L250,238.2 L256.7,237.1 L263.4,236 L270.1,234.9 L276.8,232.7 L283.5,229.5 L290.2,225.1 L296.9,219.7 L303.6,217.5 L310.3,209.9 L317,201.2 L323.7,193.6 L330.4,191.4 L337.1,183.8 L343.8,177.2 L350.5,171.8 L357.2,167.4 L363.9,165.3 L370.6,163.1 L377.3,162 L384,162.5 L390.7,163.1 L397.4,164.2 L404.1,167.4 L410.8,170.7 L417.5,174.5 L424.2,176.1 L430.9,179.4 L437.6,182.7 L444.3,184.9 L451,188.1 L457.7,189.2 L464.4,191.4 L471.1,193.6 L477.8,196.8 L484.5,200.1 L491.2,201.7 L497.9,206.1 L504.6,210.4 L511.3,214.2 L518,216.4 L524.7,218.1 L531.4,219.7 L538.1,221.3 L544.8,223 L551.5,224 L558.2,226.2 L564.9,228.4 L571.6,228.4 L578.3,229.5 L585,229.5 L591.7,230 L598.4,231.7 L605.1,233.3 L611.8,233.8 L611.8,242 Z" class="wash"/>
+<path d="M250,238.2 L256.7,237.1 L263.4,236 L270.1,234.9 L276.8,232.7 L283.5,229.5 L290.2,225.1 L296.9,219.7 L303.6,217.5 L310.3,209.9 L317,201.2 L323.7,193.6 L330.4,191.4 L337.1,183.8 L343.8,177.2 L350.5,171.8 L357.2,167.4 L363.9,165.3 L370.6,163.1 L377.3,162 L384,162.5 L390.7,163.1 L397.4,164.2 L404.1,167.4 L410.8,170.7 L417.5,174.5 L424.2,176.1 L430.9,179.4 L437.6,182.7 L444.3,184.9 L451,188.1 L457.7,189.2 L464.4,191.4 L471.1,193.6 L477.8,196.8 L484.5,200.1 L491.2,201.7 L497.9,206.1 L504.6,210.4 L511.3,214.2 L518,216.4 L524.7,218.1 L531.4,219.7 L538.1,221.3 L544.8,223 L551.5,224 L558.2,226.2 L564.9,228.4 L571.6,228.4 L578.3,229.5 L585,229.5 L591.7,230 L598.4,231.7 L605.1,233.3 L611.8,233.8" class="bs"/>
+<rect x="618.5" y="232" width="160.8" height="10" rx="4" class="wash"/>
+<text x="698.9" y="222" class="t2 s" text-anchor="middle">점이 겹침</text>
+<circle cx="791.4" cy="237" r="5" class="b"><title>약 80.8km/h</title></circle>
+<circle cx="817.5" cy="237" r="5" class="b"><title>약 84.7km/h</title></circle>
+<circle cx="862.4" cy="237" r="5" class="b"><title>약 91.4km/h</title></circle>
+<circle cx="885.2" cy="237" r="5" class="b"><title>약 94.8km/h</title></circle>
+<circle cx="915.3" cy="237" r="5" class="b"><title>약 99.3km/h</title></circle>
+<text x="853" y="222" class="t1 s" text-anchor="middle">드문드문 (약 3~7 간격)</text>
+<line x1="407.4" y1="242" x2="407.4" y2="169.1" class="axis" />
+<text x="471.1" y="176" class="t1 s" text-anchor="start">중앙값 약 23.5, 가운데 절반은 약 18~33</text>
+<text x="24" y="306" class="t1" text-anchor="start">Lubbe 2022 표 6</text>
+<text x="24" y="324" class="t2 s" text-anchor="start">논문이 계산한 사망 확률</text>
+<line x1="451" y1="310" x2="920" y2="310" class="axis" />
+<text x="518" y="300" class="t1 s" text-anchor="middle">20 간격</text>
+<text x="652" y="300" class="t1 s" text-anchor="middle">20 간격</text>
+<text x="819.5" y="300" class="t1 s" text-anchor="middle">30 간격</text>
+<circle cx="451" cy="310" r="5" class="ho"><title>30km/h</title></circle>
+<circle cx="585" cy="310" r="5" class="ho"><title>50km/h</title></circle>
+<circle cx="719" cy="310" r="5" class="ho"><title>70km/h</title></circle>
+<circle cx="920" cy="310" r="5" class="ho"><title>100km/h</title></circle>
+<text x="24" y="364" class="t1" text-anchor="start">앱의 보간점</text>
+<text x="24" y="382" class="t2 s" text-anchor="start">2 간격, 0~100에 51개</text>
+<rect x="249" y="359" width="2" height="18" class="o"><title>0km/h</title></rect>
+<rect x="262.4" y="359" width="2" height="18" class="o"><title>2km/h</title></rect>
+<rect x="275.8" y="359" width="2" height="18" class="o"><title>4km/h</title></rect>
+<rect x="289.2" y="359" width="2" height="18" class="o"><title>6km/h</title></rect>
+<rect x="302.6" y="359" width="2" height="18" class="o"><title>8km/h</title></rect>
+<rect x="316" y="359" width="2" height="18" class="o"><title>10km/h</title></rect>
+<rect x="329.4" y="359" width="2" height="18" class="o"><title>12km/h</title></rect>
+<rect x="342.8" y="359" width="2" height="18" class="o"><title>14km/h</title></rect>
+<rect x="356.2" y="359" width="2" height="18" class="o"><title>16km/h</title></rect>
+<rect x="369.6" y="359" width="2" height="18" class="o"><title>18km/h</title></rect>
+<rect x="383" y="359" width="2" height="18" class="o"><title>20km/h</title></rect>
+<rect x="396.4" y="359" width="2" height="18" class="o"><title>22km/h</title></rect>
+<rect x="409.8" y="359" width="2" height="18" class="o"><title>24km/h</title></rect>
+<rect x="423.2" y="359" width="2" height="18" class="o"><title>26km/h</title></rect>
+<rect x="436.6" y="359" width="2" height="18" class="o"><title>28km/h</title></rect>
+<rect x="450" y="359" width="2" height="18" class="o"><title>30km/h</title></rect>
+<rect x="463.4" y="359" width="2" height="18" class="o"><title>32km/h</title></rect>
+<rect x="476.8" y="359" width="2" height="18" class="o"><title>34km/h</title></rect>
+<rect x="490.2" y="359" width="2" height="18" class="o"><title>36km/h</title></rect>
+<rect x="503.6" y="359" width="2" height="18" class="o"><title>38km/h</title></rect>
+<rect x="517" y="359" width="2" height="18" class="o"><title>40km/h</title></rect>
+<rect x="530.4" y="359" width="2" height="18" class="o"><title>42km/h</title></rect>
+<rect x="543.8" y="359" width="2" height="18" class="o"><title>44km/h</title></rect>
+<rect x="557.2" y="359" width="2" height="18" class="o"><title>46km/h</title></rect>
+<rect x="570.6" y="359" width="2" height="18" class="o"><title>48km/h</title></rect>
+<rect x="584" y="359" width="2" height="18" class="o"><title>50km/h</title></rect>
+<rect x="597.4" y="359" width="2" height="18" class="o"><title>52km/h</title></rect>
+<rect x="610.8" y="359" width="2" height="18" class="o"><title>54km/h</title></rect>
+<rect x="624.2" y="359" width="2" height="18" class="o"><title>56km/h</title></rect>
+<rect x="637.6" y="359" width="2" height="18" class="o"><title>58km/h</title></rect>
+<rect x="651" y="359" width="2" height="18" class="o"><title>60km/h</title></rect>
+<rect x="664.4" y="359" width="2" height="18" class="o"><title>62km/h</title></rect>
+<rect x="677.8" y="359" width="2" height="18" class="o"><title>64km/h</title></rect>
+<rect x="691.2" y="359" width="2" height="18" class="o"><title>66km/h</title></rect>
+<rect x="704.6" y="359" width="2" height="18" class="o"><title>68km/h</title></rect>
+<rect x="718" y="359" width="2" height="18" class="o"><title>70km/h</title></rect>
+<rect x="731.4" y="359" width="2" height="18" class="o"><title>72km/h</title></rect>
+<rect x="744.8" y="359" width="2" height="18" class="o"><title>74km/h</title></rect>
+<rect x="758.2" y="359" width="2" height="18" class="o"><title>76km/h</title></rect>
+<rect x="771.6" y="359" width="2" height="18" class="o"><title>78km/h</title></rect>
+<rect x="785" y="359" width="2" height="18" class="o"><title>80km/h</title></rect>
+<rect x="798.4" y="359" width="2" height="18" class="o"><title>82km/h</title></rect>
+<rect x="811.8" y="359" width="2" height="18" class="o"><title>84km/h</title></rect>
+<rect x="825.2" y="359" width="2" height="18" class="o"><title>86km/h</title></rect>
+<rect x="838.6" y="359" width="2" height="18" class="o"><title>88km/h</title></rect>
+<rect x="852" y="359" width="2" height="18" class="o"><title>90km/h</title></rect>
+<rect x="865.4" y="359" width="2" height="18" class="o"><title>92km/h</title></rect>
+<rect x="878.8" y="359" width="2" height="18" class="o"><title>94km/h</title></rect>
+<rect x="892.2" y="359" width="2" height="18" class="o"><title>96km/h</title></rect>
+<rect x="905.6" y="359" width="2" height="18" class="o"><title>98km/h</title></rect>
+<rect x="919" y="359" width="2" height="18" class="o"><title>100km/h</title></rect>
+<text x="24" y="476" class="t1 h" text-anchor="start">넘어진 사고</text>
+<line x1="250" y1="490" x2="250" y2="736" class="grid" />
+<text x="250" y="754" class="t2 s" text-anchor="middle">0</text>
+<line x1="317" y1="490" x2="317" y2="736" class="grid" />
+<text x="317" y="754" class="t2 s" text-anchor="middle">10</text>
+<line x1="384" y1="490" x2="384" y2="736" class="grid" />
+<text x="384" y="754" class="t2 s" text-anchor="middle">20</text>
+<line x1="451" y1="490" x2="451" y2="736" class="grid" />
+<text x="451" y="754" class="t2 s" text-anchor="middle">30</text>
+<line x1="518" y1="490" x2="518" y2="736" class="grid" />
+<text x="518" y="754" class="t2 s" text-anchor="middle">40</text>
+<line x1="585" y1="490" x2="585" y2="736" class="grid" />
+<text x="585" y="754" class="t2 s" text-anchor="middle">50</text>
+<line x1="652" y1="490" x2="652" y2="736" class="grid" />
+<text x="652" y="754" class="t2 s" text-anchor="middle">60</text>
+<line x1="719" y1="490" x2="719" y2="736" class="grid" />
+<text x="719" y="754" class="t2 s" text-anchor="middle">70</text>
+<line x1="786" y1="490" x2="786" y2="736" class="grid" />
+<text x="786" y="754" class="t2 s" text-anchor="middle">80</text>
+<line x1="853" y1="490" x2="853" y2="736" class="grid" />
+<text x="853" y="754" class="t2 s" text-anchor="middle">90</text>
+<line x1="920" y1="490" x2="920" y2="736" class="grid" />
+<text x="920" y="754" class="t2 s" text-anchor="middle">100</text>
+<line x1="250" y1="736" x2="920" y2="736" class="axis" />
+<text x="920" y="774" class="t2 s" text-anchor="end">자전거의 속력 (km/h)</text>
+<text x="24" y="522" class="t1" text-anchor="start">UDV 2014 병원 자료</text>
+<text x="24" y="540" class="t2 s" text-anchor="start">차와 충돌한 사고도 포함</text>
+<circle cx="250" cy="526" r="5" class="b"><title>정지 또는 출발 중, 35명</title></circle>
+<rect x="259" y="516" width="124" height="20" rx="4" class="wash"/>
+<rect x="385" y="516" width="201" height="20" rx="4" class="wash"/>
+<path d="M591,519 l8,7 l-8,7" class="bs"/>
+<text x="321" y="530" class="t1 s" text-anchor="middle">20 미만: 230명</text>
+<text x="484.5" y="530" class="t1 s" text-anchor="middle">20 초과: 149명</text>
+<text x="609" y="530" class="t2 s" text-anchor="start">위쪽 한계 없음 · 정지·출발 중은 35명</text>
+<text x="24" y="572" class="t1" text-anchor="start">VTI 2019 충돌 실험</text>
+<text x="24" y="590" class="t2 s" text-anchor="start">머리만 측정</text>
+<line x1="250" y1="576" x2="417.5" y2="576" class="axis" />
+<text x="300.3" y="567" class="t1 s" text-anchor="middle">15 간격</text>
+<text x="384" y="567" class="t1 s" text-anchor="middle">10 간격</text>
+<circle cx="250" cy="576" r="5" class="ho"><title>0km/h</title></circle>
+<circle cx="350.5" cy="576" r="5" class="ho"><title>15km/h</title></circle>
+<circle cx="417.5" cy="576" r="5" class="ho"><title>25km/h</title></circle>
+<text x="24" y="622" class="t1" text-anchor="start">IRCOBI 2026 모의실험</text>
+<text x="24" y="640" class="t2 s" text-anchor="start">인체 모델</text>
+<line x1="250" y1="626" x2="350.5" y2="626" class="axis" />
+<text x="300.3" y="617" class="t1 s" text-anchor="middle">15 간격</text>
+<circle cx="250" cy="626" r="5" class="ho"><title>0km/h</title></circle>
+<circle cx="350.5" cy="626" r="5" class="ho"><title>15km/h</title></circle>
+<text x="24" y="672" class="t1" text-anchor="start">Bourdet 2012 모의실험</text>
+<text x="24" y="690" class="t2 s" text-anchor="start">다른 논문에서 인용</text>
+<line x1="384" y1="676" x2="518" y2="676" class="axis" />
+<text x="451" y="667" class="t1 s" text-anchor="middle">약 20 간격</text>
+<circle cx="384" cy="676" r="5" class="ho"><title>20km/h</title></circle>
+<circle cx="518" cy="676" r="5" class="ho"><title>40km/h</title></circle>
+<text x="24" y="722" class="t1" text-anchor="start">NEISS · GIDAS</text>
+<text x="256" y="722" class="t2 s" text-anchor="start">원자료를 보지 않아 간격을 모름</text>
+<text x="24" y="798" class="t2 s" text-anchor="start">파란 도형은 Lubbe 2022 Figure 1에서 읽은 근삿값이며, 높이는 사고 수가 아니라 상대적인 비율이다. 위아래 그래프는 속력의 뜻이 다르다.</text>
+</svg>
