@@ -1,0 +1,49 @@
+product_code,product,mph_bin,kmh_approx,records,admitted,died,source
+5040,자전거,1-5,2-8,329,33,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,6-10,10-16,432,44,1,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,11-15,18-24,406,69,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,16-20,26-32,636,135,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,21-25,34-40,411,114,1,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,26-30,42-48,456,146,1,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,31-35,50-56,265,121,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,36-40,58-64,187,85,3,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,41-45,66-72,89,53,2,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,46-50,74-80,59,31,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,51-55,82-88,15,7,2,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5040,자전거,56-60,90-97,12,5,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,1-5,2-8,4,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,6-10,10-16,5,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,11-15,18-24,12,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,16-20,26-32,14,3,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,21-25,34-40,5,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,26-30,42-48,7,3,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,31-35,50-56,2,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,36-40,58-64,3,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,41-45,66-72,0,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,46-50,74-80,1,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,51-55,82-88,0,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5033,산악자전거,56-60,90-97,0,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,1-5,2-8,8,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,6-10,10-16,14,3,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,11-15,18-24,25,2,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,16-20,26-32,48,9,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,21-25,34-40,17,3,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,26-30,42-48,21,5,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,31-35,50-56,2,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,36-40,58-64,4,2,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,41-45,66-72,2,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,46-50,74-80,3,2,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,51-55,82-88,0,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+5045,전기자전거,56-60,90-97,0,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,1-5,2-8,45,5,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,6-10,10-16,95,17,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,11-15,18-24,101,13,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,16-20,26-32,201,32,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,21-25,34-40,105,11,1,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,26-30,42-48,143,23,1,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,31-35,50-56,43,11,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,36-40,58-64,40,10,1,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,41-45,66-72,11,3,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,46-50,74-80,13,2,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,51-55,82-88,4,0,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
+3215,모페드·동력 자전거,56-60,90-97,2,1,0,Hugging Face Layered-Labs/neiss-injury-data 검색 API 건수
