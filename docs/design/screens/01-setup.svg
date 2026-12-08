@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="869" viewBox="0 0 390 869">
+  <title>주행 전 설정: 기본</title>
+  <rect id="background" width="390" height="869" fill="#15181c"/>
+  <g id="setup">
+    <g id="setup__head">
+      <g id="h1">
+        <text x="20" y="78" font-family="Noto Sans KR" font-size="26" font-weight="900" fill="#ffffff">주행 전 설정</text>
+      </g>
+      <g id="p">
+        <text x="20" y="107" font-family="Noto Sans KR" font-size="14" font-weight="400" fill="#aab4bf">충돌 시 부상도 계산에 쓰입니다. 기기에만 저장돼요.</text>
+      </g>
+    </g>
+    <g id="setup__field">
+      <g id="label">
+        <text x="20" y="151" font-family="Noto Sans KR" font-size="14" font-weight="700" fill="#ffffff">내 몸무게</text>
+      </g>
+      <g id="setup__input">
+        <rect x="20" y="171" width="350" height="52" rx="14" fill="#22272d"/>
+        <g id="input">
+          <text x="38" y="204" font-family="Space Grotesk" font-size="20" font-weight="700" fill="#ffffff">70</text>
+        </g>
+        <g id="span">
+          <text x="338.56" y="203" font-family="Noto Sans KR" font-size="14" font-weight="400" fill="#aab4bf">kg</text>
+        </g>
+      </g>
+    </g>
+    <g id="setup__field-2">
+      <g id="label-2">
+        <text x="20" y="263" font-family="Noto Sans KR" font-size="14" font-weight="700" fill="#ffffff">내 나이</text>
+      </g>
+      <g id="setup__input-2">
+        <rect x="20" y="283" width="350" height="52" rx="14" fill="#22272d"/>
+        <g id="input-2">
+          <text x="38" y="316" font-family="Space Grotesk" font-size="20" font-weight="700" fill="#ffffff">39</text>
+        </g>
+        <g id="span-2">
+          <text x="341.11" y="315" font-family="Noto Sans KR" font-size="14" font-weight="400" fill="#aab4bf">세</text>
+        </g>
+      </g>
+      <g id="small">
+        <text x="20" y="357" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#aab4bf">내 부상 확률에만 반영해요. 15세 미만은 자료가 없어 계산하지 않아요.</text>
+      </g>
+    </g>
+    <g id="setup__field-3">
+      <g id="legend">
+        <text x="20" y="400" font-family="Noto Sans KR" font-size="14" font-weight="700" fill="#ffffff">자전거 종류</text>
+      </g>
+      <g id="setup__grid">
+        <g id="setup__choice">
+          <rect x="20" y="412" width="171" height="64" rx="14" fill="#22272d"/>
+          <rect x="21" y="413" width="169" height="62" rx="13" fill="none" stroke="#5aa9e6" stroke-width="2"/>
+          <g id="strong">
+            <text x="36" y="441" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">로드</text>
+          </g>
+          <g id="small-2">
+            <text x="36" y="461" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#aab4bf">약 9kg</text>
+          </g>
+        </g>
+        <g id="setup__choice-2">
+          <rect x="199" y="412" width="171" height="64" rx="14" fill="#22272d"/>
+          <g id="strong-2">
+            <text x="215" y="441" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">MTB</text>
+          </g>
+          <g id="small-3">
+            <text x="215" y="461" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#aab4bf">약 13kg</text>
+          </g>
+        </g>
+        <g id="setup__choice-3">
+          <rect x="20" y="484" width="171" height="64" rx="14" fill="#22272d"/>
+          <g id="strong-3">
+            <text x="36" y="513" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">전기자전거</text>
+          </g>
+          <g id="small-4">
+            <text x="36" y="533" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#aab4bf">약 22kg</text>
+          </g>
+        </g>
+        <g id="setup__choice-4">
+          <rect x="199" y="484" width="171" height="64" rx="14" fill="#22272d"/>
+          <g id="strong-4">
+            <text x="215" y="513" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">공유자전거</text>
+          </g>
+          <g id="small-5">
+            <text x="215" y="533" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#aab4bf">약 18kg</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="setup__row">
+      <rect x="20" y="572" width="350" height="56" rx="14" fill="#22272d"/>
+      <g id="div">
+        <g id="strong-5">
+          <text x="36" y="598" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">비 또는 젖은 노면</text>
+        </g>
+        <g id="small-6">
+          <text x="36" y="616" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#aab4bf">주의만 표시하고 확률은 바꾸지 않아요</text>
+        </g>
+      </g>
+      <g id="setup__switch">
+        <rect x="298" y="584" width="56" height="32" rx="16" fill="#4a525c"/>
+        <g id="span-3">
+          <rect x="301" y="587" width="26" height="26" rx="13" fill="#ffffff"/>
+        </g>
+      </g>
+    </g>
+    <g id="setup__field-4">
+      <g id="legend-2">
+        <text x="20" y="668" font-family="Noto Sans KR" font-size="14" font-weight="700" fill="#ffffff">백미러 카메라</text>
+      </g>
+      <g id="setup__grid-2">
+        <g id="setup__choice-5">
+          <rect x="20" y="680" width="171" height="52" rx="14" fill="#22272d"/>
+          <rect x="21" y="681" width="169" height="50" rx="13" fill="none" stroke="#5aa9e6" stroke-width="2"/>
+          <g id="strong-6">
+            <text x="68.89" y="712.5" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">전면 카메라</text>
+          </g>
+        </g>
+        <g id="setup__choice-6">
+          <rect x="199" y="680" width="171" height="52" rx="14" fill="#22272d"/>
+          <g id="strong-7">
+            <text x="247.89" y="712.5" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">후면 카메라</text>
+          </g>
+        </g>
+      </g>
+      <g id="setup__hint">
+        <text x="20" y="758" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#aab4bf">폰을 다는 방향에 따라 뒤를 보는 카메라가 달라요.</text>
+      </g>
+    </g>
+    <g id="setup__start">
+      <rect x="20" y="785" width="350" height="56" rx="16" fill="#5aa9e6"/>
+      <text x="161.33" y="820.5" font-family="Noto Sans KR" font-size="17" font-weight="900" fill="#0d1a26">주행 시작</text>
+    </g>
+  </g>
+</svg>

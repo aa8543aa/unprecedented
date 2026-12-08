@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <title>주행 화면: 자료 범위 밖 (고른 대상)</title>
+  <defs>
+    <clipPath id="clip-1"><rect x="60" y="280.55" width="32" height="186.44" rx="14"/></clipPath>
+  </defs>
+  <rect id="background" width="390" height="844" fill="#15181c"/>
+  <g id="ride">
+    <rect x="0" y="0" width="390" height="844" rx="0" fill="#15181c"/>
+    <g id="ride__bg">
+      <g id="camera">
+        <rect x="0" y="0" width="390" height="844" rx="0" fill="#1b1f24"/>
+      </g>
+    </g>
+    <g id="ride__speed">
+      <rect x="84.23" y="24" width="221.55" height="109" rx="24" fill="#0a0c0f" fill-opacity="0.62"/>
+      <g id="ride__speed-value">
+        <g id="num">
+          <text x="112.23" y="88" font-family="Space Grotesk" font-size="64" font-weight="700" fill="#ffffff" style="font-variant-numeric: tabular-nums">110</text>
+        </g>
+        <g id="ride__unit">
+          <text x="237.27" y="88" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#c9d2db">km/h</text>
+        </g>
+      </g>
+      <g id="ride__status">
+        <g id="dot">
+          <rect x="156.65" y="108.5" width="8" height="8" rx="4" fill="#5cc8a8"/>
+        </g>
+        <g id="span">
+          <text x="170.65" y="118" font-family="Noto Sans KR" font-size="12" font-weight="400" fill="#c9d2db">GPS 수신 중</text>
+        </g>
+      </g>
+    </g>
+    <g id="gauge">
+      <rect x="12" y="202.55" width="128" height="422.44" rx="22" fill="#0a0c0f" fill-opacity="0.62"/>
+      <g id="gauge__title">
+        <text x="68.63" y="237.55" font-family="Noto Sans KR" font-size="16" font-weight="700" fill="#ffffff">나</text>
+      </g>
+      <g id="gauge__sub">
+        <text x="33.31" y="267.55" font-family="Noto Sans KR" font-size="11" font-weight="400" fill="#c9d2db">로드 · 70kg · 39세</text>
+      </g>
+      <g id="gauge__track" clip-path="url(#clip-1)">
+        <rect x="60" y="280.55" width="32" height="186.44" rx="14" fill="#ffffff" fill-opacity="0.14"/>
+        <g id="gauge__fill">
+          <rect x="60" y="280.55" width="32" height="186.44" rx="14" fill="#ef5b5b"/>
+        </g>
+      </g>
+      <g id="gauge__pct">
+        <g id="small">
+          <text x="60.81" y="485.98" font-family="Noto Sans KR" font-size="11" font-weight="500" fill="#c9d2db">부상도</text>
+        </g>
+        <text x="60.45" y="520.98" font-family="Space Grotesk" font-size="35" font-weight="700" fill="#ef5b5b">—</text>
+      </g>
+      <g id="gauge__fatality">
+        <text x="52.38" y="550.98" font-family="Noto Sans KR" font-size="12" font-weight="500" fill="#ffffff">사망률 —</text>
+      </g>
+      <g id="gauge__recovery">
+        <text x="36.47" y="578.98" font-family="Noto Sans KR" font-size="13" font-weight="700" fill="#ffffff">계산할 수 없음</text>
+      </g>
+      <g id="gauge__level">
+        <text x="47.61" y="605.98" font-family="Noto Sans KR" font-size="11" font-weight="400" fill="#c9d2db">자료 범위 밖</text>
+      </g>
+    </g>
+    <g id="target">
+      <rect x="266" y="202.55" width="112" height="168" rx="22" fill="#0a0c0f" fill-opacity="0.62"/>
+      <g id="target__label">
+        <text x="300.22" y="227.55" font-family="Noto Sans KR" font-size="11" font-weight="400" fill="#c9d2db">충돌 대상</text>
+      </g>
+      <g id="target__select">
+        <rect x="281.8" y="239.05" width="80.41" height="43" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+        <g id="span-2">
+          <text x="292.3" y="267.05" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#ffffff">승용차</text>
+        </g>
+        <g id="icon" transform="translate(337.7 253.55) scale(0.58)"><path d="M6 9l6 6 6-6" fill="none" stroke="#ffffff" stroke-width="2"></path></g>
+      </g>
+      <g id="gauge__sub-2">
+        <text x="287.92" y="303.55" font-family="Noto Sans KR" font-size="11" font-weight="400" fill="#c9d2db">1.5t · 30km/h</text>
+      </g>
+      <g id="target__range">
+        <rect x="274.5" y="315.05" width="95" height="43" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+        <text x="292.09" y="342.55" font-family="Noto Sans KR" font-size="14" font-weight="700" fill="#ffffff">최소~최대</text>
+      </g>
+    </g>
+    <g id="ride__bottom">
+      <g id="ride__footer">
+        <g id="ride__note">
+          <rect x="12" y="753" width="304" height="71" rx="18" fill="#0a0c0f" fill-opacity="0.62"/>
+          <g id="span-3">
+            <text x="26" y="777" font-family="Noto Sans KR" font-size="12" font-weight="500" fill="#ffffff">이 속도로 정면 충돌하면 (상대 30km/h 가정)</text>
+          </g>
+          <g id="small-2">
+            <text x="26" y="795" font-family="Noto Sans KR" font-size="11" font-weight="400" fill="#c9d2db">회귀식 보간 추정(참고용) · 의료 판단 아님 · 사망률은 충돌</text>
+            <text x="26" y="811" font-family="Noto Sans KR" font-size="11" font-weight="400" fill="#c9d2db">했을 때 기준 · 부상도와 다름</text>
+          </g>
+        </g>
+        <g id="ride__settings">
+          <rect x="326" y="762.5" width="52" height="52" rx="18" fill="#0a0c0f" fill-opacity="0.62"/>
+          <g id="icon-2" transform="translate(341 777.5) scale(0.92)"><circle cx="12" cy="12" r="3" fill="none" stroke="#ffffff" stroke-width="1.8"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"></path></g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
