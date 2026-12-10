@@ -8,4 +8,5 @@ export const localEngine: RiskEngine = {
 
 export { evaluateRisk } from './model'
 export * from './data'
+export * from './hospitalization'
 export type * from './types'

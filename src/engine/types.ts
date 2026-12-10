@@ -85,6 +85,11 @@ export interface RiskResult {
   targetSpeedKmh: number
   /** 정면 충돌로 가정한 접근 속력 (km/h) */
   closingSpeedKmh: number
+  /**
+   * 내 속력에서 응급실에 온 자전거 이용자가 입원한 비율 % (NEISS 1,355건, 결정 103).
+   * 충돌 대상과 관계없다. 자료 범위(1~60mph) 밖이면 null.
+   */
+  hospitalizationPct: number | null
 }
 
 /**

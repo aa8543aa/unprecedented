@@ -261,6 +261,13 @@
   white-space: nowrap;
 }
 
+.gauge__hospital {
+  font-size: 12px;
+  font-weight: 700;
+  /* "— (자료 범위 밖)"은 좁은 화면(360px)에서 패널을 넘으므로 줄을 바꾼다 */
+  white-space: normal;
+}
+
 .gauge__recovery {
   font-size: 13px;
   font-weight: 700;
