@@ -361,6 +361,23 @@
   justify-content: center;
 }
 
+.ride__overlay {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ride__overlay--on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gauge__fill {
     transition: none;
