@@ -1,5 +1,11 @@
 import { useState, type ReactNode } from 'react'
-import { BIKES, TARGET_ORDER, TARGETS, type TargetKind } from '../../engine'
+import {
+  BIKES,
+  HOSPITALIZATION_RECORDS,
+  TARGET_ORDER,
+  TARGETS,
+  type TargetKind,
+} from '../../engine'
 import { useRisk } from '../../engine/useRisk'
 import type { Settings } from '../../settings/settings'
 import { collisionNote, rangeNote } from './format'
@@ -55,6 +61,12 @@ export function RideScreen({
           <span className={`dot ${speedStatus.ok ? 'dot--ok' : ''}`} aria-hidden="true" />
           <span>{speedStatus.text}</span>
         </div>
+        <div
+          className={`ride__baseline ${speedKmh >= 25 ? 'ride__baseline--over' : ''}`}
+          title="전기자전거·PM 제도 기준 속력 (안전과 위험을 나누는 선이 아님)"
+        >
+          {speedKmh >= 25 ? '제도 기준 25km/h 이상' : '제도 기준 25km/h'}
+        </div>
       </div>
 
       <MyGauge
@@ -85,8 +97,9 @@ export function RideScreen({
                 : collisionNote(speedKmh, risk.targetSpeedKmh)}
             </span>
             <small>
-              부상도·사망률: 회귀식 보간 추정(충돌했을 때) · 입원 비율: 미국 응급실 자전거 기록
-              1,355건 실측(내 속력 기준) · 참고용, 의료 판단 아님
+              부상도·사망률: 회귀식 보간 추정(충돌했을 때) · 입원 비율: 미국 응급실 자전거 기록{' '}
+              {HOSPITALIZATION_RECORDS.toLocaleString('ko-KR')}건 실측(내 속력 기준) · 참고용, 의료
+              판단 아님
             </small>
           </div>
           <button
