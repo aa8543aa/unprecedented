@@ -18,6 +18,7 @@ interface Props {
 const CAMERAS: { value: CameraFacing; label: string }[] = [
   { value: 'front', label: '전면 카메라' },
   { value: 'back', label: '후면 카메라' },
+  { value: 'off', label: '카메라 끄기' },
 ]
 
 export function SetupScreen({ initial, onStart }: Props) {

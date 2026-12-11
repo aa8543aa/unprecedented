@@ -18,10 +18,13 @@ describe('sanitize', () => {
     const s = sanitize({ ...DEFAULT_SETTINGS, ...old } as Settings)
     expect(s).toEqual({ ...old, riderAge: 39, wet: false })
   })
-  it('저장된 나이나 비 값이 깨져 있으면 기본값을 쓴다', () => {
+  it('저장된 나이나 비·카메라 값이 깨져 있으면 기본값을 쓴다', () => {
     expect(sanitize({ ...DEFAULT_SETTINGS, riderAge: 12 }).riderAge).toBe(39)
     // @ts-expect-error 잘못된 값 검증
     expect(sanitize({ ...DEFAULT_SETTINGS, wet: 'false' }).wet).toBe(false)
+    expect(sanitize({ ...DEFAULT_SETTINGS, camera: 'off' }).camera).toBe('off')
+    // @ts-expect-error 잘못된 값 검증
+    expect(sanitize({ ...DEFAULT_SETTINGS, camera: 'side' }).camera).toBe('front')
   })
 })
 
