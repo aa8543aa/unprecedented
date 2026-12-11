@@ -1,0 +1,6 @@
+source_group,rider_speed_records,admitted,died,rate_pct,ci95_low_pct,ci95_high_pct
+5040_base,1355,278,1,20.5,18.5,22.7
+ebike_3215_5035_filtered,118,13,0,11.0,6.6,17.9
+5033_mtb,49,10,0,20.4,11.5,33.6
+product2_5040,12,2,0,16.7,4.7,44.8
+combined_all,1534,303,1,19.8,17.8,21.8
