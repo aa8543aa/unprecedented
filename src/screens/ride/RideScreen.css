@@ -225,7 +225,7 @@
   position: relative;
   width: 32px;
   /* 화면의 76%(위치 24% 아래)에서 글자와 하단 조작부 높이를 뺀 만큼만 쓴다 */
-  height: clamp(60px, calc(76dvh - 455px - var(--wet-space, 0px)), 230px);
+  height: clamp(44px, calc(76dvh - 475px - var(--wet-space, 0px)), 230px);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
@@ -301,7 +301,7 @@
   }
 
   .gauge__track {
-    height: clamp(60px, calc(76dvh - 425px - var(--wet-space, 0px)), 230px);
+    height: clamp(44px, calc(76dvh - 445px - var(--wet-space, 0px)), 230px);
   }
 }
 
