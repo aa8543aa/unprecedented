@@ -1,6 +1,6 @@
 import { isValidAge, RISK_CURVES, type BikeKind } from '../engine'
 
-export type CameraFacing = 'front' | 'back'
+export type CameraFacing = 'front' | 'back' | 'off'
 
 /** 주행 전 설정. 기기(localStorage)에만 저장한다. */
 export interface Settings {
@@ -66,6 +66,6 @@ export function sanitize(s: Settings): Settings {
     bike: ['road', 'mtb', 'ebike', 'shared'].includes(s.bike) ? s.bike : DEFAULT_SETTINGS.bike,
     helmet: Boolean(s.helmet),
     wet: s.wet === true,
-    camera: s.camera === 'back' ? 'back' : 'front',
+    camera: s.camera === 'back' || s.camera === 'off' ? s.camera : 'front',
   }
 }

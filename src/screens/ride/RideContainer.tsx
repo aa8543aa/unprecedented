@@ -24,7 +24,9 @@ export function RideContainer({ settings, onOpenSettings }: Props) {
       settings={settings}
       speedKmh={speed}
       speedStatus={{ text: GPS_STATUS_TEXT[gps.status], ok: useGps }}
-      background={<CameraBackground facing={settings.camera} />}
+      background={
+        settings.camera === 'off' ? undefined : <CameraBackground facing={settings.camera} />
+      }
       onOpenSettings={onOpenSettings}
       controls={
         useGps ? null : (
