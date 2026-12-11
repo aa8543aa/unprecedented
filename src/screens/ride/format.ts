@@ -8,6 +8,11 @@ export function formatFatality(pct: number): string {
   return pct < 0.1 ? '0.1% 미만' : `${pct.toFixed(1)}%`
 }
 
+/** 입원 비율 표시. 자료 범위(1~60mph) 밖이면 숫자를 만들지 않는다. */
+export function formatHospitalization(pct: number | null): string {
+  return pct === null ? '— (자료 범위 밖)' : `${pct.toFixed(1)}%`
+}
+
 /** 최소와 최대의 글자가 같으면 하나만 쓴다 */
 export function joinRange(min: string, max: string): string {
   return min === max ? min : `${min}~${max}`

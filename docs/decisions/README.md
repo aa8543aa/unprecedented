@@ -103,3 +103,4 @@
 | #88  | [자료는 속력과 변수에 따라 나뉜 것만 쓴다](2026-12-02-088-variable-conditions.md)                                           |
 | #90  | [근거 없는 사고 위험 배수와 헬멧 보정을 앱에서 제외](2026-12-02-090-remove-unsupported.md)                                  |
 | #103 | [자전거 속력별 입원 비율 모델](2026-12-10-103-hospitalization-model.md)                                                     |
+| #105 | [입원 비율 모델을 앱에 연결](2026-12-10-105-hospitalization-wire.md)                                                        |

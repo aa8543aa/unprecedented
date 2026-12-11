@@ -1,5 +1,5 @@
 import type { MyRange, PartyResult, Tone } from '../../engine'
-import { formatFatality, formatSeverity, joinRange } from './format'
+import { formatFatality, formatHospitalization, formatSeverity, joinRange } from './format'
 
 interface Props {
   subtitle: string
@@ -7,6 +7,8 @@ interface Props {
   result: PartyResult
   /** 최소~최대를 켰을 때만 넘긴다 */
   range: MyRange | null
+  /** 내 속력의 입원 비율 % (충돌 대상과 관계없음). 자료 범위 밖이면 null */
+  hospitalizationPct: number | null
 }
 
 interface View {
@@ -87,8 +89,9 @@ function rangeView({ min, max, excluded }: MyRange): View {
 }
 
 /** 내 부상도. 최소~최대를 켜면 대상별 결과의 범위를 보여 준다. */
-export function MyGauge({ subtitle, result, range }: Props) {
+export function MyGauge({ subtitle, result, range, hospitalizationPct }: Props) {
   const v = range ? rangeView(range) : resultView(result)
+  const hospitalization = formatHospitalization(hospitalizationPct)
   // 값이 아주 작거나 최소와 최대가 같아도 막대가 보이게 한다
   const height = Math.max(2, v.to - v.from)
   const bottom = Math.min(v.from, 100 - height)
@@ -96,7 +99,7 @@ export function MyGauge({ subtitle, result, range }: Props) {
   return (
     <section
       className={`gauge tone--${v.tone} ${range ? 'gauge--range' : ''}`}
-      aria-label={`나 ${v.summary}`}
+      aria-label={`나 ${v.summary}, 입원 비율 ${hospitalization}`}
     >
       <strong className="gauge__title">나</strong>
       <span className="gauge__sub">{subtitle}</span>
@@ -109,6 +112,9 @@ export function MyGauge({ subtitle, result, range }: Props) {
       </span>
       <span className="gauge__fatality" aria-hidden="true">
         사망률 {v.fatality}
+      </span>
+      <span className="gauge__hospital" aria-hidden="true">
+        입원 비율 {hospitalization}
       </span>
       {v.recovery && (
         <span className="gauge__recovery" aria-hidden="true">
