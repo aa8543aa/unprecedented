@@ -1,7 +1,7 @@
 /**
- * 자전거 속력별 입원 비율 (결정 103, #105).
+ * 자전거 속력별 입원 비율 (결정 103, #105, #111 보강).
  *
- * NEISS(미국 응급실) 자전거 기록 중 설명을 읽어 자전거의 속력이 적힌 것으로 가린 1,355건에서
+ * NEISS(미국 응급실) 자전거·MTB·전동자전거 기록 중 설명을 읽어 탑승자 속력이 적힌 것으로 가린 1,534건에서
  * 속력 구간마다 실제로 센 입원 비율이다. 회귀식이 아니다.
  * "응급실에 온 사람 중 입원한 비율"이며, 사고가 날 확률이나 사망률이 아니다.
  *
@@ -29,56 +29,56 @@ export const HOSPITALIZATION_BINS: readonly HospitalizationBin[] = [
   {
     fromMph: 1,
     toMph: 10,
-    records: 279,
+    records: 309,
     medianKmh: 16.1,
-    ratePct: 11.1,
-    ciLowPct: 7.9,
-    ciHighPct: 15.3,
+    ratePct: 12.0,
+    ciLowPct: 8.8,
+    ciHighPct: 16.1,
   },
   {
     fromMph: 11,
     toMph: 15,
-    records: 216,
+    records: 249,
     medianKmh: 24.1,
-    ratePct: 15.7,
-    ciLowPct: 11.5,
-    ciHighPct: 21.2,
+    ratePct: 14.5,
+    ciLowPct: 10.6,
+    ciHighPct: 19.4,
   },
   {
     fromMph: 16,
     toMph: 20,
-    records: 333,
+    records: 380,
     medianKmh: 32.2,
-    ratePct: 18.3,
-    ciLowPct: 14.5,
-    ciHighPct: 22.8,
+    ratePct: 17.9,
+    ciLowPct: 14.4,
+    ciHighPct: 22.1,
   },
   {
     fromMph: 21,
     toMph: 25,
-    records: 174,
+    records: 203,
     medianKmh: 40.2,
-    ratePct: 24.7,
-    ciLowPct: 18.9,
-    ciHighPct: 31.6,
+    ratePct: 22.7,
+    ciLowPct: 17.4,
+    ciHighPct: 28.9,
   },
   {
     fromMph: 26,
     toMph: 30,
-    records: 190,
+    records: 215,
     medianKmh: 48.3,
-    ratePct: 24.7,
-    ciLowPct: 19.1,
-    ciHighPct: 31.3,
+    ratePct: 24.2,
+    ciLowPct: 18.9,
+    ciHighPct: 30.3,
   },
   {
     fromMph: 31,
     toMph: 60,
-    records: 163,
+    records: 178,
     medianKmh: 64.4,
-    ratePct: 38.0,
-    ciLowPct: 30.9,
-    ciHighPct: 45.7,
+    ratePct: 36.0,
+    ciLowPct: 29.3,
+    ciHighPct: 43.2,
   },
 ]
 

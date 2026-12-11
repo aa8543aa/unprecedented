@@ -8,9 +8,9 @@ import {
 } from './hospitalization'
 import { evaluateRisk } from './model'
 
-describe('입원 비율 모델 (결정 103)', () => {
-  it('B로 가린 1,355건을 쓴다', () => {
-    expect(HOSPITALIZATION_RECORDS).toBe(1355)
+describe('입원 비율 모델 (결정 103, #111 보강)', () => {
+  it('B로 가린 1,534건을 쓴다', () => {
+    expect(HOSPITALIZATION_RECORDS).toBe(1534)
   })
 
   it('자료 범위는 1~60mph', () => {
@@ -31,21 +31,21 @@ describe('입원 비율 모델 (결정 103)', () => {
   })
 
   it('첫 대표 속력보다 느리면 첫 구간, 마지막보다 빠르면 마지막 구간의 비율', () => {
-    expect(hospitalizationPct(2)).toBe(11.1)
-    expect(hospitalizationPct(96)).toBe(38.0)
+    expect(hospitalizationPct(2)).toBe(12.0)
+    expect(hospitalizationPct(96)).toBe(36.0)
   })
 
-  it('대표 속력 사이는 선형보간하고, 결정 103의 2km/h 표와 같다', () => {
+  it('대표 속력 사이는 선형보간하고, 2km/h 표와 같다', () => {
     // docs/research/data/model-hospitalization-2kmh.csv
     const table: [number, number][] = [
-      [18, 12.2],
-      [20, 13.3],
-      [30, 17.6],
-      [34, 19.7],
-      [40, 24.5],
-      [50, 26.1],
-      [60, 34.4],
-      [64, 37.7],
+      [18, 12.6],
+      [20, 13.2],
+      [30, 17.0],
+      [34, 19.0],
+      [40, 22.6],
+      [50, 25.4],
+      [60, 32.8],
+      [64, 35.7],
     ]
     for (const [kmh, pct] of table) expect(hospitalizationPct(kmh)!.toFixed(1)).toBe(pct.toFixed(1))
   })
