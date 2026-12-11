@@ -77,6 +77,7 @@
 | [NEISS 추가 수집 반영, STATS19 사망률 조사 및 MVP 범위 정리](2026-12-11-111-data-update-and-mvp-scope.md) | #111 | 채택 |
 | [25km/h 기준선 표시 및 하단 실측 건수 동기화](2026-12-11-28-25kmh-baseline.md)                            | #28  | 채택 |
 | [카메라 끄기 옵션 추가 및 카카오맵 내비게이션·오버레이 검토](2026-12-11-120-camera-off-and-kakaomap.md)   | #120 | 채택 |
+| [안드로이드 APK 포장 (Capacitor 1단계)](2026-12-11-31-capacitor-android-apk.md)                           | #31  | 채택 |
 
 ## 이슈별
 
@@ -115,3 +116,4 @@
 | #111 | [NEISS 추가 수집 반영, STATS19 사망률 조사 및 MVP 범위 정리](2026-12-11-111-data-update-and-mvp-scope.md)                   |
 | #28  | [25km/h 기준선 표시 및 하단 실측 건수 동기화](2026-12-11-28-25kmh-baseline.md)                                              |
 | #120 | [카메라 끄기 옵션 추가 및 카카오맵 내비게이션·오버레이 검토](2026-12-11-120-camera-off-and-kakaomap.md)                     |
+| #31  | [안드로이드 APK 포장 (Capacitor 1단계)](2026-12-11-31-capacitor-android-apk.md)                                             |

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">자전거 충돌 위험</string>
+    <string name="title_activity_main">자전거 충돌 위험</string>
+    <string name="package_name">com.unprecedented.bikerisk</string>
+    <string name="custom_url_scheme">com.unprecedented.bikerisk</string>
+</resources>
