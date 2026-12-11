@@ -25,14 +25,15 @@
 /* 상단 중앙 속력 */
 .ride__speed {
   position: absolute;
-  top: max(24px, env(safe-area-inset-top));
+  top: max(16px, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
-  padding: 10px 28px 12px;
+  padding: 8px 24px 10px;
   border-radius: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  white-space: nowrap;
 }
 
 .ride__speed-value {
@@ -71,6 +72,21 @@
 
 .dot--ok {
   background: var(--ok);
+}
+
+.ride__baseline {
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #aeb8c4;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ride__baseline--over {
+  color: #dbeafe;
+  background: rgba(91, 164, 245, 0.22);
 }
 
 /* 좁은 칸에서도 단어 중간에서 줄을 바꾸지 않는다 */
@@ -362,8 +378,37 @@
   font-weight: 500;
 }
 
-.speed-input input {
+.speed-input__track {
+  position: relative;
   flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.speed-input__tick {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(201, 210, 219, 0.45);
+  pointer-events: none;
+}
+
+.speed-input__tick small {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  line-height: 1;
+  color: #aeb8c4;
+}
+
+.speed-input input {
+  position: relative;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   accent-color: var(--accent);

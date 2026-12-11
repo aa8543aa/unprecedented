@@ -30,14 +30,23 @@ export function RideContainer({ settings, onOpenSettings }: Props) {
         useGps ? null : (
           <label className="speed-input panel">
             <span>속력 직접 입력</span>
-            <input
-              type="range"
-              min={0}
-              max={60}
-              step={1}
-              value={manualKmh}
-              onChange={(e) => setManualKmh(Number(e.target.value))}
-            />
+            <div className="speed-input__track">
+              <span
+                className="speed-input__tick"
+                style={{ left: `${(25 / 60) * 100}%` }}
+                aria-hidden="true"
+              >
+                <small>25</small>
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={60}
+                step={1}
+                value={manualKmh}
+                onChange={(e) => setManualKmh(Number(e.target.value))}
+              />
+            </div>
           </label>
         )
       }
