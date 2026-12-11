@@ -7,6 +7,11 @@ import {
   type TargetKind,
 } from '../../engine'
 import { useRisk } from '../../engine/useRisk'
+import {
+  isOverlaySupported,
+  startFloatingOverlay,
+  stopFloatingOverlay,
+} from '../../sensors/overlay'
 import type { Settings } from '../../settings/settings'
 import { collisionNote, rangeNote } from './format'
 import { MyGauge } from './MyGauge'
@@ -38,6 +43,8 @@ export function RideScreen({
 }: Props) {
   const [target, setTarget] = useState<TargetKind>('car')
   const [showRange, setShowRange] = useState(false)
+  const [overlayOn, setOverlayOn] = useState(false)
+  const [overlayHint, setOverlayHint] = useState(false)
   const risk = useRisk({
     speedKmh,
     riderKg: settings.riderKg,
@@ -47,6 +54,28 @@ export function RideScreen({
   })
   const nextTarget = () =>
     setTarget(TARGET_ORDER[(TARGET_ORDER.indexOf(target) + 1) % TARGET_ORDER.length])
+
+  const toggleOverlay = async () => {
+    if (overlayOn) {
+      await stopFloatingOverlay()
+      setOverlayOn(false)
+      setOverlayHint(false)
+      return
+    }
+    const res = await startFloatingOverlay({
+      speedKmh,
+      riderKg: settings.riderKg,
+      riderAge: settings.riderAge,
+      bike: settings.bike,
+      target,
+    })
+    if (res === 'started') {
+      setOverlayOn(true)
+      setOverlayHint(false)
+    } else if (res === 'permission') {
+      setOverlayHint(true)
+    }
+  }
 
   return (
     <main className={`ride ${settings.wet ? 'ride--wet' : ''}`}>
@@ -86,6 +115,19 @@ export function RideScreen({
 
       <div className="ride__bottom">
         {controls}
+        {isOverlaySupported() && (
+          <button
+            type="button"
+            className={`ride__overlay panel ${overlayOn ? 'ride__overlay--on' : ''}`}
+            onClick={toggleOverlay}
+          >
+            {overlayOn
+              ? '다른 앱 위 오버레이 끄기'
+              : overlayHint
+                ? '권한 허용 후 다시 누르세요 (다른 앱 위 띄우기)'
+                : '카카오맵 등 다른 앱 위에 띄우기'}
+          </button>
+        )}
         <div className="ride__footer">
           <div className="ride__note panel">
             {settings.wet && (
