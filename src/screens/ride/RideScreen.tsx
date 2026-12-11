@@ -61,6 +61,7 @@ export function RideScreen({
         subtitle={`${BIKES[settings.bike].name} · ${settings.riderKg}kg · ${settings.riderAge}세`}
         result={risk.me}
         range={showRange ? risk.myRange : null}
+        hospitalizationPct={risk.hospitalizationPct}
       />
 
       <TargetPanel
@@ -84,7 +85,8 @@ export function RideScreen({
                 : collisionNote(speedKmh, risk.targetSpeedKmh)}
             </span>
             <small>
-              회귀식 보간 추정(참고용) · 의료 판단 아님 · 사망률은 충돌했을 때 기준 · 부상도와 다름
+              부상도·사망률: 회귀식 보간 추정(충돌했을 때) · 입원 비율: 미국 응급실 자전거 기록
+              1,355건 실측(내 속력 기준) · 참고용, 의료 판단 아님
             </small>
           </div>
           <button

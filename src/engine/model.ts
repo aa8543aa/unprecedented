@@ -12,6 +12,7 @@ import {
   isValidAge,
   type RoadUser,
 } from './data'
+import { hospitalizationPct } from './hospitalization'
 import { interpolate, riskTable } from './interpolate'
 import type { MyRange, PartyResult, RangePoint, RiskInput, RiskResult, TargetKind } from './types'
 
@@ -162,5 +163,6 @@ export function evaluateRisk(input: RiskInput): RiskResult {
     other: describe(injuryRisk(target.user, otherKmh), deltaV(closing, target.kg, myKg)),
     targetSpeedKmh: target.speedKmh,
     closingSpeedKmh: closing,
+    hospitalizationPct: hospitalizationPct(input.speedKmh),
   }
 }
