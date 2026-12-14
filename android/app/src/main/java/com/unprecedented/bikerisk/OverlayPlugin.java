@@ -1,9 +1,12 @@
 package com.unprecedented.bikerisk;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
+import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -12,10 +15,26 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 @CapacitorPlugin(name = "Overlay")
 public class OverlayPlugin extends Plugin {
+    private boolean hasLocationPermission() {
+        return (
+            ContextCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_FINE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED
+        );
+    }
+
     @PluginMethod
     public void canDrawOverlays(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("granted", Settings.canDrawOverlays(getContext()));
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void isOverlayRunning(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("running", OverlayService.isRunning());
         call.resolve(ret);
     }
 
@@ -36,6 +55,10 @@ public class OverlayPlugin extends Plugin {
             call.reject("overlay_permission_denied");
             return;
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !hasLocationPermission()) {
+            call.reject("location_permission_denied");
+            return;
+        }
         Intent intent = new Intent(getContext(), OverlayService.class);
         intent.setAction(OverlayService.ACTION_START);
         intent.putExtra("speedKmh", call.getDouble("speedKmh", 0.0));
@@ -54,8 +77,7 @@ public class OverlayPlugin extends Plugin {
     @PluginMethod
     public void stopOverlay(PluginCall call) {
         Intent intent = new Intent(getContext(), OverlayService.class);
-        intent.setAction(OverlayService.ACTION_STOP);
-        getContext().startService(intent);
+        getContext().stopService(intent);
         call.resolve();
     }
 }

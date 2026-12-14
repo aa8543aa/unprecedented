@@ -37,6 +37,12 @@ public class OverlayService extends Service implements LocationListener {
     private static final String CHANNEL_ID = "bike_risk_overlay";
     private static final int NOTIFICATION_ID = 1001;
 
+    private static volatile boolean running = false;
+
+    public static boolean isRunning() {
+        return running;
+    }
+
     private WindowManager windowManager;
     private WindowManager.LayoutParams layoutParams;
     private View overlayView;
@@ -45,6 +51,7 @@ public class OverlayService extends Service implements LocationListener {
     private TextView severityView;
     private TextView detailView;
     private LocationManager locationManager;
+    private boolean listeningLocation = false;
 
     private double speedKmh = 0.0;
     private double riderKg = 70.0;
@@ -52,21 +59,40 @@ public class OverlayService extends Service implements LocationListener {
     private String bike = "road";
     private String target = "car";
 
+    private boolean hasLocationPermission() {
+        return (
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED
+        );
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
         createNotificationChannel();
         Notification notification = buildNotification();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+            if (!hasLocationPermission()) {
+                stopSelf();
+                return;
+            }
+            try {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+            } catch (SecurityException e) {
+                stopSelf();
+                return;
+            }
         } else {
             startForeground(NOTIFICATION_ID, notification);
         }
+        running = true;
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent != null && ACTION_STOP.equals(intent.getAction())) {
+        if (!running || (intent != null && ACTION_STOP.equals(intent.getAction()))) {
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -161,6 +187,7 @@ public class OverlayService extends Service implements LocationListener {
         card.setOnTouchListener(new View.OnTouchListener() {
             private int startX, startY;
             private float touchX, touchY;
+            private boolean moved;
 
             @Override
             public boolean onTouch(View v, MotionEvent event) {
@@ -170,12 +197,26 @@ public class OverlayService extends Service implements LocationListener {
                         startY = layoutParams.y;
                         touchX = event.getRawX();
                         touchY = event.getRawY();
+                        moved = false;
                         return true;
                     case MotionEvent.ACTION_MOVE:
-                        layoutParams.x = startX + (int) (event.getRawX() - touchX);
-                        layoutParams.y = startY + (int) (event.getRawY() - touchY);
+                        float dx = event.getRawX() - touchX;
+                        float dy = event.getRawY() - touchY;
+                        if (Math.abs(dx) > dp(6) || Math.abs(dy) > dp(6)) {
+                            moved = true;
+                        }
+                        int maxX = Math.max(0, getResources().getDisplayMetrics().widthPixels - v.getWidth());
+                        int maxY = Math.max(0, getResources().getDisplayMetrics().heightPixels - v.getHeight());
+                        layoutParams.x = Math.max(0, Math.min(maxX, startX + (int) dx));
+                        layoutParams.y = Math.max(0, Math.min(maxY, startY + (int) dy));
                         if (windowManager != null && overlayView != null) {
                             windowManager.updateViewLayout(overlayView, layoutParams);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (!moved) {
+                            target = RiskCalculator.nextTarget(target);
+                            render();
                         }
                         return true;
                 }
@@ -216,20 +257,23 @@ public class OverlayService extends Service implements LocationListener {
             ? String.format(Locale.KOREA, "%.1f%%", res.hospitalizationPct)
             : "—";
         String fatText = res.inRange
-            ? String.format(Locale.KOREA, "%.1f%%", res.fatalityPct)
+            ? RiskCalculator.formatFatality(res.fatalityPct)
             : "—";
-        detailView.setText(String.format(Locale.KOREA, "%s · 사망 %s · 입원 %s", res.targetLabel, fatText, hospText));
+        detailView.setText(String.format(Locale.KOREA, "%s ↻ · 사망 %s · 입원 %s", res.targetLabel, fatText, hospText));
     }
 
     private void startLocationUpdates() {
-        if (locationManager != null) return;
+        if (listeningLocation) return;
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
         try {
-            locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+            if (locationManager == null) {
+                locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+            }
             if (locationManager != null && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this);
+                listeningLocation = true;
             }
         } catch (SecurityException ignored) {
         }
@@ -272,6 +316,8 @@ public class OverlayService extends Service implements LocationListener {
 
     @Override
     public void onDestroy() {
+        running = false;
+        listeningLocation = false;
         super.onDestroy();
         if (locationManager != null) {
             locationManager.removeUpdates(this);

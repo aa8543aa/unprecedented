@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   BIKES,
   HOSPITALIZATION_RECORDS,
@@ -8,6 +8,7 @@ import {
 } from '../../engine'
 import { useRisk } from '../../engine/useRisk'
 import {
+  isFloatingOverlayRunning,
   isOverlaySupported,
   startFloatingOverlay,
   stopFloatingOverlay,
@@ -44,7 +45,11 @@ export function RideScreen({
   const [target, setTarget] = useState<TargetKind>('car')
   const [showRange, setShowRange] = useState(false)
   const [overlayOn, setOverlayOn] = useState(false)
-  const [overlayHint, setOverlayHint] = useState(false)
+  const [overlayHint, setOverlayHint] = useState<'none' | 'overlay' | 'location'>('none')
+  const latestSpeedRef = useRef(speedKmh)
+  useEffect(() => {
+    latestSpeedRef.current = speedKmh
+  }, [speedKmh])
   const risk = useRisk({
     speedKmh,
     riderKg: settings.riderKg,
@@ -55,11 +60,39 @@ export function RideScreen({
   const nextTarget = () =>
     setTarget(TARGET_ORDER[(TARGET_ORDER.indexOf(target) + 1) % TARGET_ORDER.length])
 
+  useEffect(() => {
+    if (!isOverlaySupported()) return
+    const sync = () => {
+      void isFloatingOverlayRunning().then((running) => {
+        setOverlayOn(running)
+      })
+    }
+    sync()
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') sync()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!overlayOn || !isOverlaySupported()) return
+    void startFloatingOverlay({
+      speedKmh: latestSpeedRef.current,
+      riderKg: settings.riderKg,
+      riderAge: settings.riderAge,
+      bike: settings.bike,
+      target,
+    })
+  }, [overlayOn, target, settings.riderKg, settings.riderAge, settings.bike])
+
   const toggleOverlay = async () => {
     if (overlayOn) {
       await stopFloatingOverlay()
       setOverlayOn(false)
-      setOverlayHint(false)
+      setOverlayHint('none')
       return
     }
     const res = await startFloatingOverlay({
@@ -71,9 +104,11 @@ export function RideScreen({
     })
     if (res === 'started') {
       setOverlayOn(true)
-      setOverlayHint(false)
+      setOverlayHint('none')
     } else if (res === 'permission') {
-      setOverlayHint(true)
+      setOverlayHint('overlay')
+    } else if (res === 'location-permission') {
+      setOverlayHint('location')
     }
   }
 
@@ -123,9 +158,11 @@ export function RideScreen({
           >
             {overlayOn
               ? '다른 앱 위 오버레이 끄기'
-              : overlayHint
-                ? '권한 허용 후 다시 누르세요 (다른 앱 위 띄우기)'
-                : '카카오맵 등 다른 앱 위에 띄우기'}
+              : overlayHint === 'overlay'
+                ? '다른 앱 위 표시 권한 허용 후 다시 누르세요'
+                : overlayHint === 'location'
+                  ? '위치 권한 허용 후 다시 누르세요'
+                  : '카카오맵 등 다른 앱 위에 띄우기'}
           </button>
         )}
         <div className="ride__footer">

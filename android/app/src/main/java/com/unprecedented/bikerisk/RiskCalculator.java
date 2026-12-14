@@ -1,5 +1,6 @@
 package com.unprecedented.bikerisk;
 
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -12,6 +13,10 @@ final class RiskCalculator {
     private static final double KNOT_MAX_KMH = 100.0;
     private static final double LOW_SPEED_KMH = 10.0;
     private static final double REFERENCE_CAR_KG = 1500.0;
+    private static final int MIN_AGE = 15;
+    private static final int MAX_AGE = 100;
+
+    static final String[] TARGET_ORDER = { "pedestrian", "bicycle", "motorcycle", "car", "truck" };
 
     private static final Map<String, Double> BIKE_KG = Map.of(
         "road", 9.0,
@@ -86,17 +91,34 @@ final class RiskCalculator {
         return HOSP_RATE_PCT[HOSP_RATE_PCT.length - 1];
     }
 
+    static String nextTarget(String current) {
+        for (int i = 0; i < TARGET_ORDER.length; i++) {
+            if (TARGET_ORDER[i].equals(current)) {
+                return TARGET_ORDER[(i + 1) % TARGET_ORDER.length];
+            }
+        }
+        return "car";
+    }
+
+    static String formatFatality(double fatalityPct) {
+        return fatalityPct < 0.1 ? "0.1% 미만" : String.format(Locale.KOREA, "%.1f%%", fatalityPct);
+    }
+
     static Result evaluate(double speedKmh, double riderKg, int riderAge, String bike, String target) {
         double bikeKg = BIKE_KG.getOrDefault(bike, 9.0);
         double[] tPreset = TARGET_PRESET.getOrDefault(target, TARGET_PRESET.get("car"));
         String tName = TARGET_NAME.getOrDefault(target, "승용차");
+
+        Double hosp = hospitalizationPct(speedKmh);
+        if (riderAge < MIN_AGE || riderAge > MAX_AGE) {
+            return new Result(false, 0, 0, hosp, tName, 0xFFE64A4A);
+        }
 
         double myKg = riderKg + bikeKg;
         double targetKg = tPreset[0];
         double closing = Math.max(0.0, speedKmh) + tPreset[1];
         double dvRatio = (closing * targetKg / (myKg + targetKg)) / (1.0 * REFERENCE_CAR_KG / (myKg + REFERENCE_CAR_KG));
 
-        Double hosp = hospitalizationPct(speedKmh);
         if (dvRatio > KNOT_MAX_KMH + 1e-9) {
             return new Result(false, 0, 0, hosp, tName, 0xFFE64A4A);
         }
@@ -107,9 +129,11 @@ final class RiskCalculator {
         double serious = Math.min(moderate, ramp * interpolateCyclistCurve(-7.467, 0.079, 0.047, v, riderAge));
         double fatal = Math.min(serious, ramp * interpolateCyclistCurve(-10.674, 0.1, 0.053, v, riderAge));
 
-        double severityPct = Math.round(((100.0 * (moderate + serious + fatal)) / 3.0) * 10.0) / 10.0;
+        // model.ts와 동일하게 단계와 색은 1차 반올림 전 원값으로 정한다 (이중 반올림 방지)
+        double rawSeverityPct = (100.0 * (moderate + serious + fatal)) / 3.0;
+        long levelPct = Math.round(rawSeverityPct);
+        double severityPct = Math.round(rawSeverityPct * 10.0) / 10.0;
         double fatalityPct = Math.round((fatal * 100.0) * 10.0) / 10.0;
-        long levelPct = Math.round(severityPct);
 
         int color;
         if (levelPct <= 14) color = 0xFF4EA8DE;

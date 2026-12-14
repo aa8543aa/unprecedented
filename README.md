@@ -34,7 +34,7 @@
   1. **부상도·사망률 ([model.ts](src/engine/model.ts), [interpolate.ts](src/engine/interpolate.ts)):** [Lubbe, Wu & Jeppsson 2022](https://doi.org/10.55329/vfma7555)의 승용차 정면충돌 로지스틱 회귀계수를 2km/h 간격으로 이산화한 뒤 선형보간합니다. 충돌 대상(보행자·자전거·오토바이·승용차·트럭)별 차이는 질량 가중 속도 변화($\Delta v$)로 승용차 환산 속력을 구해 반영합니다.
   2. **입원 비율 ([hospitalization.ts](src/engine/hospitalization.ts)):** Hugging Face 공개 데이터셋(`Layered-Labs/neiss-injury-data`, 미국 CPSC NEISS 2005~2024년 응급실 기록)에서 일반 자전거(`5040`)·MTB(`5033`)·전동자전거(`3215`+`5035`)·보조 제품 코드(`Product_2=5040`) 기록 중 설명문을 읽어 탑승자 속력(1~60mph)이 확인된 **1,534건**을 추렸습니다([classify.py](docs/research/scripts/neiss-b/classify.py)). 이를 6개 속력 구간(`1~10`, `11~15`, `16~20`, `21~25`, `26~30`, `31~60 mph`)으로 묶어 각 구간의 중앙값 사이를 선형보간합니다.
 - **센서와 UI (`src/sensors/`, `src/screens/`):** Geolocation API로 실시간 속력을 받고([useGpsSpeed.ts](src/sensors/useGpsSpeed.ts)), MediaDevices API로 후면 카메라 백미러 배경을 띄웁니다([useRearCamera.ts](src/sensors/useRearCamera.ts)). GPS를 쓸 수 없을 때는 `0~60km/h` 슬라이더로 대체 입력할 수 있으며, 상단 카드와 슬라이더에 `25km/h` 전기자전거·PM 제도 기준선을 중립 표식으로 함께 보여 줍니다.
-- **품질 검증:** Vitest 단위 테스트(9개 파일, 96개 테스트), ESLint, Prettier, TypeScript 타입체크, GitHub Actions CI, 모바일 `360×640` 브라우저 실측 검증을 거쳤습니다.
+- **품질 검증:** Vitest 단위 테스트(10개 파일, 105개 테스트), ESLint, Prettier, TypeScript 타입체크, GitHub Actions CI, 모바일 `360×640` 브라우저 실측 검증을 거쳤습니다.
 
 ## 한계 및 데이터 신뢰도
 

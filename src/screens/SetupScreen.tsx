@@ -4,6 +4,7 @@ import {
   MAX_KG,
   MIN_KG,
   parseAge,
+  parseWeight,
   sanitize,
   type CameraFacing,
   type Settings,
@@ -24,19 +25,27 @@ const CAMERAS: { value: CameraFacing; label: string }[] = [
 export function SetupScreen({ initial, onStart }: Props) {
   const [s, setS] = useState(initial)
   const [kgText, setKgText] = useState(String(initial.riderKg))
+  const [kgError, setKgError] = useState(false)
+  const kgRef = useRef<HTMLInputElement>(null)
 
   const [ageText, setAgeText] = useState(String(initial.riderAge))
   const [ageError, setAgeError] = useState(false)
   const ageRef = useRef<HTMLInputElement>(null)
 
   const start = () => {
+    const riderKg = parseWeight(kgText)
+    if (riderKg === null) {
+      setKgError(true)
+      kgRef.current?.focus()
+      return
+    }
     const riderAge = parseAge(ageText)
     if (riderAge === null) {
       setAgeError(true)
       ageRef.current?.focus()
       return
     }
-    onStart(sanitize({ ...s, riderKg: Number(kgText), riderAge }))
+    onStart(sanitize({ ...s, riderKg, riderAge }))
   }
 
   return (
@@ -48,18 +57,29 @@ export function SetupScreen({ initial, onStart }: Props) {
 
       <div className="setup__field">
         <label htmlFor="weight">내 몸무게</label>
-        <div className="setup__input">
+        <div className={`setup__input ${kgError ? 'setup__input--error' : ''}`}>
           <input
+            ref={kgRef}
             id="weight"
             type="number"
             inputMode="numeric"
             min={MIN_KG}
             max={MAX_KG}
             value={kgText}
-            onChange={(e) => setKgText(e.target.value)}
+            aria-invalid={kgError}
+            aria-describedby={kgError ? 'weight-help' : undefined}
+            onChange={(e) => {
+              setKgText(e.target.value)
+              setKgError(false)
+            }}
           />
           <span>kg</span>
         </div>
+        {kgError && (
+          <small id="weight-help" className="setup__error" role="alert">
+            {MIN_KG}~{MAX_KG}kg 사이로 입력해 주세요.
+          </small>
+        )}
       </div>
 
       <div className="setup__field">

@@ -62,6 +62,7 @@ export function useGpsSpeed(): GpsSpeed {
 
     const timer = window.setInterval(() => {
       if (lastFixAt && Date.now() - lastFixAt > STALE_MS) {
+        prevFix.current = null
         setState((s) => (s.status === 'ok' ? { ...s, status: 'waiting' } : s))
       }
     }, 2000)

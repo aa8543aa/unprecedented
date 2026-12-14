@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_SETTINGS, MAX_KG, MIN_KG, parseAge, sanitize, type Settings } from './settings'
+import {
+  DEFAULT_SETTINGS,
+  MAX_KG,
+  MIN_KG,
+  parseAge,
+  parseWeight,
+  sanitize,
+  type Settings,
+} from './settings'
 
 describe('sanitize', () => {
   it('몸무게를 허용 범위로 자른다', () => {
@@ -38,6 +46,20 @@ describe('parseAge', () => {
     '계산할 수 없는 입력(%s)은 다른 나이로 바꾸지 않는다',
     (text) => {
       expect(parseAge(text)).toBeNull()
+    },
+  )
+})
+
+describe('parseWeight', () => {
+  it('20~200kg 범위의 숫자를 반올림해 읽는다', () => {
+    expect(parseWeight('20')).toBe(20)
+    expect(parseWeight(' 70.4 ')).toBe(70)
+    expect(parseWeight('200')).toBe(200)
+  })
+  it.each(['', '   ', '0', '19', '201', '-50', '칠십'])(
+    '비어 있거나 범위를 벗어난 입력(%s)은 null을 돌려준다',
+    (text) => {
+      expect(parseWeight(text)).toBeNull()
     },
   )
 })

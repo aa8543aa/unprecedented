@@ -1,9 +1,8 @@
-import { CAMERA_STATUS_TEXT } from '../../sensors/camera'
+import { CAMERA_STATUS_TEXT, type ActiveCameraFacing } from '../../sensors/camera'
 import { useRearCamera } from '../../sensors/useRearCamera'
-import type { CameraFacing } from '../../settings/settings'
 
 /** 화면 전체를 백미러 영상으로 채운다. 실제 거울처럼 좌우를 뒤집어 보여 준다. */
-export function CameraBackground({ facing }: { facing: CameraFacing }) {
+export function CameraBackground({ facing }: { facing: ActiveCameraFacing }) {
   const { videoRef, status } = useRearCamera(facing)
 
   return (

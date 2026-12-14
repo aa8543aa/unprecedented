@@ -1,7 +1,9 @@
 import type { CameraFacing } from '../settings/settings'
 
+export type ActiveCameraFacing = Exclude<CameraFacing, 'off'>
+
 /** 설정의 카메라 선택 → getUserMedia 조건 */
-export function cameraConstraints(facing: CameraFacing): MediaStreamConstraints {
+export function cameraConstraints(facing: ActiveCameraFacing): MediaStreamConstraints {
   return {
     audio: false,
     video: {
