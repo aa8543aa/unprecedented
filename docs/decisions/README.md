@@ -86,45 +86,46 @@
 | ----------------------------------------------------------------------------------------------------------------- | ---- | ---- |
 | [코드리뷰 버그 수정 및 주행 편의 기능(화면 꺼짐 방지·오버레이 안정화)](2026-12-14-126-code-review-and-ride-ux.md) | #126 | 채택 |
 | [주행 기록 저장 (로컬 요약 저장)](2026-12-14-029-ride-history.md)                                                 | #29  | 채택 |
+| [디자인(#77) 및 발표 슬라이드 템플릿 구성 방식](2026-12-14-077-design-and-slides-templates.md)                    | #77  | 채택 |
 
 ## 이슈별
 
-| 이슈 | 문서                                                                                                                        |
-| ---- | --------------------------------------------------------------------------------------------------------------------------- |
-| -    | [기술 스택 및 저장소 구성](2026-11-23-bootstrap-stack-and-repo.md)                                                          |
-| #1   | [ESLint + Prettier](2026-11-23-001-eslint-prettier.md)                                                                      |
-| #2   | [이슈 → 브랜치 → PR](2026-11-23-002-workflow-issue-pr.md)                                                                   |
-| #3   | [GitHub Actions](2026-11-23-003-ci-github-actions.md)                                                                       |
-| #8   | [의사결정 기록 체계](2026-11-23-008-decision-log.md)                                                                        |
-| #10  | [GitHub Project 보드](2026-11-23-010-project-board.md)                                                                      |
-| #12  | [회의록 + 결정 기록 필수화](2026-11-23-012-meeting-notes.md)                                                                |
-| #14  | [PR은 항상 main 기준](2026-11-23-014-no-stacked-prs.md)                                                                     |
-| #4   | [아이디어 확정](2026-11-23-004-idea-bike-collision-risk.md), [앱 형태와 연산 위치](2026-11-23-004-web-app-local-compute.md) |
-| #17  | [화면 디자인](2026-11-23-017-design-main-screen.md), [MVP 범위](2026-11-23-017-mvp-scope.md)                                |
-| #37  | [MVP 정의, 구조, 기술 스택](2026-11-23-037-project-structure-and-stack.md)                                                  |
-| #44  | [부상도 계산: 공개된 회귀계수 사용](2026-11-29-044-risk-curves.md)                                                          |
-| #45  | [사망률과 사고 위험 배수 표시](2026-11-29-045-fatality-and-crash-risk.md)                                                   |
-| #47  | [정지 상태 안내와 승용차 데모 조건](2026-11-29-047-stopped-state-and-car-demo.md)                                           |
-| #48  | [25km/h 기준의 설명 방식](2026-11-29-048-25kmh-explanation.md)                                                              |
-| #55  | [피라미드 건설 계산기의 선례 판단](2026-11-30-055-pyramid-precedents.md)                                                    |
-| #30  | [정적 배포](2026-11-30-030-pages-deploy.md)                                                                                 |
-| #58  | [통계 자료와 선형보간](2026-11-30-058-risk-data.md)                                                                         |
-| #62  | [보간과 MVP](2026-11-30-062-interpolation-and-mvp.md), [범위·속력·각도](2026-11-30-062-range-speed-angle.md)                |
-| #77  | [앱 화면 SVG](2026-11-30-077-svg-for-figma.md)                                                                              |
-| #71  | [MVP 답변](2026-11-30-071-mvp-answers.md)                                                                                   |
-| #65  | [내 부상도 우선](2026-11-30-065-my-injury-first.md)                                                                         |
-| #75  | [피그마에서 디자인](2026-11-30-075-figma-design.md)                                                                         |
-| #70  | [통계와 위험도 변환](2026-11-30-070-model-statistics.md)                                                                    |
-| #80  | [넘어질 때의 부상](2026-11-30-080-fall-injury.md), [부상도](2026-12-01-080-fall-severity.md)                                |
-| #82  | [부상도를 소수 첫째 자리까지 표시](2026-12-01-082-severity-decimal.md)                                                      |
-| #88  | [자료는 속력과 변수에 따라 나뉜 것만 쓴다](2026-12-02-088-variable-conditions.md)                                           |
-| #90  | [근거 없는 사고 위험 배수와 헬멧 보정을 앱에서 제외](2026-12-02-090-remove-unsupported.md)                                  |
-| #103 | [자전거 속력별 입원 비율 모델](2026-12-10-103-hospitalization-model.md)                                                     |
-| #105 | [입원 비율 모델을 앱에 연결](2026-12-10-105-hospitalization-wire.md)                                                        |
-| #111 | [NEISS 추가 수집 반영, STATS19 사망률 조사 및 MVP 범위 정리](2026-12-11-111-data-update-and-mvp-scope.md)                   |
-| #28  | [25km/h 기준선 표시 및 하단 실측 건수 동기화](2026-12-11-28-25kmh-baseline.md)                                              |
-| #120 | [카메라 끄기 옵션 추가 및 카카오맵 내비게이션·오버레이 검토](2026-12-11-120-camera-off-and-kakaomap.md)                     |
-| #31  | [안드로이드 APK 포장 (Capacitor 1단계)](2026-12-11-31-capacitor-android-apk.md)                                             |
-| #123 | [다른 앱 위 플로팅 위험도 오버레이 (Android 2단계)](2026-12-11-123-android-floating-overlay.md)                             |
-| #126 | [코드리뷰 버그 수정 및 주행 편의 기능(화면 꺼짐 방지·오버레이 안정화)](2026-12-14-126-code-review-and-ride-ux.md)           |
-| #29  | [주행 기록 저장 (로컬 요약 저장)](2026-12-14-029-ride-history.md)                                                           |
+| 이슈 | 문서                                                                                                                          |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------- |
+| -    | [기술 스택 및 저장소 구성](2026-11-23-bootstrap-stack-and-repo.md)                                                            |
+| #1   | [ESLint + Prettier](2026-11-23-001-eslint-prettier.md)                                                                        |
+| #2   | [이슈 → 브랜치 → PR](2026-11-23-002-workflow-issue-pr.md)                                                                     |
+| #3   | [GitHub Actions](2026-11-23-003-ci-github-actions.md)                                                                         |
+| #8   | [의사결정 기록 체계](2026-11-23-008-decision-log.md)                                                                          |
+| #10  | [GitHub Project 보드](2026-11-23-010-project-board.md)                                                                        |
+| #12  | [회의록 + 결정 기록 필수화](2026-11-23-012-meeting-notes.md)                                                                  |
+| #14  | [PR은 항상 main 기준](2026-11-23-014-no-stacked-prs.md)                                                                       |
+| #4   | [아이디어 확정](2026-11-23-004-idea-bike-collision-risk.md), [앱 형태와 연산 위치](2026-11-23-004-web-app-local-compute.md)   |
+| #17  | [화면 디자인](2026-11-23-017-design-main-screen.md), [MVP 범위](2026-11-23-017-mvp-scope.md)                                  |
+| #37  | [MVP 정의, 구조, 기술 스택](2026-11-23-037-project-structure-and-stack.md)                                                    |
+| #44  | [부상도 계산: 공개된 회귀계수 사용](2026-11-29-044-risk-curves.md)                                                            |
+| #45  | [사망률과 사고 위험 배수 표시](2026-11-29-045-fatality-and-crash-risk.md)                                                     |
+| #47  | [정지 상태 안내와 승용차 데모 조건](2026-11-29-047-stopped-state-and-car-demo.md)                                             |
+| #48  | [25km/h 기준의 설명 방식](2026-11-29-048-25kmh-explanation.md)                                                                |
+| #55  | [피라미드 건설 계산기의 선례 판단](2026-11-30-055-pyramid-precedents.md)                                                      |
+| #30  | [정적 배포](2026-11-30-030-pages-deploy.md)                                                                                   |
+| #58  | [통계 자료와 선형보간](2026-11-30-058-risk-data.md)                                                                           |
+| #62  | [보간과 MVP](2026-11-30-062-interpolation-and-mvp.md), [범위·속력·각도](2026-11-30-062-range-speed-angle.md)                  |
+| #77  | [앱 화면 SVG](2026-11-30-077-svg-for-figma.md), [디자인·발표 템플릿 구성 방식](2026-12-14-077-design-and-slides-templates.md) |
+| #71  | [MVP 답변](2026-11-30-071-mvp-answers.md)                                                                                     |
+| #65  | [내 부상도 우선](2026-11-30-065-my-injury-first.md)                                                                           |
+| #75  | [피그마에서 디자인](2026-11-30-075-figma-design.md)                                                                           |
+| #70  | [통계와 위험도 변환](2026-11-30-070-model-statistics.md)                                                                      |
+| #80  | [넘어질 때의 부상](2026-11-30-080-fall-injury.md), [부상도](2026-12-01-080-fall-severity.md)                                  |
+| #82  | [부상도를 소수 첫째 자리까지 표시](2026-12-01-082-severity-decimal.md)                                                        |
+| #88  | [자료는 속력과 변수에 따라 나뉜 것만 쓴다](2026-12-02-088-variable-conditions.md)                                             |
+| #90  | [근거 없는 사고 위험 배수와 헬멧 보정을 앱에서 제외](2026-12-02-090-remove-unsupported.md)                                    |
+| #103 | [자전거 속력별 입원 비율 모델](2026-12-10-103-hospitalization-model.md)                                                       |
+| #105 | [입원 비율 모델을 앱에 연결](2026-12-10-105-hospitalization-wire.md)                                                          |
+| #111 | [NEISS 추가 수집 반영, STATS19 사망률 조사 및 MVP 범위 정리](2026-12-11-111-data-update-and-mvp-scope.md)                     |
+| #28  | [25km/h 기준선 표시 및 하단 실측 건수 동기화](2026-12-11-28-25kmh-baseline.md)                                                |
+| #120 | [카메라 끄기 옵션 추가 및 카카오맵 내비게이션·오버레이 검토](2026-12-11-120-camera-off-and-kakaomap.md)                       |
+| #31  | [안드로이드 APK 포장 (Capacitor 1단계)](2026-12-11-31-capacitor-android-apk.md)                                               |
+| #123 | [다른 앱 위 플로팅 위험도 오버레이 (Android 2단계)](2026-12-11-123-android-floating-overlay.md)                               |
+| #126 | [코드리뷰 버그 수정 및 주행 편의 기능(화면 꺼짐 방지·오버레이 안정화)](2026-12-14-126-code-review-and-ride-ux.md)             |
+| #29  | [주행 기록 저장 (로컬 요약 저장)](2026-12-14-029-ride-history.md)                                                             |
