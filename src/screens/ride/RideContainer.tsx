@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { GPS_STATUS_TEXT, useGpsSpeed } from '../../sensors/useGpsSpeed'
+import { useWakeLock } from '../../sensors/useWakeLock'
 import type { Settings } from '../../settings/settings'
 import { CameraBackground } from './CameraBackground'
 import { RideScreen } from './RideScreen'
@@ -14,6 +15,7 @@ interface Props {
  * GPS를 못 쓰면 슬라이더로 속력을 받고, 카메라를 못 쓰면 어두운 배경을 쓴다.
  */
 export function RideContainer({ settings, onOpenSettings }: Props) {
+  useWakeLock()
   const gps = useGpsSpeed()
   const [manualKmh, setManualKmh] = useState(20)
   const useGps = gps.status === 'ok' && gps.speedKmh !== null

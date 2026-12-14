@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CameraFacing } from '../settings/settings'
-import { cameraConstraints, cameraErrorStatus, type CameraStatus } from './camera'
+import {
+  cameraConstraints,
+  cameraErrorStatus,
+  type ActiveCameraFacing,
+  type CameraStatus,
+} from './camera'
 
 const supported = () => typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia
 
 /** 카메라 영상을 video 요소에 연결한다. 화면을 떠나면 카메라를 끈다. */
-export function useRearCamera(facing: CameraFacing) {
+export function useRearCamera(facing: ActiveCameraFacing) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [status, setStatus] = useState<CameraStatus>(() =>
     supported() ? 'starting' : 'unsupported',

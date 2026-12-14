@@ -47,6 +47,16 @@ export function saveSettings(s: Settings): void {
   }
 }
 
+/** 입력한 몸무게를 읽는다. 비어 있거나 범위를 벗어나면 null을 돌려준다. */
+export function parseWeight(text: string): number | null {
+  const trimmed = text.trim()
+  if (!trimmed) return null
+  const kg = Number(trimmed)
+  if (!Number.isFinite(kg)) return null
+  const rounded = Math.round(kg)
+  return rounded >= MIN_KG && rounded <= MAX_KG ? rounded : null
+}
+
 /** 입력한 나이를 읽는다. 계산할 수 없는 나이는 다른 값으로 바꾸지 않고 null을 돌려준다. */
 export function parseAge(text: string): number | null {
   const trimmed = text.trim()
