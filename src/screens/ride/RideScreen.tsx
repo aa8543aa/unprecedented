@@ -7,6 +7,7 @@ import {
   type TargetKind,
 } from '../../engine'
 import { useRisk } from '../../engine/useRisk'
+import { useRideRecorder } from '../../history/useRideRecorder'
 import {
   isFloatingOverlayRunning,
   isOverlaySupported,
@@ -57,8 +58,19 @@ export function RideScreen({
     bike: settings.bike,
     target,
   })
+  const { finish: finishRide } = useRideRecorder({
+    bike: settings.bike,
+    speedKmh,
+    severityPct: risk.me.inRange ? risk.me.severityPct : null,
+    tone: risk.me.tone,
+  })
   const nextTarget = () =>
     setTarget(TARGET_ORDER[(TARGET_ORDER.indexOf(target) + 1) % TARGET_ORDER.length])
+
+  const handleOpenSettings = () => {
+    finishRide()
+    onOpenSettings()
+  }
 
   useEffect(() => {
     if (!isOverlaySupported()) return
@@ -184,8 +196,8 @@ export function RideScreen({
           <button
             type="button"
             className="ride__settings panel"
-            onClick={onOpenSettings}
-            aria-label="주행 전 설정 열기"
+            onClick={handleOpenSettings}
+            aria-label="주행 종료 및 설정 열기"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.8" />

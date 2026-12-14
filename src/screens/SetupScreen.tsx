@@ -1,6 +1,14 @@
 import { useRef, useState } from 'react'
 import { BIKE_ORDER, BIKES, MAX_AGE, MIN_AGE } from '../engine'
 import {
+  clearHistory,
+  deleteRideRecord,
+  formatDuration,
+  formatRideDate,
+  loadHistory,
+  type RideRecord,
+} from '../history/history'
+import {
   MAX_KG,
   MIN_KG,
   parseAge,
@@ -31,6 +39,7 @@ export function SetupScreen({ initial, onStart }: Props) {
   const [ageText, setAgeText] = useState(String(initial.riderAge))
   const [ageError, setAgeError] = useState(false)
   const ageRef = useRef<HTMLInputElement>(null)
+  const [history, setHistory] = useState<RideRecord[]>(loadHistory)
 
   const start = () => {
     const riderKg = parseWeight(kgText)
@@ -172,6 +181,59 @@ export function SetupScreen({ initial, onStart }: Props) {
       <button type="button" className="setup__start" onClick={start}>
         주행 시작
       </button>
+
+      {history.length > 0 && (
+        <section className="history" aria-label="최근 주행 기록">
+          <div className="history__head">
+            <h2>최근 주행 기록 ({history.length})</h2>
+            <button
+              type="button"
+              className="history__clear"
+              onClick={() => {
+                clearHistory()
+                setHistory([])
+              }}
+            >
+              전체 삭제
+            </button>
+          </div>
+          <ul className="history__list">
+            {history.map((item) => (
+              <li key={item.id} className="history__item">
+                <div className="history__top">
+                  <strong>
+                    {formatRideDate(item.startedAt)} · {BIKES[item.bike].name}
+                  </strong>
+                  <button
+                    type="button"
+                    className="history__del"
+                    aria-label={`${formatRideDate(item.startedAt)} 기록 삭제`}
+                    onClick={() => setHistory(deleteRideRecord(item.id))}
+                  >
+                    삭제
+                  </button>
+                </div>
+                <div className="history__stats">
+                  <span>최고 {item.maxSpeedKmh.toFixed(1)}km/h</span>
+                  <span>평균 {item.avgSpeedKmh.toFixed(1)}km/h</span>
+                  <span>시간 {formatDuration(item.durationSec)}</span>
+                  <span>
+                    최대 부상도{' '}
+                    {item.maxSeverityPct === null ? '—' : `${item.maxSeverityPct.toFixed(1)}%`}
+                  </span>
+                  {item.over25Sec > 0 && <span>25km/h↑ {formatDuration(item.over25Sec)}</span>}
+                  {item.highRiskSec > 0 && (
+                    <span className="history__risk">
+                      위험 구간 {formatDuration(item.highRiskSec)}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <small>위치 좌표 없이 요약 수치만 기기에 저장됩니다.</small>
+        </section>
+      )}
     </main>
   )
 }
