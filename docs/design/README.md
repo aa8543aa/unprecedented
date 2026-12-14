@@ -46,3 +46,4 @@ node docs/design/capture/states-to-svg.cjs <SVG 폴더> <비교 이미지 폴더
 - [x] 360×640 화면에서 겹치지 않는지 (#77 — 2026-12-11 `젖은 노면` 포함 전 상태 겹침 없음 확인)
 - [ ] 실제 휴대폰의 카메라 화면 위에서의 대비
 - [ ] `docs/design/screens/` SVG 최신화 (현재 SVG는 `b17ad5e` 기준이며, 이후 추가된 입원 비율·25km/h 기준선 미반영)
+- **최신화 작업 템플릿:** [figma-screen-checklist-template.md](figma-screen-checklist-template.md) (기존 13개 + 신규 4개 상태 체크리스트)
