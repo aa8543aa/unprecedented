@@ -125,7 +125,9 @@ export function RideScreen({
   }
 
   return (
-    <main className={`ride ${settings.wet ? 'ride--wet' : ''}`}>
+    <main
+      className={`ride ${settings.wet ? 'ride--wet' : ''} ${isOverlaySupported() ? 'ride--native' : ''}`}
+    >
       <div className="ride__bg">{background}</div>
 
       <div className="ride__speed panel">

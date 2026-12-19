@@ -225,7 +225,11 @@
   position: relative;
   width: 32px;
   /* 화면의 76%(위치 24% 아래)에서 글자와 하단 조작부 높이를 뺀 만큼만 쓴다 */
-  height: clamp(44px, calc(76dvh - 475px - var(--wet-space, 0px)), 230px);
+  height: clamp(
+    44px,
+    calc(76dvh - 475px - var(--wet-space, 0px) - var(--overlay-space, 0px)),
+    230px
+  );
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
@@ -301,7 +305,11 @@
   }
 
   .gauge__track {
-    height: clamp(44px, calc(76dvh - 445px - var(--wet-space, 0px)), 230px);
+    height: clamp(
+      44px,
+      calc(76dvh - 445px - var(--wet-space, 0px) - var(--overlay-space, 0px)),
+      230px
+    );
   }
 }
 
@@ -343,6 +351,11 @@
 /* 젖은 노면 주의. 하단이 높아진 만큼 막대를 줄인다 */
 .ride--wet {
   --wet-space: 20px;
+}
+
+/* 네이티브 Android에서 '다른 앱 위 띄우기' 버튼 높이만큼 막대를 줄인다 */
+.ride--native {
+  --overlay-space: 58px;
 }
 
 .ride__wet {
