@@ -6,7 +6,7 @@
 자전거를 타는 동안 GPS로 속력을 재고, 지금 속력으로 정면 충돌하면 내가 얼마나 다칠지 실시간으로 보여 주는 **React + Vite + TypeScript + Capacitor Android** 앱입니다. (1인 프로젝트 · 허우현 `2022108127`)
 
 - **웹 앱 바로 열기:** <https://aa8543aa.github.io/unprecedented/> (`main` 머지 시 자동 배포)
-- **Android Debug APK:** [v0.1.0-20261214 릴리스](https://github.com/aa8543aa/unprecedented/releases/tag/v0.1.0-20261214)
+- **Android Debug APK:** [v1.0.0-20261219 릴리스](https://github.com/aa8543aa/unprecedented/releases/tag/v1.0.0-20261219)
 - **기말 발표자료 (PDF):** [unprecedented-presentation.pdf](docs/presentation/unprecedented-presentation.pdf) · [슬라이드 원본 (Marp)](docs/presentation/slides-template.md)
 
 ---
@@ -128,7 +128,7 @@ npm run build         # TypeScript 타입체크 + Vite 프로덕션 빌드
 
 ### 3. Android APK 설치
 
-- [v0.1.0-20261214 릴리스](https://github.com/aa8543aa/unprecedented/releases/tag/v0.1.0-20261214)에서 `app-debug.apk`를 내려받아 Android 기기에 설치하면 후방 카메라 백미러와 카카오맵 위 플로팅 오버레이를 바로 사용할 수 있습니다.
+- [v1.0.0-20261219 릴리스](https://github.com/aa8543aa/unprecedented/releases/tag/v1.0.0-20261219)에서 `app-debug.apk`를 내려받아 Android 기기에 설치하면 후방 카메라 백미러와 카카오맵 위 플로팅 오버레이를 바로 사용할 수 있습니다.
 
 ## 스크립트
 
