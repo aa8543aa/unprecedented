@@ -8,8 +8,8 @@ style: |
     font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     background: #0f172a;
     color: #f1f5f9;
-    padding: 40px 54px;
-    font-size: 21px;
+    padding: 38px 52px;
+    font-size: 20.5px;
     line-height: 1.45;
   }
   section.title-slide {
@@ -24,11 +24,11 @@ style: |
   }
   h2 {
     color: #38bdf8;
-    font-size: 31px;
+    font-size: 30px;
     border-bottom: 2px solid #1e3a5f;
     padding-bottom: 8px;
     margin-top: 0;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   h3 {
     color: #e2e8f0;
@@ -48,27 +48,27 @@ style: |
     color: #7dd3fc;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.88em;
+    font-size: 0.87em;
   }
   blockquote {
     border-left: 4px solid #38bdf8;
     background: rgba(56, 189, 248, 0.1);
     color: #e0f2fe;
-    padding: 12px 18px;
+    padding: 11px 16px;
     border-radius: 6px;
-    margin: 14px 0;
-    font-size: 0.96em;
+    margin: 12px 0;
+    font-size: 0.95em;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 16.5px;
-    margin-top: 10px;
+    font-size: 16px;
+    margin-top: 8px;
   }
   th {
     background: #1e3a5f;
     color: #e0f2fe;
-    padding: 8px 10px;
+    padding: 7px 10px;
     text-align: left;
     border: 1px solid #334155;
   }
@@ -79,12 +79,12 @@ style: |
     border: 1px solid #334155;
     vertical-align: middle;
   }
-  ul {
-    margin: 8px 0;
+  ul, ol {
+    margin: 6px 0;
     padding-left: 24px;
   }
   li {
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .cols {
     display: grid;
@@ -102,19 +102,19 @@ style: |
   .cols-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 22px;
+    gap: 20px;
     align-items: start;
   }
   .card {
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 10px;
-    padding: 14px 16px;
+    padding: 13px 15px;
   }
   .card h4 {
-    margin: 0 0 8px 0;
+    margin: 0 0 7px 0;
     color: #38bdf8;
-    font-size: 19px;
+    font-size: 18.5px;
   }
   .badge {
     display: inline-block;
@@ -126,16 +126,16 @@ style: |
     font-weight: 600;
     margin-right: 6px;
   }
+  .flow {
+    font-size: 15px;
+    color: #93c5fd;
+    margin-top: 12px;
+  }
   .shot {
     max-height: 360px;
     border-radius: 12px;
     border: 1px solid #334155;
     box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-  }
-  .shot-sm {
-    max-height: 295px;
-    border-radius: 10px;
-    border: 1px solid #334155;
   }
   .caption {
     font-size: 14px;
@@ -143,8 +143,8 @@ style: |
     margin-top: 6px;
   }
   .small {
-    font-size: 16.5px;
-    line-height: 1.4;
+    font-size: 16px;
+    line-height: 1.42;
   }
   footer, section::after {
     color: #64748b;
@@ -155,35 +155,31 @@ style: |
 <!-- _class: title-slide -->
 <!-- _paginate: false -->
 
-<span class="badge">기말 프로젝트 발표</span> <span class="badge">주제: 전례 없는 (unprecedented)</span>
+<span class="badge">기말 프로젝트 최종 자료</span> <span class="badge">주제: 전례 없는 (unprecedented)</span>
 
 # 자전거 충돌 위험 계산기
 
-### 주행 중 후방 카메라(백미러) 위에 실시간 충돌 부상도·입원 비율·사망률을 겹쳐 보여 주는 웹 · Android 앱
+### 주행 중 후방 카메라(백미러)와 내비게이션 위에 실시간 충돌 부상도·입원 비율·사망률을 보여 주는 웹 · Android 앱
 
-> **"전례 없는"의 정의:** 라이더가 주행 중 보는 후방 카메라(백미러)와 내비게이션 위에, 내 현재 속도와 실측 응급실 데이터를 결합한 부상도·입원 비율·사망률을 실시간으로 띄워 **'지금 이 속도의 위험'을 감각이 아닌 숫자로 체감**하게 만드는 것
+> **"전례 없는"의 정의:** 라이더가 주행 중 보는 후방 카메라(백미러)와 카카오맵 위에, 내 현재 속도와 실측 응급실 데이터를 결합한 부상도·입원 비율·사망률을 실시간으로 띄워 **'지금 이 속도의 위험'을 감각이 아닌 숫자로 체감**하게 만드는 것
 
-- **발표자:** 허우현 (`2022108127`) · **1인 프로젝트** (기획·데이터·웹/Android 구현·검증 단독 수행 + AI 협업)
-- **발표일:** `2026-12-23` · **GitHub:** `github.com/aa8543aa/unprecedented`
-- **웹 배포:** `https://aa8543aa.github.io/unprecedented/`
+- **작성자:** 허우현 (`2022108127`) · **1인 프로젝트** (기획·데이터·웹/Android 구현·검증 단독 수행 + AI 협업)
+- **GitHub:** `https://github.com/aa8543aa/unprecedented` · **웹 앱:** `https://aa8543aa.github.io/unprecedented/`
+- **Android APK:** `v1.0.0-20261219` (GitHub Releases)
 
-<!--
-[발표자 노트 - 30초]
-안녕하세요. "전례 없는" 주제로 자전거 충돌 위험 계산기를 개발한 허우현입니다.
-라이더가 주행 중 보는 후방 카메라(백미러)와 카카오맵 위에 현재 속도와 실측 응급실 데이터를 결합한 위험도를 실시간으로 띄워, '지금 이 속도의 위험'을 즉시 체감하게 만드는 프로젝트입니다.
--->
+<div class="flow">구성 흐름: ① 왜 만들었는가 → ② 어떻게 만들었는가 → ③ 뭘 써서 만들었는가 → ④ 문제점과 한계 → ⑤ 개선에 필요한 것들</div>
 
 ---
 
-## 1. 주제 해석과 만들게 된 이유 (감각 vs 통계)
+## 1. 왜 만들었는가 — 감각과 통계의 괴리, 그리고 "전례 없는"
 
 <div class="cols">
 <div>
 
-- **출발점:** 평소 자전거를 자주 타며 빠르게 지나가는 자전거·킥보드를 볼 때마다 _"사고 나면 얼마나 다칠까?"_ 하는 경각심을 느낌
+- **출발점:** 평소 자전거를 자주 타며 빠르게 지나가는 자전거·킥보드를 볼 때마다 <em>"저러다 사고 나면 얼마나 다칠까?"</em> 하는 경각심을 느낌
 - **핵심 문제:** 주행 중 시속 20·30·40km/h는 감으로 알기 어렵고, <em>"설마 크게 다치겠어"</em>라는 **감각과 실제 통계의 괴리**가 큼
-- **기존 서비스와의 차이:** 과속 경고음 앱은 있지만 **"왜 이 속도가 위험한지"** 숫자로 알려 주고 <strong>백미러(후방 카메라)</strong>와 결합한 도구는 없었음
-- **"전례 없는" 검증 과정 (`11-23`):** 선례가 확인된 후보(딴짓 경고, 블루투스 무전기, 하늘 물체 탐지, 모기 탐지 Bzigo)를 모두 탈락시키고 **GPS 속도 + 충돌 통계 + 백미러 + 타 앱 오버레이** 조합을 채택
+- **기존 서비스의 빈틈:** 속도 초과 경고음 앱은 있지만 <strong>"왜 이 속도가 위험한지"</strong>를 실측 통계로 보여 주고, 자전거에 없는 <strong>백미러(후방 카메라)</strong>까지 결합한 도구는 없었음
+- **"전례 없는" 검증 (`11-23`):** 선례가 확인된 초기 후보 4건(딴짓 경고, 블루투스 무전기, 하늘 물체 탐지, 모기 탐지 Bzigo)을 모두 탈락시키고 **GPS 속도 + 충돌 통계 + 백미러 + 타 앱 오버레이** 조합을 최종 채택
 
 </div>
 <div style="text-align:center;">
@@ -192,20 +188,14 @@ style: |
 </div>
 </div>
 
-<!--
-[발표자 노트 - 1분]
-'전례 없는' 주제를 지키기 위해 기존에 비슷한 서비스가 있던 4가지 아이디어를 모두 과감히 탈락시켰습니다.
-평소 자전거를 타며 느낀 '감각과 통계의 괴리', 그리고 백미러가 없는 불편함을 하나의 앱으로 풀었습니다.
--->
-
 ---
 
-## 2. 25km/h 기준선과 속력별 실제 위험도
+## 2. 왜 25km/h를 기준선으로 삼았는가 — 속력별 실제 위험도
 
-- **유럽 (EN 15194) · 한국 도로교통법:** 전기자전거·PM 최고속도 **25km/h**를 제도적 경계로 사용
-- **솔직한 사실:** 25km/h는 안전/위험을 가르는 의학적 경계가 아닌 **법·제도 기준선**
-  - 운동에너지 ∝ 속력² (`25 → 35km/h` 시 충격 에너지 약 2배) — 위험은 25km/h 전부터 연속적으로 상승
-  - 앱 상단 배지(`제도 기준 25km/h`)와 슬라이더 눈금으로 중립적 기준만 제시
+- **법·제도 기준:** 유럽(`EN 15194`)과 한국 도로교통법은 전기자전거·PM 최고속도 **25km/h**를 경계로 구분
+- **핵심 사실:** 25km/h는 안전/위험을 가르는 의학적 경계가 아닌 **제도 기준선**
+  - 충격 에너지 ∝ 속력² (`25 → 35km/h` 시 약 2배) — 위험은 25km/h 이전부터 속도와 함께 연속적으로 증가
+  - 앱 상단 배지(`제도 기준 25km/h`)와 슬라이더 눈금으로 중립적 기준만 표시해 과장 없이 위험을 체감하게 설계
 
 | 내 속력 (승용차 30km/h 정면충돌 가정) | 배지 상태             | 내 부상도 |  사망률   | NEISS 실측 입원 비율 |
 | ------------------------------------- | --------------------- | :-------: | :-------: | :------------------: |
@@ -217,32 +207,32 @@ style: |
 
 ---
 
-## 3. 시스템 구조 (완전 온디바이스 + 이중 모델 + Android)
+## 3. 어떻게 만들었는가 ① — 시스템 구조와 이중 위험도 모델
 
 <div class="cols-2 small">
 <div class="card">
   <h4>1) 이중 위험도 추정 엔진 (<code>src/engine/</code>)</h4>
   <ul>
-    <li><strong>부상도 · 사망률:</strong> Lubbe et al. (2022) 로지스틱 회귀계수를 <code>2km/h</code> 이산화·선형보간 + 질량 가중 <code>Δv</code> 대상 환산(5종)</li>
-    <li><strong>실측 입원 비율:</strong> 미국 CPSC NEISS 응급실 자전거·MTB·전동자전거 <strong>1,534건</strong> 설명문 문맥 분류 → 6구간 중앙값 선형보간</li>
-    <li><strong>교차 검증:</strong> 영국 DfT STATS19 5개년 <strong>77,741건(사망 450건)</strong> 추세 확인 (참고 근거 보관)</li>
-    <li><strong>정직한 범위 제한:</strong> 관측 범위(1~60mph) 밖은 <code>null</code> 반환, 외삽 금지</li>
+    <li><strong>부상도 · 사망률:</strong> Lubbe et al. (2022) 로지스틱 회귀계수를 <code>2km/h</code> 이산화·선형보간 + 질량 가중 <code>Δv</code>로 충돌 대상 5종(보행자~트럭) 환산</li>
+    <li><strong>실측 입원 비율:</strong> 미국 CPSC NEISS 응급실 자전거·MTB·전동자전거 <strong>1,534건</strong> 설명문 문맥 분류 → 6개 속력 구간 중앙값 선형보간</li>
+    <li><strong>사망률 교차 검증:</strong> 영국 DfT STATS19 5개년 <strong>77,741건(사망 450건)</strong> 추세 확인 (참고 근거 보관)</li>
+    <li><strong>정직한 범위 제한:</strong> 관측 범위(1~60mph) 밖은 <code>null</code> 반환, 억지 외삽 금지</li>
   </ul>
 </div>
 <div class="card">
-  <h4>2) 온디바이스 웹 · Android 앱 구조</h4>
+  <h4>2) 완전 온디바이스 웹 · Android 앱 구조</h4>
   <ul>
-    <li><strong>서버 없는 로컬 연산:</strong> GPS 위치 정보를 기기 밖으로 전송하지 않음 (프라이버시 보호, <code>RiskEngine</code> 인터페이스로 확장 가능)</li>
-    <li><strong>웹앱:</strong> React 19 + Vite + TypeScript + Wake Lock(화면 꺼짐 방지) + 로컬 주행 기록 저장</li>
+    <li><strong>서버 없는 로컬 연산:</strong> 위치 정보를 기기 밖으로 보내지 않음 (프라이버시 보호, <code>RiskEngine</code> 인터페이스로 추후 서버 확장 가능)</li>
+    <li><strong>웹앱 핵심 기능:</strong> 체중·나이·자전거 종류·카메라 선택, <code>최소~최대</code> 5종 비교, Wake Lock(화면 꺼짐 방지), 로컬 주행 요약 저장</li>
     <li><strong>Android 앱 (Capacitor):</strong> 후방 카메라 백미러(전면·후면·끄기) + <strong>Stage 2 플로팅 오버레이</strong> (<code>OverlayService.java</code>)</li>
-    <li><strong>카카오맵 연동:</strong> 다른 앱 위에 위험도 HUD를 띄우고 드래그·탭으로 충돌 대상 전환</li>
+    <li><strong>내비게이션 연동:</strong> 카카오맵 등 타 앱 위에 위험도 HUD를 띄우고 드래그·탭으로 충돌 대상 전환</li>
   </ul>
 </div>
 </div>
 
 ---
 
-## 4. 실기기 화면 구성 (Galaxy S23 `SM-S911N`)
+## 4. 어떻게 만들었는가 ② — 실기기 구현 화면 (Galaxy S23)
 
 <div class="cols-3">
   <div>
@@ -261,101 +251,110 @@ style: |
 
 ---
 
-## 5. 실기기 시연 & 라이브 데모 시나리오 (약 3분)
+## 5. 어떻게 동작하는가 — 실제 사용 흐름 (Galaxy S23 실기기 검증)
 
 <div class="cols">
 <div>
 
-1. **주행 전 설정:** `70kg · 39세 · 로드 · 젖은 노면 끔` → `주행 시작`
-2. **속력 변화 (승용차 30km/h 정면충돌 가정):**
+1. **주행 전 설정:** `70kg · 39세 · 로드 · 젖은 노면 끔` 입력 → 기기에만 저장 후 `주행 시작`
+2. **실시간 위험도 체감 (승용차 30km/h 정면충돌 가정):**
    - `20 km/h` → 부상도 `23.7%`, 사망률 `2.6%`, 입원 비율 `13.2%`
    - `30 km/h` → `33.7%` (`제도 기준 25km/h 이상` 배지 전환)
    - `60 km/h` → 빨강 경고 (`77.0%`, 사망률 `59.7%`)
-3. **`최소~최대` 버튼:** 5개 대상 동시 비교 (`8.8~61.2%`, 최소 보행자 / 최대 트럭)
-4. **Android 오버레이:** `카카오맵 등 다른 앱 위에 띄우기` → 카카오맵 위 실시간 위험도 HUD 동작 확인
-5. **주행 종료:** 최근 주행 요약(최고/평균 속력, 위험 구간 시간) 로컬 저장 확인
+3. **`최소~최대` 5종 비교:** `46 km/h` 기준 `8.8~61.2%` (최소 보행자 / 최대 트럭)
+4. **카카오맵 위 플로팅 오버레이:** `다른 앱 위에 띄우기` → 내비게이션을 보면서 실시간 부상도·사망률·입원 비율 확인
+5. **주행 종료:** 위치 좌표 없이 최고/평균 속력과 위험 구간 시간 요약만 로컬 저장
 
 </div>
 <div style="text-align:center;">
-  <img src="assets/demo.gif" class="shot" alt="Galaxy S23 실기기 시연" />
-  <div class="caption">Galaxy S23 실기기 연속 녹화 (설정 → 주행 → 최소~최대 → 카카오맵 오버레이)</div>
+  <img src="assets/overlay.png" class="shot" alt="카카오맵 위 플로팅 오버레이 실제 동작" />
+  <div class="caption">실제 카카오맵 위 플로팅 HUD (<code>46 km/h</code>, <code>25↑</code>, 부상도 <code>55.7%</code>)<br/>전체 연속 동작은 저장소 <code>demo.gif</code> 참고</div>
 </div>
 </div>
 
 ---
 
-## 6. AI 활용 과정 (도구 · 표준 기술 MCP/Skill · 오류 교정)
-
-- **활용 도구:** **Claude · Gemini(Antigravity)** — 이슈→PR 워크플로우, NEISS 분류 파이프라인(`classify.py`), React/Android 구현·리뷰
-- **AI 표준 기술 활용:** **Figma MCP** (화면 설계·SVG 시안 추출), **Agent Skills** (문서화·리뷰 절차 자동화), **Browser Subagent** (`360×640` 레이아웃 실측·공지 검증), **헤드리스 Android 에뮬레이터(`adb`)**
-
-| AI 오류 / 가장 어려웠던 기술 문제       | 오너가 어떻게 발견하고 바로잡았는가                                                                         |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **① NEISS 속력 문맥 오분류 (124건)**    | 단순 `ILIKE` 검색이 차 속력을 자전거 속력으로 오분류 → 문맥 기반 `whose()` 파서로 **1,534건** 정제          |
-| **② 원본 대신 보간·자동차 데이터 제시** | _"이거 자전거 플랫폼인데 원본만 가져오라"_ 지시(`12-01`) → 보간 전 원본 분포와 1,534건 실측 분리            |
-| **③ 오너 지시 오해 ("안전하게 가자")**  | AI가 임의 해석(방식 A) → _"정확도, 설명도 읽고(B)"_ 교정 및 모든 의도·해석 분리 기록 규칙 확립              |
-| **④ 상대 부상도 표시 · 근거 없는 변수** | _"내 부상도가 우선"_ 교정(`11-30`), 헬멧·우천 배수·경사도는 속력 통제 자료 부족으로 과감히 제외             |
-| **⑤ 모바일 겹침 · Android 14+ 크래시**  | `360×640` 2.26px 겹침 수정, 코드리뷰로 FGS 권한·이중 반올림 수정, S23 실기기 버튼 겹침(`ride--native`) 해결 |
-
----
-
-## 7. 테스트 방법과 결과 · 프로젝트 진행 방식
+## 6. 뭘 써서 만들었는가 — 기술 스택 · AI(MCP/Skill) · 테스트 · 진행 방식
 
 <div class="cols-2 small">
 <div class="card">
-  <h4>테스트 방법과 검증 결과</h4>
+  <h4>기술 스택 & AI 도구 · 표준 기술</h4>
   <ul>
-    <li><strong>단위 테스트 (Vitest):</strong> <strong>11개 파일, 109개 테스트</strong> 전부 통과 (보간 정확도·단조성·범위 밖 <code>null</code>·1,534건 입원 비율·주행 기록)</li>
-    <li><strong>정적 분석 · CI:</strong> ESLint, Prettier, <code>tsc -b && vite build</code>, Husky pre-commit, GitHub Actions <code>CI</code> & <code>Android Debug APK</code> 통과</li>
-    <li><strong>모바일 레이아웃 실측:</strong> <code>360×640</code> 브라우저에서 젖은 노면·최소~최대 포함 전 요소 겹침 <strong>0건</strong> 확인</li>
-    <li><strong>실기기 검증:</strong> <strong>Galaxy S23 (SM-S911N)</strong> APK 설치, 후방 카메라, 슬라이더, 카카오맵 위 플로팅 오버레이 동작 완료</li>
+    <li><strong>프론트엔드 · 앱:</strong> React 19, Vite, TypeScript, Capacitor Android (<code>OverlayService.java</code>, <code>RiskCalculator.java</code>)</li>
+    <li><strong>데이터 처리:</strong> Python(<code>classify.py</code>), Hugging Face NEISS(1,534건), UK DfT STATS19(77,741건)</li>
+    <li><strong>AI 페어 프로그래밍:</strong> <strong>Claude · Gemini(Antigravity)</strong>로 이슈→PR 워크플로우, 분류 스크립트, React/Android 구현·리뷰</li>
+    <li><strong>AI 표준 기술 활용:</strong> <strong>Figma MCP</strong>(화면 설계·SVG 추출), <strong>Agent Skills</strong>(문서화·절차 표준화), <strong>Browser Subagent</strong>(<code>360×640</code> 실측), 헤드리스 Android(<code>adb</code>)</li>
   </ul>
 </div>
 <div class="card">
-  <h4>역할 분담 & 필수 진행항목 준수</h4>
+  <h4>테스트 결과 & 1인 프로젝트 진행 방식</h4>
   <ul>
-    <li><strong>1인 프로젝트 (허우현):</strong> 기획·데이터 수집·모델링·웹/Android 개발·테스트·발표 전담 (+ AI 페어 프로그래밍)</li>
-    <li><strong>협업 준비 구조:</strong> 그라운드 룰(<code>CONTRIBUTING.md</code>), 30분 도움 규칙, 모든 작업을 <strong>이슈 → 브랜치 → PR → CI → Merge</strong>로 관리</li>
-    <li><strong>태스크 보드:</strong> GitHub Projects (<code>phase: MVP</code> / <code>post-MVP</code>)</li>
-    <li><strong>투명한 기록:</strong> 날짜별 작업 기록(<code>아이디어 정리/</code>), 데일리 스탠드업·오너 의도 통합본(<code>docs/meetings/</code>), 의사결정 문서(<code>docs/decisions/</code>) 60+건</li>
+    <li><strong>단위 테스트 (Vitest):</strong> <strong>11개 파일 109개 테스트</strong> 통과 (보간·단조성·범위 밖 <code>null</code>·입원 비율·주행 기록)</li>
+    <li><strong>정적·CI 검증:</strong> ESLint, Prettier, <code>tsc -b && vite build</code>, Husky pre-commit, GitHub Actions(<code>CI</code> · <code>Pages</code> · <code>Android APK</code>)</li>
+    <li><strong>실환경 검증:</strong> <code>360×640</code> 전 요소 겹침 <strong>0건</strong> + <strong>Galaxy S23 실기기</strong> APK·카메라·카카오맵 오버레이 완료</li>
+    <li><strong>1인 역할 & 규칙:</strong> 허우현 단독 전담 + 협업 가능 구조(<code>CONTRIBUTING.md</code>, 이슈→PR→CI, GitHub Projects, 데일리 스탠드업, 의사결정·오너 의도 문서 60+건)</li>
   </ul>
 </div>
 </div>
 
 ---
 
-## 8. 한계 · KPT 회고 및 마무리
+## 7. 개발 중 발생한 문제점과 해결 (기술 난관 & AI 오류 교정)
+
+AI의 출력을 그대로 쓰지 않고 오너가 직접 원본 데이터·레이아웃·실기기 동작을 검수해 바로잡은 핵심 사례입니다.
+
+| 개발 중 문제 / AI 오류 사례             | 어떻게 발견하고 바로잡았는가                                                                                                        |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **① NEISS 속력 문맥 오분류 (124건)**    | AI의 단순 `ILIKE` 키워드 검색이 차량 속력을 자전거 속력으로 오분류 → 문맥 기반 `whose()` 파서로 **1,534건** 정제                    |
+| **② 원본 대신 보간·자동차 데이터 제시** | _"이거 자전거 플랫폼인데 원본만 가져오라"_ 지시(`12-01`) → 보간 전 원본 분포와 실측 1,534건 명확히 분리                             |
+| **③ 오너 지시 오해 ("안전하게 가자")**  | AI가 보수적 방식(A)으로 임의 해석 → <em>"정확도, 설명도 읽고(B)"</em>로 교정, 이후 모든 회의록에 **오너 의도 vs AI 해석** 분리 기록 |
+| **④ 상대 부상도 표시 · 근거 없는 변수** | _"내 부상도가 우선"_ 교정(`11-30`), 헬멧·우천 배수·경사도는 속력 통제 통계 부족으로 과감히 계산에서 제외                            |
+| **⑤ 모바일 겹침 · Android 14+ 크래시**  | `360×640` 2.26px 겹침 수정, 코드리뷰로 FGS 권한·이중 반올림 수정, Galaxy S23 실기기 오버레이 버튼 겹침(`ride--native`) 해결         |
+
+---
+
+## 8. 현재 프로젝트의 한계점 (데이터 · 물리 모델 · 실사용)
 
 <div class="cols-2 small">
 <div class="card">
-  <h4>솔직한 한계 및 데이터 신뢰도</h4>
+  <h4>데이터 및 통계 신뢰도 한계</h4>
   <ul>
-    <li><strong>표본 한계:</strong> NEISS 속력 기재 1,534건(전동자전거 118건)으로 95% CI ±4~7%p, 끝자리 0·5 자기보고 편향 존재</li>
-    <li><strong>응급실 편향·사망률:</strong> 경미 사고·현장 사망 누락(NEISS 사망 1건) → 앱 사망률은 Lubbe 회귀식 유지, STATS19로 추세만 교차 검증</li>
-    <li><strong>물리 가정:</strong> 승용차 정면충돌·질량 가중 <code>Δv</code> 가정(트럭 깔림·충돌 각도 미반영). 모든 숫자는 <strong>참고용 추정치</strong></li>
-    <li><strong>야외 GPS:</strong> 실기기 앱/오버레이는 검증 완료, 야외 고속 주행 GPS 안정성·직사광선 시인성은 추후 과제</li>
+    <li><strong>표본 수 부족:</strong> 전체 자전거 응급실 기록(약 25만 건) 중 속력 기재는 <strong>1,534건(약 1.7%)</strong>, 전동자전거는 <strong>118건</strong>뿐이라 차종별 개별 곡선을 만들지 못함</li>
+    <li><strong>넓은 신뢰구간 & 자기보고 편향:</strong> 6개 구간 95% 신뢰구간이 ±4~7%p로 넓고, 환자 진술 특성상 10·15·20mph 등 끝자리 0·5에 수치가 몰림</li>
+    <li><strong>응급실 편향 & 사망률 결손:</strong> 경미 사고·현장 사망 누락(NEISS 사망 1건) → 앱 사망률은 회귀식 유지, STATS19는 도로 제한속도 기준이라 참고 검증에만 활용</li>
+  </ul>
+</div>
+<div class="card">
+  <h4>물리 모델 및 실주행 검증 한계</h4>
+  <ul>
+    <li><strong>단순화된 물리 가정:</strong> Lubbe 2022 승용차 정면충돌 기준을 질량 가중 <code>Δv</code>로 환산(트럭 깔림 위험, 충돌 높이, 충돌 각도 미반영)</li>
+    <li><strong>참고용 추정치:</strong> 부상도·전치(주)는 앱 자체 기준이며 의학적 진단이나 안전 보장이 아님 (15세 미만·범위 밖 미계산)</li>
+    <li><strong>야외 실주행 미검증:</strong> 실내·실기기 기능 및 카카오맵 오버레이는 검증했으나, 야외 고속 주행 중 GPS 수신 안정성·직사광선 시인성은 미검증</li>
+  </ul>
+</div>
+</div>
+
+---
+
+## 9. 앞으로 개선하려면 무엇이 필요한가 (개선 로드맵 & KPT 회고)
+
+<div class="cols-2 small">
+<div class="card">
+  <h4>향후 개선을 위해 필요한 것들 (<code>phase: post-MVP</code>)</h4>
+  <ul>
+    <li><strong>① 데이터 보강 (<code>#70</code>):</strong> 대규모 속도·사고 연계 실측 데이터 확보, 헬멧·기상·노면이 속력과 함께 통제된 통계 반영, 전동자전거 전용 입원율 곡선 분리</li>
+    <li><strong>② 모델 고도화 (<code>#66</code>, <code>#67</code>, <code>#26</code>, <code>#27</code>):</strong> 지도 API 기반 도로 제한속도 자동 연동, 충돌 각도·차종 특성 반영, 경사도 반영(이중 계산 방지), 사고 발생 확률 추가</li>
+    <li><strong>③ 실사용·UI 완성 (<code>#77</code>):</strong> 야외 장거리 자전거 주행 GPS·배터리·직사광선 시인성 실측 검증 및 피그마 디자인 시스템 전체 반영</li>
   </ul>
 </div>
 <div class="card">
   <h4>주간 회고 (KPT)</h4>
   <ul>
-    <li><strong>Keep:</strong> 이슈→PR→CI 원칙, 모든 결정·오너 의도 문서화, 근거 없는 수치 추정 배제</li>
+    <li><strong>Keep:</strong> 이슈→PR→CI 원칙, 모든 의사결정과 오너 의도·AI 해석 분리 문서화, 근거 없는 수치 추정 배제</li>
     <li><strong>Problem:</strong> 초반 1만 건 수집 지연, 실내 위주 실기기 검증, 피그마 전체 시안 반영 미완</li>
-    <li><strong>Try (반영 완료 포함):</strong> KPT 이후 Android APK·카카오맵 오버레이·Wake Lock·주행 기록 반영 완료 → 발표 후 야외 장거리 GPS 검증 추진</li>
+    <li><strong>Try (일부 반영 완료):</strong> KPT 이후 Android APK·카카오맵 오버레이·Wake Lock·주행 기록·S23 버그 수정 완료 → 향후 야외 실주행 검증 추진</li>
   </ul>
 </div>
 </div>
 
 > **"25km/h는 법이 정한 선이지, 거기까지 안전하다는 뜻이 아니다. 위험은 그 전부터 속도와 함께 커진다."**
-
----
-
-## (백업) 예상 질문 Q&A
-
-| 예상 질문                                   | 핵심 답변                                                                                                              |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Q. 왜 25km/h인가요?**                     | 전기자전거·PM을 구분하는 유럽(EN 15194)·한국 도로교통법의 제도 기준선이며, 의학적 안전선이 아닙니다.                   |
-| **Q. 0km/h인데 왜 부상도가 10.8%인가요?**   | 내가 멈춰 있어도 상대 승용차가 30km/h로 와서 정면충돌하는 상황을 가정하기 때문입니다.                                  |
-| **Q. 헬멧·우천 배수는 왜 계산에 없나요?**   | 속력과 함께 통제된 신뢰 통계가 부족해 근거 없는 가정을 배제했습니다(우천은 주의 문구만 표시, 헬멧 코드는 저장소 보존). |
-| **Q. 위치 정보가 서버로 전송되나요?**       | 아니요. 모든 계산과 주행 요약 저장은 기기 안에서만 처리되며 외부 서버로 전송하지 않습니다.                             |
-| **Q. README만 보고 바로 실행할 수 있나요?** | `npm install && npm run dev`로 웹 즉시 실행 가능하며, GitHub Releases에서 Android Debug APK를 바로 설치할 수 있습니다. |
