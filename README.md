@@ -149,5 +149,5 @@ npm run build         # TypeScript 타입체크 + Vite 프로덕션 빌드
 - **그라운드 룰 · 도움 요청(30분) 규칙 · 브랜치/PR 규칙:** 모든 작업은 **이슈 → 브랜치 → PR → CI 통과 → Merge** 순서로 진행합니다. 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요.
 - **코드 컨벤션 자동화:** ESLint + Prettier + Husky pre-commit 훅 + GitHub Actions CI (`11개 파일, 109개 테스트`).
 - **태스크 보드:** [GitHub Project 보드](https://github.com/users/aa8543aa/projects/2)에서 `phase: MVP` / `phase: post-MVP` 우선순위로 관리합니다.
-- **데일리 스탠드업 · 회의록 · 의사결정 기록:** 모든 결정과 이유는 [회의록](docs/meetings/README.md)(최신: [2026-12-14 데일리 스탠드업 및 하루 기록](docs/meetings/2026-12-14-day-record.md)), [날짜별 작업 기록](아이디어%20정리/), [docs/decisions](docs/decisions/README.md)에 날짜별·이슈별로 남깁니다.
+- **데일리 스탠드업 · 회의록 · 의사결정 기록:** 모든 결정과 이유는 [회의록](docs/meetings/README.md)(최신: [2026-12-19 데일리 스탠드업 및 최종 마무리 기록](docs/meetings/2026-12-19-day-record.md)), [날짜별 작업 기록](아이디어%20정리/), [docs/decisions](docs/decisions/README.md)에 날짜별·이슈별로 남깁니다.
 - **주간 회고(KPT):** [2026-12-11 KPT 회고](docs/meetings/2026-12-11-kpt-retrospective.md) (KPT에서 도출한 Android APK·오버레이·Wake Lock·주행 기록 반영 결과는 [2026-12-14 하루 기록](docs/meetings/2026-12-14-day-record.md) 참고)

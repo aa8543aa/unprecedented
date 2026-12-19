@@ -384,7 +384,7 @@ style: |
     <li><strong>단위 테스트 (Vitest):</strong> <strong>11개 파일 109개 테스트</strong> 통과 (보간·단조성·범위 밖 <code>null</code>·입원 비율·주행 기록)</li>
     <li><strong>정적 · CI 검증:</strong> ESLint, Prettier, <code>tsc -b && vite build</code>, Husky pre-commit, GitHub Actions(<code>CI</code> · <code>Pages</code> · <code>APK</code>)</li>
     <li><strong>실환경 검증:</strong> <code>360×640</code> 전 요소 겹침 <strong>0건</strong> + <strong>Galaxy S23 실기기</strong> APK·카메라·카카오맵 오버레이 완료</li>
-    <li><strong>1인 역할 & 규칙:</strong> 허우현 단독 전담 + 협업 가능 구조(<code>CONTRIBUTING.md</code>, 이슈→PR→CI, GitHub Projects, 데일리 스탠드업, 의사결정·오너 의도 문서 60+건)</li>
+    <li><strong>1인 역할 & 규칙:</strong> 허우현 단독 전담 + 협업 가능 구조(<code>CONTRIBUTING.md</code>, 이슈→PR→CI, GitHub Projects, 데일리 스탠드업, 의사결정 42건·회의록 37건)</li>
   </ul>
 </div>
 </div>
