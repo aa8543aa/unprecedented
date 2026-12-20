@@ -316,49 +316,45 @@ style: |
 
 ---
 
-<div class="eyebrow">02 · HOW — REAL DEVICE</div>
+<div class="eyebrow">02 · HOW — REAL OUTDOOR RIDE</div>
 
-## 어떻게 만들었는가 ② — 실기기 구현 화면 (Galaxy S23)
+## 어떻게 만들었는가 ② — 야외 실주행 구현 화면 (Galaxy S23 · 40~53km/h)
 
 <div class="cols-3">
   <div>
-    <img src="assets/setup.png" class="shot" alt="주행 전 설정" />
-    <div class="caption"><strong>① 주행 전 설정</strong><br/>체중·나이·자전거 종류·카메라 선택</div>
+    <img src="assets/outdoor-camera-44.png" class="shot" alt="야외 후방 카메라 HUD 44km/h" />
+    <div class="caption"><strong>① 야외 후방 카메라 HUD (<code>44 km/h</code>)</strong><br/>실제 <code>GPS 수신 중</code> · 부상도 41.8% · 사망률 12.2%</div>
   </div>
   <div>
-    <img src="assets/ride.png" class="shot" alt="주행 화면" />
-    <div class="caption"><strong>② 주행 화면 (HUD)</strong><br/>부상도·사망률·입원 비율·25km/h 기준선<br/><em>(실내 카메라 배경 프라이버시 마스킹)</em></div>
+    <img src="assets/outdoor-kakaomap-53.png" class="shot" alt="야외 카카오맵 오버레이 53km/h" />
+    <div class="caption"><strong>② 야외 카카오맵 오버레이 (<code>53 km/h</code>)</strong><br/>카카오맵 자체 속도계(<code>52</code>)와 ±1km/h 일치</div>
   </div>
   <div>
-    <img src="assets/overlay.png" class="shot" alt="카카오맵 위 플로팅 오버레이" />
-    <div class="caption"><strong>③ 카카오맵 위 플로팅 오버레이</strong><br/>46km/h · 부상도 55.7% · 탭으로 대상 전환</div>
+    <img src="assets/outdoor-history.png" class="shot" alt="실주행 후 로컬 주행 기록" />
+    <div class="caption"><strong>③ 실주행 후 로컬 주행 기록</strong><br/>최고 32.5km/h · <code>25km/h↑</code> 57초 요약 저장</div>
   </div>
 </div>
 
 ---
 
-<div class="eyebrow">02 · HOW — USER FLOW</div>
+<div class="eyebrow">02 · HOW — OUTDOOR GPS VERIFICATION</div>
 
-## 어떻게 동작하는가 — 실제 사용 흐름 (Galaxy S23 검증)
+## 어떻게 동작하는가 — 야외 22분 실주행 GPS 검증 결과
 
 <div class="cols">
 <div>
 
-1. **주행 전 설정**  
-   `70kg · 39세 · 로드 · 젖은 노면 끔` 입력 → 기기에만 저장 후 `주행 시작`
-2. **실시간 위험도 체감** (승용차 30km/h 정면충돌 가정)
-   - `20 km/h` → 부상도 `23.7%`, 사망률 `2.6%`, 입원 비율 `13.2%`
-   - `30 km/h` → `33.7%` (`제도 기준 25km/h 이상` 배지 전환)
-   - `60 km/h` → 빨강 경고 (`77.0%`, 사망률 `59.7%`)
-3. **`최소~최대` 5종 비교**  
-   `46 km/h` 기준 `8.8~61.2%` (최소 보행자 / 최대 트럭)
-4. **카카오맵 위 플로팅 오버레이 & 주행 종료**  
-   내비게이션 위 실시간 HUD 확인 → 종료 시 위치 좌표 없이 요약만 로컬 저장
+1. **주행 전 설정:** `70kg · 24세 · 전기자전거` 입력 → 기기에만 저장 후 `주행 시작`
+2. **야외 고속 GPS 검증 (22분 도로 주행 녹화):**
+   - **카카오맵 오버레이:** `53 km/h` vs 카카오맵 `52`, `36 km/h` vs 카카오맵 `36` (**1:1 일치**)
+   - **후방 카메라 모드:** `44 km/h` 실제 야간 도로 위 `● GPS 수신 중` · 부상도 `41.8%` · 입원 `23.5%` · 전치 `8~12주` 실시간 갱신
+3. **모드 전환 & 대상 비교:** 카카오맵 ↔ 카메라 모드 왕복 전환 및 탭으로 충돌 대상(`보행자`↔`승용차`) 즉시 변경 확인
+4. **주행 종료:** 위치 좌표 없이 최고/평균 속력·위험 구간 시간 요약만 로컬 저장
 
 </div>
 <div style="text-align:center;">
-  <img src="assets/overlay.png" class="shot" alt="카카오맵 위 플로팅 오버레이 실제 동작" />
-  <div class="caption">실제 카카오맵 위 플로팅 HUD (<code>46 km/h</code>, <code>25↑</code>, 부상도 <code>55.7%</code>)<br/>전체 연속 동작은 저장소 <code>demo.gif</code> 참고</div>
+  <img src="assets/outdoor-kakaomap-36.png" class="shot" alt="야외 카카오맵 36km/h 승용차 오버레이" />
+  <div class="caption">야외 카카오맵 내비 위 플로팅 HUD (<code>36 km/h</code>, 승용차 부상도 <code>32.2%</code>)<br/>카카오맵 속도계(<code>36</code>)와 1:1 일치 · 연속 동작은 <code>outdoor-demo.gif</code> 참고</div>
 </div>
 </div>
 
@@ -383,8 +379,8 @@ style: |
   <ul>
     <li><strong>단위 테스트 (Vitest):</strong> <strong>11개 파일 109개 테스트</strong> 통과 (보간·단조성·범위 밖 <code>null</code>·입원 비율·주행 기록)</li>
     <li><strong>정적 · CI 검증:</strong> ESLint, Prettier, <code>tsc -b && vite build</code>, Husky pre-commit, GitHub Actions(<code>CI</code> · <code>Pages</code> · <code>APK</code>)</li>
-    <li><strong>실환경 검증:</strong> <code>360×640</code> 전 요소 겹침 <strong>0건</strong> + <strong>Galaxy S23 실기기</strong> APK·카메라·카카오맵 오버레이 완료</li>
-    <li><strong>1인 역할 & 규칙:</strong> 허우현 단독 전담 + 협업 가능 구조(<code>CONTRIBUTING.md</code>, 이슈→PR→CI, GitHub Projects, 데일리 스탠드업, 의사결정 42건·회의록 37건)</li>
+    <li><strong>실환경 · 야외 검증:</strong> <code>360×640</code> 겹침 <strong>0건</strong> + <strong>Galaxy S23 야외 22분 실주행</strong> (<code>40~53km/h</code> GPS·카메라·카카오맵 속도계 일치 확인)</li>
+    <li><strong>1인 역할 & 규칙:</strong> 허우현 단독 전담 + 협업 가능 구조(<code>CONTRIBUTING.md</code>, 이슈→PR→CI, GitHub Projects, 데일리 스탠드업, 의사결정 42건·회의록 38건)</li>
   </ul>
 </div>
 </div>
@@ -448,7 +444,7 @@ style: |
   <ul>
     <li><strong>단순화된 물리 가정:</strong> Lubbe 2022 승용차 정면충돌 기준을 질량 가중 <code>Δv</code>로 환산 (트럭 깔림 위험, 충돌 높이, 충돌 각도 미반영)</li>
     <li><strong>참고용 추정치:</strong> 부상도·전치(주)는 앱 자체 기준이며 의학적 진단이나 안전 보장이 아님 (15세 미만·관측 범위 밖 미계산)</li>
-    <li><strong>야외 실주행 미검증:</strong> 실내·실기기 기능 및 카카오맵 오버레이는 검증했으나, 야외 고속 주행 중 GPS 수신 안정성·직사광선 시인성은 미검증</li>
+    <li><strong>주간 직사광선 · 장거리:</strong> 야간 22분 실주행(<code>40~53km/h</code>) GPS·오버레이·카메라 동작은 검증 완료했으나, 한낮 직사광선 시인성과 장시간 배터리 소모는 추후 과제</li>
   </ul>
 </div>
 </div>
@@ -465,15 +461,15 @@ style: |
   <ul>
     <li><strong>① 데이터 보강 (<code>#70</code>):</strong> 대규모 속도·사고 연계 실측 데이터 확보, 헬멧·기상·노면이 속력과 함께 통제된 통계 반영, 전동자전거 전용 입원율 곡선 분리</li>
     <li><strong>② 모델 고도화 (<code>#66</code>, <code>#67</code>, <code>#26</code>, <code>#27</code>):</strong> 지도 API 기반 도로 제한속도 자동 연동, 충돌 각도·차종 특성 반영, 경사도 반영(이중 계산 방지), 사고 발생 확률 추가</li>
-    <li><strong>③ 실사용 · UI 완성 (<code>#77</code>):</strong> 야외 장거리 자전거 주행 GPS·배터리·직사광선 시인성 실측 검증 및 피그마 디자인 시스템 전체 반영</li>
+    <li><strong>③ 실사용 · UI 완성 (<code>#77</code>):</strong> 한낮 직사광선 시인성·장시간 배터리 실측 및 피그마 디자인 시스템 전체 반영</li>
   </ul>
 </div>
 <div class="card good">
   <h4>주간 회고 (KPT)</h4>
   <ul>
     <li><strong>Keep:</strong> 이슈→PR→CI 원칙, 모든 의사결정과 오너 의도·AI 해석 분리 문서화, 근거 없는 수치 추정 배제</li>
-    <li><strong>Problem:</strong> 초반 1만 건 수집 지연, 실내 위주 실기기 검증, 피그마 전체 시안 반영 미완</li>
-    <li><strong>Try (일부 반영 완료):</strong> KPT 이후 Android APK·카카오맵 오버레이·Wake Lock·주행 기록·S23 버그 수정 완료 → 향후 야외 실주행 검증 추진</li>
+    <li><strong>Problem:</strong> 초반 1만 건 수집 지연, 주간 직사광선 시인성 미검증, 피그마 전체 시안 반영 미완</li>
+    <li><strong>Try (대부분 반영 완료):</strong> KPT 이후 Android APK·카카오맵 오버레이·Wake Lock·주행 기록·S23 버그 수정 및 <strong>야외 22분 40~53km/h GPS 실주행 검증 완료</strong></li>
   </ul>
 </div>
 </div>
