@@ -220,6 +220,62 @@ style: |
     font-weight: 700;
     color: #f8fafc;
   }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: #111c30;
+    border: 1px solid #1e293b;
+    border-top: 3px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .kpi.green {
+    border-top-color: #10b981;
+  }
+  .kpi.amber {
+    border-top-color: #fbbf24;
+  }
+  .kpi-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.2;
+  }
+  .kpi-lbl {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .pillar {
+    background: #111c30;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .pillar strong {
+    display: block;
+    color: #7dd3fc;
+    margin-bottom: 4px;
+    font-size: 15.5px;
+  }
+  .footnote {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 8px;
+  }
   section::after {
     color: #475569;
     font-size: 13.5px;
@@ -274,18 +330,32 @@ style: |
 
 ## 왜 25km/h를 기준선으로 삼았는가 — 속력별 실제 위험도
 
-- **법·제도 기준:** 유럽(`EN 15194`)과 한국 도로교통법은 전기자전거·PM 최고속도 **25km/h**를 제도적 경계로 구분
-- **핵심 사실:** 25km/h는 안전/위험을 가르는 의학적 경계가 아닌 **법·제도 기준선**
-  - 충격 에너지 ∝ 속력² (`25 → 35km/h` 시 약 2배) — 위험은 25km/h 전부터 속도와 함께 연속적으로 증가
-  - 앱 상단 배지(`제도 기준 25km/h`)와 슬라이더 눈금으로 중립적 기준만 제시해 과장 없이 위험을 체감하도록 설계
-
-| 내 속력 (승용차 30km/h 정면충돌 가정) | 앱 상단 배지          | 내 부상도 |  사망률   | NEISS 실측 입원 비율 |
-| ------------------------------------- | --------------------- | :-------: | :-------: | :------------------: |
-| `20 km/h`                             | 제도 기준 25km/h      | **23.7%** |   2.6%    |        13.2%         |
-| `25 km/h`                             | 제도 기준 25km/h 이상 | **28.4%** |   4.3%    |        14.9%         |
-| `30 km/h`                             | 제도 기준 25km/h 이상 | **33.7%** |   6.9%    |        17.0%         |
-| `46 km/h` (실기기 시연)               | 제도 기준 25km/h 이상 | **55.7%** |   26.8%   |        23.8%         |
-| `60 km/h`                             | 제도 기준 25km/h 이상 | **77.0%** | **59.7%** |      **34.4%**       |
+<div class="cols" style="grid-template-columns: 1.08fr 0.92fr; gap: 22px; align-items: start;">
+<div>
+  <img src="assets/risk-curve.svg" style="width:100%; border-radius:12px;" alt="속력별 위험도 곡선" />
+  <div class="footnote">※ 유럽(<code>EN 15194</code>)·한국 도로교통법 <strong>25km/h</strong>는 의학적 안전선이 아닌 <strong>법·제도 기준선</strong>이며, 충격 에너지 ∝ 속력²으로 25km/h 전부터 연속 상승</div>
+</div>
+<div>
+  <table>
+    <thead>
+      <tr>
+        <th>속력</th>
+        <th style="text-align:center;">부상도</th>
+        <th style="text-align:center;">사망률</th>
+        <th style="text-align:center;">입원 비율</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>20 km/h</code></td><td style="text-align:center;"><strong>23.7%</strong></td><td style="text-align:center;">2.6%</td><td style="text-align:center;">13.2%</td></tr>
+      <tr><td><code>25 km/h</code></td><td style="text-align:center;"><strong>28.4%</strong></td><td style="text-align:center;">4.3%</td><td style="text-align:center;">14.9%</td></tr>
+      <tr><td><code>30 km/h</code></td><td style="text-align:center;"><strong>33.7%</strong></td><td style="text-align:center;">6.9%</td><td style="text-align:center;">17.0%</td></tr>
+      <tr><td><code>46 km/h</code></td><td style="text-align:center;"><strong>55.7%</strong></td><td style="text-align:center;">26.8%</td><td style="text-align:center;">23.8%</td></tr>
+      <tr><td><code>60 km/h</code></td><td style="text-align:center;"><strong>77.0%</strong></td><td style="text-align:center;"><strong>59.7%</strong></td><td style="text-align:center;"><strong>34.4%</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="footnote">※ 표 기준: 로드(9kg)·39세·70kg·승용차 30km/h 정면충돌 가정.<br/>실주행 화면(5p)은 전기자전거(22kg)·24세 기준이라 동일 속력 대비 수치가 다릅니다.</div>
+</div>
+</div>
 
 ---
 
@@ -293,37 +363,35 @@ style: |
 
 ## 어떻게 만들었는가 ① — 시스템 구조와 이중 위험도 모델
 
-<div class="cols-2 small">
-<div class="card">
-  <h4>1) 이중 위험도 추정 엔진 (<code>src/engine/</code>)</h4>
-  <ul>
-    <li><strong>부상도 · 사망률:</strong> Lubbe et al. (2022) 로지스틱 회귀계수를 <code>2km/h</code> 이산화·선형보간 + 질량 가중 <code>Δv</code>로 충돌 대상 5종(보행자~트럭) 환산</li>
-    <li><strong>실측 입원 비율:</strong> 미국 CPSC NEISS 응급실 자전거·MTB·전동자전거 <strong>1,534건</strong> 설명문 문맥 분류 → 6개 구간 중앙값 선형보간</li>
-    <li><strong>사망률 교차 검증:</strong> 영국 DfT STATS19 5개년 <strong>77,741건(사망 450건)</strong> 추세 확인 (참고 근거로 보관)</li>
-    <li><strong>정직한 범위 제한:</strong> 관측 범위(1~60mph) 밖은 <code>null</code> 반환, 억지 외삽 금지</li>
-  </ul>
+<div style="text-align:center;">
+  <img src="assets/architecture.svg" style="width:100%; max-height:265px; border-radius:12px;" alt="온디바이스 시스템 아키텍처" />
 </div>
-<div class="card good">
-  <h4>2) 완전 온디바이스 웹 · Android 앱 구조</h4>
-  <ul>
-    <li><strong>서버 없는 로컬 연산:</strong> GPS 위치 정보를 외부 서버로 전송하지 않음 (프라이버시 보호, <code>RiskEngine</code> 인터페이스로 확장 가능)</li>
-    <li><strong>웹앱 핵심 기능:</strong> 체중·나이·자전거 종류·카메라 선택, <code>최소~최대</code> 5종 비교, Wake Lock(화면 꺼짐 방지), 로컬 주행 요약 저장</li>
-    <li><strong>Android 앱 (Capacitor):</strong> 후방 카메라 백미러(전면·후면·끄기) + <strong>Stage 2 플로팅 오버레이</strong> (<code>OverlayService.java</code>)</li>
-    <li><strong>내비게이션 연동:</strong> 카카오맵 등 타 앱 위에 위험도 HUD를 띄우고 드래그·탭으로 충돌 대상 전환</li>
-  </ul>
-</div>
+
+<div class="pillars">
+  <div class="pillar">
+    <strong>이중 위험도 추정 (<code>src/engine/</code>)</strong>
+    Lubbe 2022 2km/h 선형보간 + 미국 NEISS 실측 <strong>1,534건</strong> 6구간 선형보간. 영국 STATS19 77,741건으로 추세 교차 검증.
+  </div>
+  <div class="pillar">
+    <strong>정직한 범위 제한 & 프라이버시</strong>
+    관측 범위(1~60mph) 밖은 <code>null</code> 반환(외삽 금지). GPS 위치·주행 요약은 외부 서버 전송 없이 기기 안에서만 처리.
+  </div>
+  <div class="pillar">
+    <strong>웹 + Android 네이티브 연동</strong>
+    React 19 웹앱을 Capacitor로 패키징하고 <code>OverlayService.java</code>로 카카오맵 위 플로팅 HUD·탭 대상 전환 구현.
+  </div>
 </div>
 
 ---
 
 <div class="eyebrow">02 · HOW — REAL OUTDOOR RIDE</div>
 
-## 어떻게 만들었는가 ② — 야외 실주행 구현 화면 (Galaxy S23 · 40~53km/h)
+## 어떻게 만들었는가 ② — 야외 실주행 구현 화면 (Galaxy S23 · 48~53km/h)
 
 <div class="cols-3">
   <div>
-    <img src="assets/outdoor-camera-44.png" class="shot" alt="야외 후방 카메라 HUD 44km/h" />
-    <div class="caption"><strong>① 야외 후방 카메라 HUD (<code>44 km/h</code>)</strong><br/>실제 <code>GPS 수신 중</code> · 부상도 41.8% · 사망률 12.2%</div>
+    <img src="assets/outdoor-camera-48.png" class="shot" alt="야외 후방 카메라 HUD 48km/h" />
+    <div class="caption"><strong>① 야외 후방 카메라 HUD (<code>48 km/h</code>)</strong><br/>실제 <code>GPS 수신 중</code> · 부상도 46.7% · 사망률 16.6%</div>
   </div>
   <div>
     <img src="assets/outdoor-kakaomap-53.png" class="shot" alt="야외 카카오맵 오버레이 53km/h" />
@@ -346,15 +414,15 @@ style: |
 
 1. **주행 전 설정:** `70kg · 24세 · 전기자전거` 입력 → 기기에만 저장 후 `주행 시작`
 2. **야외 고속 GPS 검증 (22분 도로 주행 녹화):**
-   - **카카오맵 오버레이:** `53 km/h` vs 카카오맵 `52`, `36 km/h` vs 카카오맵 `36` (**1:1 일치**)
-   - **후방 카메라 모드:** `44 km/h` 실제 야간 도로 위 `● GPS 수신 중` · 부상도 `41.8%` · 입원 `23.5%` · 전치 `8~12주` 실시간 갱신
+   - **후방 카메라 모드 (`22 → 48 km/h`):** `25km/h↑` 배지 전환, 주황·중상 전환, 최고 **`48 km/h`** (부상도 `46.7%` · 사망률 `16.6%` · 입원 `24.1%`) 실시간 갱신
+   - **카카오맵 오버레이 (`31 → 53 → 33 km/h`):** `53 km/h` vs 카카오맵 `52`, `36 km/h` vs 카카오맵 `36` (**1:1 일치**)
 3. **모드 전환 & 대상 비교:** 카카오맵 ↔ 카메라 모드 왕복 전환 및 탭으로 충돌 대상(`보행자`↔`승용차`) 즉시 변경 확인
 4. **주행 종료:** 위치 좌표 없이 최고/평균 속력·위험 구간 시간 요약만 로컬 저장
 
 </div>
 <div style="text-align:center;">
   <img src="assets/outdoor-kakaomap-36.png" class="shot" alt="야외 카카오맵 36km/h 승용차 오버레이" />
-  <div class="caption">야외 카카오맵 내비 위 플로팅 HUD (<code>36 km/h</code>, 승용차 부상도 <code>32.2%</code>)<br/>카카오맵 속도계(<code>36</code>)와 1:1 일치 · 연속 동작은 <code>outdoor-demo.gif</code> 참고</div>
+  <div class="caption">야외 카카오맵 내비 위 플로팅 HUD (<code>36 km/h</code>, 승용차 부상도 <code>32.2%</code>)<br/>카카오맵 속도계(<code>36</code>)와 1:1 일치 · 가속 시연은 <code>outdoor-demo.gif</code> 참고</div>
 </div>
 </div>
 
@@ -364,23 +432,28 @@ style: |
 
 ## 뭘 써서 만들었는가 — 기술 스택 · AI(MCP/Skill) · 테스트 · 진행 방식
 
+<div class="kpi-row">
+  <div class="kpi amber"><div class="kpi-val">1,534건</div><div class="kpi-lbl">NEISS 응급실 실측 정제</div></div>
+  <div class="kpi green"><div class="kpi-val">109 / 109</div><div class="kpi-lbl">Vitest 단위 테스트 통과</div></div>
+  <div class="kpi"><div class="kpi-val">48~53 km/h</div><div class="kpi-lbl">야외 22분 실주행 GPS 검증</div></div>
+  <div class="kpi green"><div class="kpi-val">80건</div><div class="kpi-lbl">의사결정(42) · 회의록(38)</div></div>
+</div>
+
 <div class="cols-2 small">
-<div class="card">
+<div class="card" style="padding: 14px 18px;">
   <h4>기술 스택 & AI 도구 · 표준 기술</h4>
   <ul>
     <li><strong>프론트엔드 · 앱:</strong> React 19, Vite, TypeScript, Capacitor Android (<code>OverlayService.java</code>, <code>RiskCalculator.java</code>)</li>
-    <li><strong>데이터 처리:</strong> Python(<code>classify.py</code>), Hugging Face NEISS(1,534건), UK DfT STATS19(77,741건)</li>
-    <li><strong>AI 페어 프로그래밍:</strong> <strong>Claude · Gemini(Antigravity)</strong>로 이슈→PR 워크플로우, 분류 스크립트, React/Android 구현·리뷰</li>
-    <li><strong>AI 표준 기술:</strong> <strong>Figma MCP</strong>(화면 설계·SVG 추출), <strong>Agent Skills</strong>(문서화·절차 표준화), <strong>Browser Subagent</strong>(<code>360×640</code> 실측), 헤드리스 Android(<code>adb</code>)</li>
+    <li><strong>데이터 처리:</strong> Python(<code>classify.py</code>), Hugging Face NEISS, UK DfT STATS19(77,741건)</li>
+    <li><strong>AI 페어 프로그래밍 & 표준 기술:</strong> <strong>Claude · Gemini(Antigravity)</strong>, <strong>Figma MCP</strong>(SVG 추출), <strong>Agent Skills</strong>, <strong>Browser Subagent</strong>(<code>360×640</code> 실측), 헤드리스 Android(<code>adb</code>)</li>
   </ul>
 </div>
-<div class="card good">
-  <h4>테스트 결과 & 1인 프로젝트 진행 방식</h4>
+<div class="card good" style="padding: 14px 18px;">
+  <h4>검증 체계 & 1인 프로젝트 진행 방식</h4>
   <ul>
-    <li><strong>단위 테스트 (Vitest):</strong> <strong>11개 파일 109개 테스트</strong> 통과 (보간·단조성·범위 밖 <code>null</code>·입원 비율·주행 기록)</li>
-    <li><strong>정적 · CI 검증:</strong> ESLint, Prettier, <code>tsc -b && vite build</code>, Husky pre-commit, GitHub Actions(<code>CI</code> · <code>Pages</code> · <code>APK</code>)</li>
-    <li><strong>실환경 · 야외 검증:</strong> <code>360×640</code> 겹침 <strong>0건</strong> + <strong>Galaxy S23 야외 22분 실주행</strong> (<code>40~53km/h</code> GPS·카메라·카카오맵 속도계 일치 확인)</li>
-    <li><strong>1인 역할 & 규칙:</strong> 허우현 단독 전담 + 협업 가능 구조(<code>CONTRIBUTING.md</code>, 이슈→PR→CI, GitHub Projects, 데일리 스탠드업, 의사결정 42건·회의록 38건)</li>
+    <li><strong>정적 · CI 자동화:</strong> ESLint, Prettier, <code>tsc -b && vite build</code>, Husky pre-commit, GitHub Actions(<code>CI</code> · <code>Pages</code> · <code>APK</code>)</li>
+    <li><strong>실환경 검증:</strong> <code>360×640</code> 전 요소 겹침 <strong>0건</strong> + Galaxy S23 야외 22분 실주행(카카오맵 속도계 일치 확인)</li>
+    <li><strong>1인 역할 & 규칙:</strong> 허우현 단독 전담 + 협업 가능 구조(<code>CONTRIBUTING.md</code>, 이슈→PR→CI, GitHub Projects, 데일리 스탠드업)</li>
   </ul>
 </div>
 </div>
