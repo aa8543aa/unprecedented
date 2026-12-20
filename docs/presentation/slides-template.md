@@ -328,7 +328,7 @@ style: |
 
 <div class="eyebrow">01 · WHY — 25KM/H BASELINE</div>
 
-## 왜 25km/h를 기준선으로 삼았는가 — 속력별 실제 위험도
+## 속도가 오르면 위험은 얼마나 커지는가 — 25km/h 기준선
 
 <div class="cols" style="grid-template-columns: 1.08fr 0.92fr; gap: 22px; align-items: start;">
 <div>
@@ -391,11 +391,11 @@ style: |
 <div class="cols-3">
   <div>
     <img src="assets/outdoor-camera-48.png" class="shot" alt="야외 후방 카메라 HUD 48km/h" />
-    <div class="caption"><strong>① 야외 후방 카메라 HUD (<code>48 km/h</code>)</strong><br/>실제 <code>GPS 수신 중</code> · 부상도 46.7% · 사망률 16.6%</div>
+    <div class="caption"><strong>① 야외 후방 카메라 HUD (<code>48 km/h</code>)</strong><br/>승용차 충돌 기준 · <code>GPS 수신 중</code> · 부상도 46.7%</div>
   </div>
   <div>
     <img src="assets/outdoor-kakaomap-53.png" class="shot" alt="야외 카카오맵 오버레이 53km/h" />
-    <div class="caption"><strong>② 야외 카카오맵 오버레이 (<code>53 km/h</code>)</strong><br/>카카오맵 자체 속도계(<code>52</code>)와 ±1km/h 일치</div>
+    <div class="caption"><strong>② 야외 카카오맵 오버레이 (<code>53 km/h</code>)</strong><br/>보행자 충돌 기준(7.1%) · 카카오맵(<code>52</code>)과 일치</div>
   </div>
   <div>
     <img src="assets/outdoor-history.png" class="shot" alt="실주행 후 로컬 주행 기록" />
@@ -484,7 +484,7 @@ style: |
   </tr>
   <tr>
     <td>③ 오너 지시 오해 ("안전하게 가자")</td>
-    <td>AI가 보수적 방식(A)으로 임의 해석 → <em>"정확도, 설명도 읽고(B)"</em>로 교정, 모든 회의록에 <strong>오너 의도 vs AI 해석</strong> 분리 기록</td>
+    <td>AI가 빠른 단순 필터로 임의 해석 → <em>"정확도, 설명문까지 직접 읽고"</em>로 교정, 모든 회의록에 <strong>오너 의도 vs AI 해석</strong> 분리 기록</td>
   </tr>
   <tr>
     <td>④ 상대 부상도 · 근거 없는 변수</td>
@@ -492,7 +492,7 @@ style: |
   </tr>
   <tr>
     <td>⑤ 모바일 겹침 · Android 14+ 크래시</td>
-    <td><code>360×640</code> 2.26px 겹침 수정, 코드리뷰로 FGS 권한·이중 반올림 수정, S23 실기기 오버레이 버튼 겹침(<code>ride--native</code>) 해결</td>
+    <td><code>360×640</code> 2.26px 겹침 수정, Android 14+ 위치 서비스 권한 누락·이중 반올림 수정, Galaxy S23 실기기 버튼 겹침 해결</td>
   </tr>
 </tbody>
 </table>
